@@ -138,10 +138,15 @@
             content: '';
             display: block;
             width: 100%;
-            height: 3px;
-            background: linear-gradient(180deg, rgba(10, 20, 34, 0.75) 0%, rgba(15, 29, 48, 0.45) 45%, rgba(255, 255, 255, 0.15) 55%, rgba(255, 255, 255, 0.78) 100%);
-            border-top: 1px solid rgba(5, 11, 20, 0.85);
-            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.65);
+            height: 2px;
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.92) 0%,
+                rgba(241, 245, 249, 0.72) 100%
+            );
+            box-shadow:
+                inset 0 1px 1.5px rgba(0, 0, 0, 0.18),
+                0 1px 0 rgba(255, 255, 255, 0.65);
         }
         .gold-embossed-footer {
             border-top: none !important;
@@ -158,7 +163,7 @@
         @media print {
             @page {
                 size: A4 portrait;
-                margin: 8mm 9mm 10mm 9mm;
+                margin: 14mm 15mm 16mm 15mm;
                 @bottom-center {
                     content: "עמוד " counter(page) " מתוך " counter(pages);
                     font-family: 'Heebo', 'Inter', sans-serif;
@@ -174,6 +179,10 @@
                 color: #0f172a !important;
                 font-size: 8.5pt !important;
                 line-height: 1.28 !important;
+                display: block !important;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
@@ -209,8 +218,30 @@
             }
             #mainContent {
                 max-width: 100% !important;
-                padding: 0 !important;
+                padding: 2mm 4mm !important;
                 margin: 0 !important;
+                box-sizing: border-box !important;
+                display: block !important;
+                overflow: visible !important;
+            }
+            #mainContent .tree-branch-card,
+            #mainContent .tree-children-list {
+                display: block !important;
+                overflow: visible !important;
+                visibility: visible !important;
+                position: static !important;
+                transition: none !important;
+                animation: none !important;
+                max-height: none !important;
+                height: auto !important;
+            }
+            #mainContent .tree-node-card,
+            #mainContent .tree-node-header,
+            #mainContent .tree-node-details {
+                overflow: visible !important;
+                visibility: visible !important;
+                max-height: none !important;
+                height: auto !important;
             }
             .print-only-header {
                 display: block !important;
@@ -317,12 +348,23 @@
                 padding: 4.5pt 6pt !important;
                 border: 0.6pt solid #cbd5e1 !important;
                 margin-bottom: 4.5pt !important;
+                break-inside: auto !important;
+                page-break-inside: auto !important;
             }
             #mainContent .tree-children-list.is-leaf-group {
-                display: grid !important;
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-                column-gap: 8pt !important;
-                row-gap: 1pt !important;
+                display: block !important;
+                break-inside: auto !important;
+                page-break-inside: auto !important;
+            }
+            #mainContent .tree-children-list.is-leaf-group > :not([hidden]) ~ :not([hidden]) {
+                margin-top: 1pt !important;
+            }
+            #mainContent .tree-children-list.is-leaf-group .tree-node-card {
+                border-bottom: 0.3pt dashed #e2e8f0 !important;
+                padding: 1.5pt 4pt 1.5pt 2pt !important;
+                margin-top: 0 !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
             }
             #mainContent .tree-children-list.is-leaf-group > :not([hidden]) ~ :not([hidden]) {
                 margin-top: 0 !important;
@@ -337,6 +379,8 @@
                 margin-bottom: 5.5pt !important;
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
+                break-after: avoid !important;
+                page-break-after: avoid !important;
             }
             #mainContent .tree-node-card {
                 border: none !important;
@@ -345,8 +389,12 @@
                 padding: 4.5pt 7pt 4.5pt 3pt !important;
                 margin-top: 4pt !important;
                 background: transparent !important;
+                box-shadow: none !important;
                 break-inside: auto !important;
                 page-break-inside: auto !important;
+                display: block !important;
+                transition: none !important;
+                animation: none !important;
             }
             #mainContent .tree-node-card[data-depth="0"] {
                 border-right: 2.25pt solid #2563eb !important;
@@ -371,6 +419,8 @@
             #mainContent .tree-node-header {
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
+                break-after: avoid !important;
+                page-break-after: avoid !important;
             }
             #mainContent .tree-children-list {
                 padding-right: 11pt !important;
@@ -442,7 +492,7 @@
 
                 <!-- Center: Clean Textual Navigation Tabs with Gold Underline for Active -->
                 <nav class="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center justify-center gap-1.5 sm:gap-5 border-t border-white/15 pt-2 lg:border-t-0 lg:pt-0 w-full lg:w-auto" role="tablist">
-                    <button data-view="tree" class="view-tab-btn inline-flex items-center justify-center px-2 py-1.5 text-sm sm:text-[15px] font-medium transition cursor-pointer text-white/90 hover:text-white border-b-2 border-transparent whitespace-nowrap">
+                    <button data-view="tree" class="view-tab-btn active-tab-pill inline-flex items-center justify-center px-2 py-1.5 text-sm sm:text-[15px] font-bold transition cursor-pointer text-[#E8C474] border-b-2 border-[#E8C474] whitespace-nowrap">
                         <span data-i18n="tabTree">עץ משפחה</span>
                     </button>
                     <button data-view="history" class="view-tab-btn inline-flex items-center justify-center px-2 py-1.5 text-sm sm:text-[15px] font-medium transition cursor-pointer text-white/90 hover:text-white border-b-2 border-transparent whitespace-nowrap">
@@ -451,7 +501,7 @@
                     <button data-view="map" class="view-tab-btn inline-flex items-center justify-center px-2 py-1.5 text-sm sm:text-[15px] font-medium transition cursor-pointer text-white/90 hover:text-white border-b-2 border-transparent whitespace-nowrap">
                         <span data-i18n="tabMap">מפות נדודים</span>
                     </button>
-                    <button data-view="archive" class="view-tab-btn active-tab-pill inline-flex items-center justify-center px-2 py-1.5 text-sm sm:text-[15px] font-bold transition cursor-pointer text-[#E8C474] border-b-2 border-[#E8C474] whitespace-nowrap">
+                    <button data-view="archive" class="view-tab-btn inline-flex items-center justify-center px-2 py-1.5 text-sm sm:text-[15px] font-medium transition cursor-pointer text-white/90 hover:text-white border-b-2 border-transparent whitespace-nowrap">
                         <span data-i18n="tabArchive">ארכיון</span>
                     </button>
                     <button data-view="yahrzeit" class="view-tab-btn inline-flex items-center justify-center px-2 py-1.5 text-sm sm:text-[15px] font-medium transition cursor-pointer text-white/90 hover:text-white border-b-2 border-transparent whitespace-nowrap">
@@ -5254,6 +5304,7 @@
             mapStepIndex: 0,
             mapOverviewMode: false,
             israelSelectedPlace: 'all',
+            israelSubView: 'map', // 'map' | 'list'
             israelZoom: 1,
             israelPanX: 0,
             israelPanY: 0,
@@ -5410,7 +5461,7 @@
                 year: '',
                 src: 'archive/aryeh-and-rachel-laufer.jpg',
                 fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Arieh+%26+Rachel+Laufer',
-                desc: 'תצלום של רחל (לבית פירר) ואריה לאופר.'
+                desc: ''
             },
             {
                 id: 'binyamin_kfir_portrait',
@@ -5444,17 +5495,6 @@
                 src: 'archive/לייביש וגוסטי ברלין 1-12 -1936.jpg',
                 fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Leibish+%26+Gusti+1936',
                 desc: 'תצלום דיוקן של אברהם־אריה־לייב (לייביש) וגולדה (גוסטי, לבית אופן) פירר בברלין, 1 בדצמבר 1936.'
-            },
-            {
-                id: 'pitovsky_family_with_shmuel',
-                branch: 'liza_pitovsky',
-                type: 'photo',
-                title: 'משפחת פיטובסקי עם שמואל (מוללו)',
-                subtitle: 'ליזה ומשה פיטובסקי, ילדיהם ושמואל (מוללו) פירר',
-                year: '',
-                src: 'archive/pitovsky family with shmuel.jpg',
-                fallback: 'https://placehold.co/480x480/F7F2E7/1E3A5F?text=Pitovsky+Family+%26+Shmuel',
-                desc: 'תצלום של לואיזה (ליזה) ומשה פיטובסקי עם ילדיהם (מרים, מיכאלה ואיתמר) לצד אחיה של ליזה, שמואל (מוללו) פירר.'
             },
             {
                 id: 'pitovsky_family_portrait',
@@ -7547,6 +7587,13 @@
                                 </svg>
                             </div>
 
+                            ${(state.showBranchStats || state.showIsraelMap) ? `
+                                <button id="backToTreeFromSubViewBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#FBF7EE] hover:bg-[#F5EEDB] text-[#1E3A5F] border border-[#B8862D] text-xs sm:text-sm font-extrabold transition cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-2xs">
+                                    <span>↩</span>
+                                    <span>חזרה לעץ</span>
+                                </button>
+                            ` : ''}
+
                             ${(!state.showBranchStats && !state.showIsraelMap && !state.isPreparingPrint && (state.expandedNodes.size > 0 || Boolean(q))) ? `
                                 <button id="collapseAllTreeBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-transparent hover:bg-slate-100 text-slate-600 hover:text-slate-900 border border-slate-200/90 text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap shrink-0">
                                     ▴ סגור הכל
@@ -7580,15 +7627,7 @@
                             </button>
 
                             ${(!state.showBranchStats && !state.showIsraelMap) ? `
-                                <button id="printTreeBtn" type="button" title="${printButtonAriaLabel} / שמירה כ־PDF" aria-label="${printButtonAriaLabel} / שמירה כ־PDF" class="inline-flex px-3 py-1.5 rounded-xl bg-[#f3efe2] hover:bg-[#ebe4d1] text-[#1c1b18] shadow-2xs border border-[#cfa84c] transition cursor-pointer items-center gap-1.5 shrink-0">
-                                    <svg class="w-4 h-4 text-[#1c1b18] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <polyline points="6 9 6 2 18 2 18 9" />
-                                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-                                        <rect x="6" y="14" width="12" height="8" />
-                                    </svg>
-                                    <span class="text-xs sm:text-sm font-semibold text-[#1c1b18] whitespace-nowrap">${printButtonLabel}</span>
-                                    <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#1c1b18] text-[#f3efe2] border border-[#3a362c] text-[10px] font-extrabold tracking-wider leading-none shrink-0">PDF</span>
-                                </button>
+                                <div class="hidden" aria-hidden="true"></div>
                             ` : ''}
                         </div>
                     </div>
@@ -7698,60 +7737,69 @@
                                 </p>
                             </div>
 
-                            <div class="flex items-center gap-1.5 mr-auto">
+                            <div class="flex flex-wrap items-center gap-2 mr-auto">
                                 ${selectedPlaceObj ? `
                                     <button id="israelResetPlaceBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs sm:text-sm font-bold transition cursor-pointer">
                                         ✕ הצג את כל היישובים (${places.length})
                                     </button>
                                 ` : ''}
+                                <button id="toggleIsraelSubViewBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer flex items-center gap-1.5 ${
+                                    state.israelSubView === 'list'
+                                        ? 'bg-[#1E3A5F] text-white border-[#1E3A5F] hover:bg-[#2A4F7E]'
+                                        : 'bg-[#EEF3F9] hover:bg-[#E2EAF4] text-[#1E3A5F] border-[#8BA3C1]'
+                                }">
+                                    <span>${state.israelSubView === 'list' ? '🗺️ הצג מפה' : '📋 רשימת יישובים'}</span>
+                                </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Map Canvas + Settlement Directory Grid -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                        <!-- Right Panel (in RTL): Settlements & Descendant Households List -->
-                        <div class="lg:col-span-6 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col max-h-[645px]">
+                    ${state.israelSubView === 'list' ? `
+                        <!-- Full-Width Settlements & Descendant Households Directory -->
+                        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
                             ${selectedPlaceObj ? `
-                                <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200 shrink-0">
+                                <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200">
                                     <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
                                         📍 ${selectedPlaceObj.name}${ISRAEL_STANDALONE_PLACES.has(selectedPlaceObj.key) ? '' : ` (${selectedPlaceObj.region})`}
                                     </h3>
                                 </div>
                             ` : ''}
 
-                            <div class="${selectedPlaceObj ? 'mt-3' : ''} overflow-y-auto space-y-2.5 pl-1 flex-1">
-                                ${placesToDisplayInList.length === 0 ? `
-                                    <div class="p-8 text-center text-slate-500 text-sm">
-                                        לא נמצאו מקומות מגורים בארץ ישראל עבור הענף שנבחר.
-                                    </div>
-                                ` : placesToDisplayInList.map(place => `
-                                    <div class="p-3.5 rounded-xl border transition ${
-                                        state.israelSelectedPlace === place.key
-                                            ? 'bg-amber-50/90 border-[#B8862D] ring-1 ring-[#D4A446]'
-                                            : 'bg-slate-50/80 border-slate-200 hover:border-[#8BA3C1]'
-                                    }">
-                                        <div class="flex items-center justify-between gap-2 mb-2">
-                                            <button type="button" data-israel-place="${place.key}" class="israel-place-pin text-right font-extrabold text-sm sm:text-base text-[#132133] hover:text-[#1E3A5F] cursor-pointer flex items-center gap-1.5">
-                                                <span>📍 ${place.name}</span>
-                                                ${ISRAEL_STANDALONE_PLACES.has(place.key) ? '' : `<span class="text-xs font-normal text-slate-500">(${place.region})</span>`}
-                                            </button>
+                            ${placesToDisplayInList.length === 0 ? `
+                                <div class="p-8 text-center text-slate-500 text-sm">
+                                    לא נמצאו מקומות מגורים בארץ ישראל עבור הענף שנבחר.
+                                </div>
+                            ` : `
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                                    ${placesToDisplayInList.map(place => `
+                                        <div class="p-3.5 rounded-xl border transition ${
+                                            state.israelSelectedPlace === place.key
+                                                ? 'bg-amber-50/90 border-[#B8862D] ring-1 ring-[#D4A446]'
+                                                : 'bg-slate-50/80 border-slate-200 hover:border-[#8BA3C1]'
+                                        }">
+                                            <div class="flex items-center justify-between gap-2 mb-2">
+                                                <button type="button" data-israel-place="${place.key}" class="israel-place-pin text-right font-extrabold text-sm sm:text-base text-[#132133] hover:text-[#1E3A5F] cursor-pointer flex items-center gap-1.5">
+                                                    <span>📍 ${place.name}</span>
+                                                    ${ISRAEL_STANDALONE_PLACES.has(place.key) ? '' : `<span class="text-xs font-normal text-slate-500">(${place.region})</span>`}
+                                                </button>
+                                            </div>
+                                            <ul class="space-y-1 pr-2">
+                                                ${place.residents.map(res => `
+                                                    <li class="text-xs sm:text-sm text-slate-700">
+                                                        <span class="font-bold text-slate-900">
+                                                            ${res.label}
+                                                        </span>
+                                                    </li>
+                                                `).join('')}
+                                            </ul>
                                         </div>
-                                        <ul class="space-y-1 pr-2">
-                                            ${place.residents.map(res => `
-                                                <li class="text-xs sm:text-sm text-slate-700">
-                                                    <span class="font-bold text-slate-900">
-                                                        ${res.label}
-                                                    </span>
-                                                </li>
-                                            `).join('')}
-                                        </ul>
-                                    </div>
-                                `).join('')}
-                            </div>
+                                    `).join('')}
+                                </div>
+                            `}
                         </div>
-                        <!-- Left Panel (in RTL): Interactive Leaflet Map of Israel -->
-                        <div class="lg:col-span-6 bg-white rounded-2xl p-2 sm:p-3 shadow-sm border border-slate-200 flex flex-col">
+                    ` : `
+                        <!-- Full-Width Interactive Leaflet Map of Israel with Popups -->
+                        <div class="bg-white rounded-2xl p-2 sm:p-3 shadow-sm border border-slate-200 flex flex-col">
                             <!-- Compact Color Legend (Top of Map) -->
                             <div class="mb-2.5 pb-2 border-b border-slate-100 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] sm:text-xs font-medium text-slate-600 px-1">
                                 <span class="inline-flex items-center gap-1.5">
@@ -7766,14 +7814,14 @@
                                     <span class="w-2.5 h-2.5 rounded-full bg-[#d97706] shrink-0"></span>
                                     <span>ענף ה' (רחל ואריה)</span>
                                 </span>
-                                <span class="inline-flex items-center gap-1.5">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-[#B8862D] shrink-0"></span>
-                                    <span>יישוב נבחר</span>
+                                <span class="inline-flex items-center gap-1 text-[#1E3A5F] font-semibold text-xs">
+                                    <span>💡</span>
+                                    <span>לחץ על סיכה לצפייה במשפחות</span>
                                 </span>
                             </div>
-                            <div id="israelLeafletMap" class="relative w-full h-[540px] sm:h-[620px] rounded-xl overflow-hidden border border-[#C6D5E6] bg-[#DCEAF7]"></div>
+                            <div id="israelLeafletMap" class="relative w-full h-[540px] sm:h-[640px] rounded-xl overflow-hidden border border-[#C6D5E6] bg-[#DCEAF7]"></div>
                         </div>
-                    </div>
+                    `}
                 </div>
             `;
         }
@@ -8012,9 +8060,20 @@
                     offset: [0, -14],
                     className: 'font-bold text-xs px-2 py-1 rounded-lg shadow-sm'
                 });
+                const regionSuffix = ISRAEL_STANDALONE_PLACES.has(place.key) ? '' : ` <span style="color:#64748b;font-weight:500;">(${place.region})</span>`;
+                const popupHtml = `
+                    <div dir="rtl" style="min-width:165px;max-width:260px;font-family:'Heebo','Inter',sans-serif;text-align:right;">
+                        <div style="font-weight:800;font-size:14px;color:#132133;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid #e2e8f0;">
+                            📍 ${place.name}${regionSuffix}
+                        </div>
+                        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px;">
+                            ${place.residents.map(res => `<li style="font-size:12.5px;font-weight:700;color:#1E3A5F;">• ${res.label}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+                marker.bindPopup(popupHtml, { closeButton: true, autoPan: true, offset: [0, -10] });
                 marker.on('click', () => {
-                    state.israelSelectedPlace = state.israelSelectedPlace === place.key ? 'all' : place.key;
-                    renderCurrentView();
+                    state.israelSelectedPlace = place.key;
                 });
             });
 
@@ -8877,12 +8936,9 @@
             };
 
             window.addEventListener('afterprint', cleanup, { once: true });
-            requestAnimationFrame(() => {
-                setTimeout(() => {
-                    window.print();
-                    setTimeout(cleanup, 1200);
-                }, 60);
-            });
+            setTimeout(() => {
+                window.print();
+            }, 150);
         }
 
         function renderCurrentView(options = {}) {
@@ -8920,7 +8976,7 @@
             } else if (state.view === 'tree') {
                 main.innerHTML = renderTreeView();
                 bindTreeEvents();
-                if (state.showIsraelMap) {
+                if (state.showIsraelMap && state.israelSubView !== 'list') {
                     initOrUpdateIsraelLeafletMap();
                 }
                 if (state.searchQuery.trim() && !state.showIsraelMap) {
@@ -8931,7 +8987,7 @@
                 bindMapEvents();
                 if (state.mapMode === 'routes') {
                     initOrUpdateLeafletMap();
-                } else if (state.mapMode === 'israel') {
+                } else if (state.mapMode === 'israel' && state.israelSubView !== 'list') {
                     initOrUpdateIsraelLeafletMap();
                 }
             } else if (state.view === 'yahrzeit') {
@@ -9092,6 +9148,15 @@
                 });
             }
 
+            const backToTreeFromSubViewBtn = document.getElementById('backToTreeFromSubViewBtn');
+            if (backToTreeFromSubViewBtn) {
+                backToTreeFromSubViewBtn.addEventListener('click', () => {
+                    state.showBranchStats = false;
+                    state.showIsraelMap = false;
+                    renderCurrentView({ preserveScroll: false });
+                });
+            }
+
             const collapseAllBtn = document.getElementById('collapseAllTreeBtn');
             if (collapseAllBtn) {
                 collapseAllBtn.addEventListener('click', () => {
@@ -9130,9 +9195,7 @@
 
             const printTreeBtn = document.getElementById('printTreeBtn');
             if (printTreeBtn) {
-                printTreeBtn.addEventListener('click', () => {
-                    triggerCleanPrint();
-                });
+                printTreeBtn.remove();
             }
 
             document.querySelectorAll('.toggle-node-btn').forEach(btn => {
@@ -9160,13 +9223,21 @@
             });
 
             if (state.showIsraelMap) {
+                const toggleSubViewBtn = document.getElementById('toggleIsraelSubViewBtn');
+                if (toggleSubViewBtn) {
+                    toggleSubViewBtn.addEventListener('click', () => {
+                        state.israelSubView = state.israelSubView === 'list' ? 'map' : 'list';
+                        renderCurrentView({ preserveScroll: false });
+                    });
+                }
                 document.querySelectorAll('.israel-place-pin').forEach(el => {
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const key = el.getAttribute('data-israel-place');
                         if (key) {
-                            state.israelSelectedPlace = state.israelSelectedPlace === key ? 'all' : key;
-                            renderCurrentView();
+                            state.israelSelectedPlace = key;
+                            state.israelSubView = 'map';
+                            renderCurrentView({ preserveScroll: false });
                         }
                     });
                 });
@@ -9181,20 +9252,22 @@
         }
 
         function bindMapEvents() {
-            document.querySelectorAll('.map-mode-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const nextMode = btn.getAttribute('data-map-mode');
-                    if (nextMode && nextMode !== state.mapMode) {
-                        state.mapMode = nextMode;
-                        if (nextMode === 'israel') {
-                            state.mapBranch = 'all';
-                            state.selectedBranch = 'all';
-                            state.israelSelectedPlace = 'all';
-                        } else if (nextMode === 'routes' && state.leafletMap) {
-                            state.leafletMap.remove();
-                            state.leafletMap = null;
-                        }
-                        renderCurrentView();
+            const toggleSubViewBtn = document.getElementById('toggleIsraelSubViewBtn');
+            if (toggleSubViewBtn) {
+                toggleSubViewBtn.addEventListener('click', () => {
+                    state.israelSubView = state.israelSubView === 'list' ? 'map' : 'list';
+                    renderCurrentView({ preserveScroll: false });
+                });
+            }
+
+            document.querySelectorAll('.israel-place-pin').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const key = el.getAttribute('data-israel-place');
+                    if (key) {
+                        state.israelSelectedPlace = key;
+                        state.israelSubView = 'map';
+                        renderCurrentView({ preserveScroll: false });
                     }
                 });
             });
