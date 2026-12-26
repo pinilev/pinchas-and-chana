@@ -138,9 +138,10 @@
             content: '';
             display: block;
             width: 100%;
-            height: 1px;
-            background: rgba(10, 20, 34, 0.55);
-            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+            height: 3px;
+            background: linear-gradient(180deg, rgba(10, 20, 34, 0.75) 0%, rgba(15, 29, 48, 0.45) 45%, rgba(255, 255, 255, 0.15) 55%, rgba(255, 255, 255, 0.78) 100%);
+            border-top: 1px solid rgba(5, 11, 20, 0.85);
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.65);
         }
         .gold-embossed-footer {
             border-top: none !important;
@@ -153,67 +154,6 @@
             height: 1.5px;
             background: linear-gradient(90deg, rgba(160, 125, 60, 0.35) 0%, rgba(196, 160, 90, 0.72) 25%, rgba(220, 192, 130, 0.85) 50%, rgba(196, 160, 90, 0.72) 75%, rgba(160, 125, 60, 0.35) 100%);
             box-shadow: 0 -1px 2px rgba(19, 33, 51, 0.1);
-        }
-        /* Flowchart Tree Connector Styles (RTL Top-Down Organizational Chart) */
-        .fc-tree-ul {
-            display: flex;
-            flex-direction: row;
-            justify-content: center;
-            align-items: stretch;
-            padding-top: 22px;
-            position: relative;
-        }
-        .fc-tree-li {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            position: relative;
-            padding: 22px 5px 0 5px;
-        }
-        .fc-tree-li::before,
-        .fc-tree-li::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            width: 50%;
-            height: 22px;
-            border-top: 2px solid #93A8C1;
-        }
-        .fc-tree-li::before {
-            right: 0;
-            border-left: 2px solid #93A8C1;
-        }
-        .fc-tree-li::after {
-            left: 0;
-        }
-        .fc-tree-li:only-child::after,
-        .fc-tree-li:only-child::before {
-            display: none;
-        }
-        .fc-tree-li:only-child {
-            padding-top: 0;
-        }
-        .fc-tree-li:first-child::before {
-            display: none;
-        }
-        .fc-tree-li:first-child::after {
-            border-right: 2px solid #93A8C1;
-            border-top-right-radius: 8px;
-        }
-        .fc-tree-li:last-child::after {
-            display: none;
-        }
-        .fc-tree-li:last-child::before {
-            border-top-left-radius: 8px;
-        }
-        .fc-tree-ul::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50%;
-            border-left: 2px solid #93A8C1;
-            width: 0;
-            height: 22px;
         }
         @media print {
             @page {
@@ -468,6 +408,13 @@
                 <!-- Right: Archival Gold Emblem + Title -->
                 <div class="flex items-center justify-between gap-2 shrink-0">
                     <div class="flex items-center gap-2.5 min-w-0">
+                        <button id="downloadHtmlBtn" type="button" title="הורדת קובץ HTML של האפליקציה" aria-label="הורדת קובץ HTML של האפליקציה" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-white/20 text-[#E8C474] border border-white/25 hover:border-[#E8C474]/70 shadow-2xs flex items-center justify-center hover:scale-105 active:scale-95 transition transform cursor-pointer select-none focus:outline-none shrink-0">
+                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                        </button>
                         <button id="homeLogoBtn" type="button" title="חזרה לדף הראשי" aria-label="חזרה לדף הראשי" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#C89D45] hover:bg-[#D4A446] text-[#152842] shadow-xs flex items-center justify-center hover:scale-105 active:scale-95 transition transform cursor-pointer select-none focus:outline-none shrink-0">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M12 20.5v-8"></path>
@@ -495,7 +442,7 @@
 
                 <!-- Center: Clean Textual Navigation Tabs with Gold Underline for Active -->
                 <nav class="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center justify-center gap-1.5 sm:gap-5 border-t border-white/15 pt-2 lg:border-t-0 lg:pt-0 w-full lg:w-auto" role="tablist">
-                    <button data-view="tree" class="view-tab-btn active-tab-pill inline-flex items-center justify-center px-2 py-1.5 text-sm sm:text-[15px] font-bold transition cursor-pointer text-[#E8C474] border-b-2 border-[#E8C474] whitespace-nowrap">
+                    <button data-view="tree" class="view-tab-btn inline-flex items-center justify-center px-2 py-1.5 text-sm sm:text-[15px] font-medium transition cursor-pointer text-white/90 hover:text-white border-b-2 border-transparent whitespace-nowrap">
                         <span data-i18n="tabTree">עץ משפחה</span>
                     </button>
                     <button data-view="history" class="view-tab-btn inline-flex items-center justify-center px-2 py-1.5 text-sm sm:text-[15px] font-medium transition cursor-pointer text-white/90 hover:text-white border-b-2 border-transparent whitespace-nowrap">
@@ -504,7 +451,7 @@
                     <button data-view="map" class="view-tab-btn inline-flex items-center justify-center px-2 py-1.5 text-sm sm:text-[15px] font-medium transition cursor-pointer text-white/90 hover:text-white border-b-2 border-transparent whitespace-nowrap">
                         <span data-i18n="tabMap">מפות נדודים</span>
                     </button>
-                    <button data-view="archive" class="view-tab-btn inline-flex items-center justify-center px-2 py-1.5 text-sm sm:text-[15px] font-medium transition cursor-pointer text-white/90 hover:text-white border-b-2 border-transparent whitespace-nowrap">
+                    <button data-view="archive" class="view-tab-btn active-tab-pill inline-flex items-center justify-center px-2 py-1.5 text-sm sm:text-[15px] font-bold transition cursor-pointer text-[#E8C474] border-b-2 border-[#E8C474] whitespace-nowrap">
                         <span data-i18n="tabArchive">ארכיון</span>
                     </button>
                     <button data-view="yahrzeit" class="view-tab-btn inline-flex items-center justify-center px-2 py-1.5 text-sm sm:text-[15px] font-medium transition cursor-pointer text-white/90 hover:text-white border-b-2 border-transparent whitespace-nowrap">
@@ -514,19 +461,6 @@
 
                 <!-- Left: Search Bar -->
                 <div class="flex items-center gap-2 w-full lg:w-auto shrink-0">
-                    <!-- Temporary HTML Download Button (styled like GEDCOM button) -->
-                    <div class="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[#1E3A5F]/80 border border-[#345988] text-[#cbd5e1] shrink-0">
-                        <span title="הורדת קובץ HTML (זמני)" class="inline-flex items-center justify-center text-[#cbd5e1] px-0.5" aria-label="הורדת קובץ HTML">
-                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                <polyline points="7 10 12 15 17 10"></polyline>
-                                <line x1="12" y1="15" x2="12" y2="3"></line>
-                            </svg>
-                        </span>
-                        <button id="downloadHtmlBtn" type="button" title="הורדת קובץ HTML של האפליקציה (זמני)" class="px-1.5 py-0.5 rounded-full bg-transparent hover:bg-[#2B4F7E] text-[#cbd5e1] hover:text-white text-[10px] leading-none font-normal tracking-tight transition cursor-pointer">
-                            HTML
-                        </button>
-                    </div>
                     <div id="topSearchContainer" class="relative flex-1 lg:w-48">
                         <input id="treeSearchInput" type="text" value="" placeholder="חיפוש" class="w-full pr-8 pl-7 py-1 rounded-full bg-white/95 hover:bg-white focus:bg-white text-[#132133] placeholder-[#516278] border border-[#8BA3C1] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#D4A446] transition">
                         <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#516278] pointer-events-none text-xs sm:text-sm">🔍</span>
@@ -543,41 +477,41 @@
     <!-- Footer -->
     <footer id="appFooter" class="gold-embossed-footer bg-[#152842] text-[#cbd5e1] pb-20 sm:pb-6 mt-10">
         <!-- Family Statistics & Generation Color Legend Bar -->
-        <div id="footerStatsLegendBar" class="max-w-7xl mx-auto pt-6 px-4 flex flex-col items-center justify-center gap-2.5 text-xs">
+        <div id="footerStatsLegendBar" class="max-w-7xl mx-auto pt-6 px-4 flex flex-col items-center justify-center gap-2 text-xs">
             <!-- Dynamic Summary Line -->
-            <div id="footerStatsContent" class="flex flex-wrap items-center justify-center gap-2 text-slate-100">
-                <span class="text-slate-100 font-semibold text-center leading-relaxed">
-                    384 צאצאים • סה"כ 494 נפשות בעץ <br class="sm:hidden"><span class="font-normal text-[#b8cbe0]">(כולל בני זוג ואבות המשפחה)</span>
+            <div id="footerStatsContent" class="flex flex-wrap items-center justify-center gap-2 text-slate-200">
+                <span class="text-slate-100 font-semibold text-center tracking-wide">
+                    384 צאצאים • סה"כ 494 נפשות בעץ <br class="sm:hidden">(כולל בני זוג ואבות המשפחה)
                 </span>
             </div>
 
             <!-- Unified Generation Color Legend & Counts -->
-            <div id="footerLegendContent" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 pt-0.5">
-                <span class="inline-flex items-center gap-1.5 text-slate-200 text-[11px] font-medium">
+            <div id="footerLegendContent" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-slate-300">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-medium">
                     <span class="w-2 h-2 rounded-full bg-blue-400 shrink-0"></span>
                     <span>דור א' - ילדים</span>
                     <strong class="text-white font-semibold">(7)</strong>
                 </span>
             
-                <span class="inline-flex items-center gap-1.5 text-slate-200 text-[11px] font-medium">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-medium">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
                     <span>דור ב' - נכדים</span>
                     <strong class="text-white font-semibold">(18)</strong>
                 </span>
             
-                <span class="inline-flex items-center gap-1.5 text-slate-200 text-[11px] font-medium">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-medium">
                     <span class="w-2 h-2 rounded-full bg-violet-400 shrink-0"></span>
                     <span>דור ג' - נינים</span>
                     <strong class="text-white font-semibold">(55)</strong>
                 </span>
             
-                <span class="inline-flex items-center gap-1.5 text-slate-200 text-[11px] font-medium">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-medium">
                     <span class="w-2 h-2 rounded-full bg-orange-400 shrink-0"></span>
                     <span>דור ד' - חימשים</span>
                     <strong class="text-white font-semibold">(189)</strong>
                 </span>
             
-                <span class="inline-flex items-center gap-1.5 text-slate-200 text-[11px] font-medium">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-medium">
                     <span class="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
                     <span>דור ה' - בני חימשים</span>
                     <strong class="text-white font-semibold">(115)</strong>
@@ -637,7 +571,7 @@
     </div>
 
     <!-- Mobile Desktop-Tip Floating Banner (Mobile Only) -->
-    <div id="mobileDesktopTip" class="no-print sm:hidden fixed bottom-4 left-3 right-3 z-40 rounded-2xl bg-[#F8F3E6] border-2 border-[#B8862D] shadow-2xl p-4 text-[#162232] hidden" role="dialog" aria-label="טיפ">
+    <div id="mobileDesktopTip" class="no-print sm:hidden fixed bottom-4 left-3 right-3 z-40 rounded-2xl bg-[#F8F3E6] border-2 border-[#B8862D] shadow-2xl p-4 text-[#162232]" role="dialog" aria-label="טיפ">
         <button id="closeMobileTipXBtn" type="button" title="סגור" aria-label="סגור" class="absolute top-2.5 left-2.5 w-7 h-7 rounded-full bg-[#E8DCC3] hover:bg-[#DECDA9] text-[#152842] text-xs font-extrabold flex items-center justify-center cursor-pointer transition border border-[#B8862D]/70">✕</button>
         <div class="flex items-start gap-2.5 pl-6">
             <span class="text-lg leading-none shrink-0 mt-0.5" aria-hidden="true">💡</span>
@@ -645,7 +579,6 @@
                 <p class="font-extrabold text-sm text-[#8C6018]">טיפ</p>
                 <p class="text-[#26364A]">האתר פועל טוב גם בנייד, אך בגרסת המחשב זמינות יכולות נוספות:</p>
                 <ol class="list-decimal pr-4 space-y-0.5 text-[#26364A]">
-                    <li><strong class="text-[#132133]">תרשים זרימה</strong> – צפייה רחבה בכל השושלת.</li>
                     <li><strong class="text-[#132133]">סטטיסטיקה ומפת התיישבות</strong> – התפלגות צאצאים ובתי אב לפי ענף ויישוב בארץ.</li>
                     <li><strong class="text-[#132133]">הדפסה ושמירה כ־PDF</strong>.</li>
                 </ol>
@@ -2305,6 +2238,7 @@
 1 NAME שמואל /צימרינג/
 2 GIVN שמואל
 2 SURN צימרינג
+2 NICK שמוליק
 1 SEX M
 1 FAMS @F49@
 0 @I225@ INDI
@@ -2378,8 +2312,8 @@
 1 NOTE מקומות מגורים / מסלול: רחובות
 1 NOTE תאריכים ופרטים: אביגיל: 1979
 0 @I235@ INDI
-1 NAME שמואל /שקרי/
-2 GIVN שמואל
+1 NAME שמוליק /שקרי/
+2 GIVN שמוליק
 2 SURN שקרי
 1 SEX M
 1 FAMS @F51@
@@ -2932,10 +2866,10 @@
 2 SURN כפיר
 1 SEX M
 1 BIRT
-2 DATE 4 OCT 1945
+2 DATE 5 OCT 1945
 1 DEAT Y
 2 DATE 11 AUG 1970
-1 NOTE תאריכים ופרטים: בנימין־זאב: 4.10.1945 - 11.8.1970 (ט' אב תש"ל) • נפל ברמת מגשימים, רמת הגולן
+1 NOTE תאריכים ופרטים: בנימין־זאב: 5.10.1945 - 11.8.1970 (ט' אב תש"ל) • נפל ברמת מגשימים, רמת הגולן
 1 NOTE תואר: הי"ד
 1 FAMS @F69@
 0 @I344@ INDI
@@ -4054,7 +3988,7 @@
 2 SURN מכטינגר
 1 SEX F
 1 BIRT
-2 DATE 20 MAY 1990
+2 DATE 1990
 1 FAMC @F106@
 1 NOTE תאריכים ופרטים: 1990
 0 @I475@ INDI
@@ -4063,7 +3997,7 @@
 2 SURN מכטינגר
 1 SEX M
 1 BIRT
-2 DATE 23 JAN 1992
+2 DATE 1992
 1 FAMC @F106@
 1 NOTE תאריכים ופרטים: 1992
 0 @I476@ INDI
@@ -4072,7 +4006,7 @@
 2 SURN מכטינגר
 1 SEX M
 1 BIRT
-2 DATE 2 NOV 1993
+2 DATE 1993
 1 FAMC @F106@
 1 NOTE תאריכים ופרטים: 1993
 0 @I477@ INDI
@@ -4081,7 +4015,7 @@
 2 SURN מכטינגר
 1 SEX F
 1 BIRT
-2 DATE 3 DEC 1956
+2 DATE 1956
 1 FAMC @F105@
 1 FAMS @F106@
 1 NOTE מקומות מגורים / מסלול: ישראל
@@ -4092,7 +4026,7 @@
 2 SURN מכטינגר
 1 SEX M
 1 BIRT
-2 DATE 13 JAN 1954
+2 DATE 1954
 1 FAMS @F106@
 0 @I479@ INDI
 1 NAME יונה /איידמן/
@@ -4100,7 +4034,7 @@
 2 SURN איידמן
 1 SEX M
 1 BIRT
-2 DATE 30 DEC 1991
+2 DATE 1991
 1 FAMC @F107@
 1 NOTE תאריכים ופרטים: 1991
 0 @I480@ INDI
@@ -4109,7 +4043,7 @@
 2 SURN איידמן
 1 SEX M
 1 BIRT
-2 DATE 22 APR 1994
+2 DATE 1994
 1 FAMC @F107@
 1 NOTE תאריכים ופרטים: 1994
 0 @I481@ INDI
@@ -4118,7 +4052,7 @@
 2 SURN איידמן
 1 SEX F
 1 BIRT
-2 DATE 10 FEB 1959
+2 DATE 1959
 1 FAMC @F105@
 1 FAMS @F107@
 1 NOTE מקומות מגורים / מסלול: ניו ג'רזי, ארה"ב
@@ -4128,18 +4062,6 @@
 2 GIVN מייקל
 2 SURN איידמן
 1 SEX M
-1 BIRT
-2 DATE 20 DEC 1954
-1 FAMS @F107@
-1 NOTE מקומות מגורים / מסלול: ניו ג'רזי, ארה"ב
-1 NOTE תאריכים ופרטים: דפנה: 1959 | מייקל: 1954 | נישואין: 1986
-0 @I482@ INDI
-1 NAME מייקל /איידמן/
-2 GIVN מייקל
-2 SURN איידמן
-1 SEX M
-1 BIRT
-2 DATE 1954
 1 FAMS @F107@
 0 @I483@ INDI
 1 NAME שמואל /פירר/
@@ -4999,14 +4921,14 @@
 1 CHIL @I475@
 1 CHIL @I476@
 1 MARR
-2 DATE 20 SEP 1987
+2 DATE 1987
 0 @F107@ FAM
 1 HUSB @I482@
 1 WIFE @I481@
 1 CHIL @I479@
 1 CHIL @I480@
 1 MARR
-2 DATE 10 APR 1986
+2 DATE 1986
 0 @F108@ FAM
 1 HUSB @I489@
 1 WIFE @I490@
@@ -5321,8 +5243,6 @@
         // ==========================================
         const state = {
             view: 'tree',
-            treeMode: 'list', // 'list' | 'flow'
-            flowZoom: 0.9,
             selectedBranch: 'all',
             showBranchStats: false,
             showIsraelMap: false,
@@ -5343,7 +5263,6 @@
             israelLeafletLayerGroup: null,
             yahrzeitSortMode: 'chronological', // 'chronological' | 'hebrew_month'
             archiveBranch: 'all', // 'all' | 'general' | branchId
-            archiveType: 'all', // 'all' | 'photo' | 'document' | 'letter'
             expandedNodes: new Set()
         };
 
@@ -5374,13 +5293,13 @@
                 id: 'menachem_fuhrer_youtube_video',
                 branch: 'menachem_fuhrer',
                 type: 'video',
-                title: 'סרטון – מנחם פירר',
-                subtitle: 'YouTube',
+                title: 'מנחם פירר מספר את קורות חייו',
+                subtitle: '',
                 year: '',
                 url: 'https://youtu.be/-RM2DB5M83I?si=6m6TtmKGv8oFcsUo',
                 src: 'https://img.youtube.com/vi/-RM2DB5M83I/hqdefault.jpg',
                 fallback: 'https://placehold.co/480x360/1E3A5F/FFFFFF?text=YouTube+Video',
-                desc: 'קישור לצפייה בסרטון ב־YouTube באזור של מנחם ושרה פירר.'
+                desc: ''
             },
             {
                 id: 'birkat_yaakov_title_page_1786',
@@ -5392,13 +5311,13 @@
                 url: 'https://hebrewbooks.org/8594',
                 src: 'archive/birkat-yaakov-1786.pdf',
                 fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=%D7%91%D7%A8%D7%9B%D7%AA+%D7%99%D7%A2%D7%A7%D7%91+(1786)',
-                desc: 'דף השער של הספר "ברכת יעקב" מאת רבי יעקב בן רבי ברוך אב"ד טוטשין – נין של בעל ה"תוספות יום טוב" – אשר נדפס בעיר לבוב (למברג). בדף השער בולטת תופעה ביבליוגרפית ידועה: הדפסת המילה "אמשטרדם" באותיות ענקיות למטרות שיווק ומיתוג, כשמעליה באותיות זעירות "בדפוס ה"ה התורני... באותיות". בחלקו העליון מופיע אישור צנזורה רשמי בגרמנית: "Ist erlaubt zu drucken Lemberg den 14ten July 1786".'
+                desc: ''
             },
             {
                 id: 'megilat_yuchasin_tashlach_tyt',
                 branch: 'general',
                 type: 'document',
-                title: "מגילת יוחסין תשל''ח תוספות יום טוב",
+                title: 'מגילת יוחסין "תוספות יום טוב"',
                 subtitle: 'תל־אביב, תשל"ח (1978)',
                 year: '1978',
                 src: 'archive/megillat-yuchasin-5738-tosfot-yom-tov.pdf',
@@ -5412,7 +5331,7 @@
                 title: 'הזמנה לחתונה – זלמן וטוני',
                 subtitle: 'קלן, 5.6.1928 (י"ז בסיוון תרפ"ח)',
                 year: '1928',
-                src: 'archive/הזמנה לחתונה זלמן וטוני, קלן, 1928.jpg',
+                src: 'archive/הזמנה לחתונה זלמן וטוני, קלן, 1928.tif',
                 fallback: 'https://placehold.co/640x240/F7F2E7/1E3A5F?text=Wedding+Invitation+1928',
                 desc: 'הזמנה דו־לשונית (עברית וגרמנית) לחתונת שלמה־זלמן קלוץ (בן יעקב קלוץ מפריסטיק) וטויבע (טוני) פירר (בת פנחס ואלטה־חנה פירר מקלן), שהתקיימה ביום ג\' פרשת בהעלותך, י"ז בסיוון תרפ"ח (5.6.1928) בשעה 6 אחה"צ בקלן, Kämmergasse 18.'
             },
@@ -5527,13 +5446,24 @@
                 desc: 'תצלום דיוקן של אברהם־אריה־לייב (לייביש) וגולדה (גוסטי, לבית אופן) פירר בברלין, 1 בדצמבר 1936.'
             },
             {
+                id: 'pitovsky_family_with_shmuel',
+                branch: 'liza_pitovsky',
+                type: 'photo',
+                title: 'משפחת פיטובסקי עם שמואל (מוללו)',
+                subtitle: 'ליזה ומשה פיטובסקי, ילדיהם ושמואל (מוללו) פירר',
+                year: '',
+                src: 'archive/pitovsky family with shmuel.jpg',
+                fallback: 'https://placehold.co/480x480/F7F2E7/1E3A5F?text=Pitovsky+Family+%26+Shmuel',
+                desc: 'תצלום של לואיזה (ליזה) ומשה פיטובסקי עם ילדיהם (מרים, מיכאלה ואיתמר) לצד אחיה של ליזה, שמואל (מוללו) פירר.'
+            },
+            {
                 id: 'pitovsky_family_portrait',
                 branch: 'liza_pitovsky',
                 type: 'photo',
                 title: 'משפחת פיטובסקי',
                 subtitle: 'משה וליזה פיטובסקי עם ילדיהם מרים, מיכאלה ואיתמר',
                 year: '',
-                src: 'archive/pitovski_liza,moshe,miryam,michaela,itamar.jpg',
+                src: 'archive/pitovski_liza,moshe,miryam,michaela,itamar.tif',
                 fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Pitovsky+Family',
                 desc: 'תצלום משפחתי של משה ולואיזה (ליזה) פיטובסקי עם שלושת ילדיהם: מרים, מיכאלה ואיתמר.'
             },
@@ -5547,6 +5477,17 @@
                 src: 'archive/zalman-toni-pinchas-hannah-cologne.jpg',
                 fallback: 'https://placehold.co/640x420/F7F2E7/1E3A5F?text=Zalman+Toni+Pinhas+Hanna',
                 desc: 'תצלום משפחתי בקלן שבגרמניה: פנחס ואלטה־חנה פירר (יושבים) עם בתם הבכורה טויבע (טוני) ובעלה שלמה־זלמן קלוץ (עומדים).'
+            },
+            {
+                id: 'shmuel_fuhrer_tombstone',
+                branch: 'shmuel_fuhrer',
+                type: 'photo',
+                title: 'מצבת שמואל (מוללו) פירר',
+                subtitle: 'כ"ד בכסלו תרפ"א – י"ח בתמוז תשע"ז (05/12/1920 – 11/07/2017)',
+                year: '2017',
+                src: 'archive/tombstone-shmuel-fuhrer.jpg',
+                fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Shmuel+Fuhrer+Tombstone',
+                desc: 'מצבתו של שמואל (מוללו) פירר ב"ר פנחס וחנה ז"ל. נולד כ"ד כסלו תרפ"א (05/12/1920), נלב"ע י"ח תמוז תשע"ז (11/07/2017).'
             }
         ];
 
@@ -5616,10 +5557,99 @@
                         lat: 49.6249,
                         lng: 20.6970,
                         zoom: 8
+                    },
+                    {
+                        year: "1911–1914",
+                        pillName: "אנטוורפן",
+                        name: "אנטוורפן, בלגיה",
+                        mapQuery: "Antwerp, Belgium",
+                        mapUrl: "https://maps.app.goo.gl/SFfS8p4LiRA4A9aV9",
+                        region: "בלגיה",
+                        role: "לימוד ליטוש יהלומים ולידת לואיזה־ליזה (1912)",
+                        desc: "בשנת 1911 יצא פנחס לאנטוורפן שבבלגיה בעקבות אחיו הבכור חיים כדי ללמוד את מלאכת ליטוש היהלומים. לאחר שהתאקלם הצטרפה אליו אלטה־חנה עם הילדים, ושם נולדה בתם הרביעית לואיזה־ליזה (1912). עם פרוץ מלחמת העולם הראשונה (אוגוסט 1914) גורשו הנתינים האוסטרו־הונגרים מבלגיה.",
+                        highlights: [
+                            "יציאת פנחס לאנטוורפן ללמוד ליטוש יהלומים (1911)",
+                            "לידת הבת הרביעית לואיזה (ליזה) באנטוורפן (1912)",
+                            "גירוש המשפחה מבלגיה עם פרוץ מלחמת העולם הראשונה (אוגוסט 1914)"
+                        ],
+                        lat: 51.2194,
+                        lng: 4.4025,
+                        zoom: 10
+                    },
+                    {
+                        year: "1913–1917",
+                        pillName: "לנדשטול",
+                        name: "לנדשטול, גרמניה",
+                        mapQuery: "Landstuhl, Germany",
+                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Landstuhl,+Germany",
+                        region: "חבל הריין, גרמניה",
+                        role: "פתיחת עסק למכירות ואיחוד המשפחה לאחר הגירוש מבלגיה",
+                        desc: "עוד ב־1913 הקדימה אלטה־חנה ועברה לעיירה לנדשטול שבגרמניה, שם פתחה עסק למכירות ולגביית תשלומים ברחבי חבל הריין. באוגוסט 1914 התאחדו עמה פנחס והילדים לאחר שגורשו מאנטוורפן. מכיוון שלא עמד לרשותם חינוך יהודי מספק בלנדשטול, עברו בינואר 1917 לקלן.",
+                        highlights: [
+                            "פתיחת עסק עצמאי למכירות וגבייה ברחבי חבל הריין (1913)",
+                            "איחוד המשפחה בלנדשטול לאחר הגירוש מאנטוורפן (אוגוסט 1914)"
+                        ],
+                        lat: 49.4139,
+                        lng: 7.5714,
+                        zoom: 10
+                    },
+                    {
+                        year: "1917–1936",
+                        pillName: "קלן",
+                        name: "קלן (Altstadt-Süd), גרמניה",
+                        mapQuery: "Altstadt-Süd, Cologne, Germany",
+                        mapUrl: "https://maps.app.goo.gl/VCsR46aQp4ZPF3VQ6",
+                        region: "רובע Altstadt-Süd, קלן, גרמניה",
+                        role: "הקמת בית וקהילה בקלן, לידת 3 ילדים צעירים והחיים עד העלייה (1936)",
+                        desc: "בינואר 1917 עברה המשפחה לקלן והתגוררה בכמה דירות סמוכות בלב העיר העתיקה (רובע Altstadt-Süd): תחילה ברחוב Agrippastraße, משם ל־Krummer Büchel ובסביבות 1934 לרחוב Blaubach. בקלן נולדו שלושת ילדיהם הצעירים: רחל (1918), שמואל (1920) וישעיהו (1922). הם נמנו עם קהילת \"עדת ישורון\" והקימו עסק מצליח לכלי מיטה וריהוט, עד לעלייתם לארץ ישראל במרץ 1936.",
+                        highlights: [
+                            "לידת רחל (1918), שמואל (1920) וישעיהו (1922)",
+                            "חברות בקהילה האורתודוקסית \"עדת ישורון\" (הרב ד\"ר עמנואל קרליבך)",
+                            "חיסול העסק בשלהי 1935 ועלייה לארץ ישראל במרץ 1936"
+                        ],
+                        lat: 50.9278,
+                        lng: 6.9585,
+                        zoom: 11
+                    },
+                    {
+                        year: "1936–1940",
+                        pillName: "כפר פינס",
+                        name: "כפר פינס",
+                        mapQuery: "תורה ועבודה 32, כפר פינס",
+                        mapUrl: "https://maps.app.goo.gl/mGUrJ3BMGTMz9kL97",
+                        region: "השרון הצפוני, ישראל",
+                        role: "עלייה לארץ ישראל (מרץ 1936) ומגורים אצל הבן מנחם־מנדל",
+                        desc: "במרץ 1936 עלו פנחס, אלטה־חנה ושלושת ילדיהם הצעירים (רחל, שמואל וישעיהו) לארץ ישראל בעזרת בנם מנחם־מנדל ובתם ליזה ובעלה משה פיטובסקי. בתחילה התגוררו בכפר פינס בבית בן שני חדרים, מטבח קטן ומרפסת פתוחה שבנה עבורם מנחם־מנדל. לאחר פטירת פנחס ב־1953 שבה אלטה־חנה להתגורר בכפר פינס עד פטירתה ב־1970.",
+                        highlights: [
+                            "עלייה לארץ ישראל מקלן במרץ 1936",
+                            "מגורים בבית שבנה עבורם מנחם־מנדל בכפר פינס (1936–1940)",
+                            "חזרת אלטה־חנה לכפר פינס לאחר פטירת פנחס (1953–1970)"
+                        ],
+                        lat: 32.4735,
+                        lng: 35.0067,
+                        zoom: 11
+                    },
+                    {
+                        year: "1940–1953",
+                        pillName: "ירושלים",
+                        name: "ירושלים (רחוב מאה שערים)",
+                        mapQuery: "Mea Shearim St, Jerusalem, Israel",
+                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Mea+Shearim+Street,+Jerusalem,+Israel",
+                        region: "ירושלים, ישראל",
+                        role: "מגורים ברחוב מאה שערים וקבורה בהר המנוחות",
+                        desc: "בינואר 1940 עברו פנחס ואלטה־חנה להתגורר ברחוב מאה שערים שבירושלים. פנחס נפטר בז' בשבט תשי\"ג (23.1.1953) ונטמן בהר המנוחות שבגבעת שאול. אלטה־חנה נפטרה בכפר פינס בה' בשבט תש\"ל (12.1.1970) ונטמנה לצדו בהר המנוחות.",
+                        highlights: [
+                            "מעבר לירושלים (רחוב מאה שערים) בינואר 1940",
+                            "פטירת פנחס: ז' בשבט תשי\"ג (23.1.1953) – הר המנוחות, ירושלים",
+                            "פטירת אלטה־חנה: ה' בשבט תש\"ל (12.1.1970) – הר המנוחות, ירושלים"
+                        ],
+                        lat: 31.7878,
+                        lng: 35.2225,
+                        zoom: 13
                     }
                 ],
                 milestones: [
-                    { icon: "", label: "נישואין: 5.6.1928 (קלן, גרמניה)", stopIndex: 2 }
+                    { icon: "aliyah", label: "עלייה: מרץ 1936 (קלן ← כפר פינס)", stopIndex: 4 }
                 ]
             },
             toni_klotz: {
@@ -5919,7 +5949,7 @@
                         mapUrl: "https://maps.app.goo.gl/VgDFcjFWfp3jonwV8",
                         region: "ארץ ישראל",
                         role: "עלייה לארץ ישראל (ספטמבר 1932), קבוצת רודגס ונישואין עם שרה (1934)",
-                        desc: "על פי תעודת העלייה המקורית שהונפקה במשרד הארץ־ישראלי בברלין - עלה לארץ ישראל בספטמבר 1932. הפליג ארצה מנמל טריאסטה, איטליה באונייה Adria, והצטרף ל<a href=\"https://shimur.org/signs/%D7%A7%D7%99%D7%91%D7%95%D7%A5-%D7%A8%D7%95%D7%93%D7%92%D7%A1/\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"שלט שימור: קיבוץ רודגס (המועצה לשימור אתרים)\" class=\"text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition\">קבוצת רודגס</a> בפתח תקווה, שם עבד בחקלאות ובבניין. ב־1934 נישאו מנחם ושרה בקבוצה.",
+                        desc: "על פי תעודת העלייה המקורית שהונפקה במשרד הארץ־ישראלי בברלין - עלה לארץ ישראל בספטמבר 1932. הפליג ארצה מנמל טריאסטה, איטליה באונייה Adria, והצטרף ל<a href=\"https://he.wikipedia.org/wiki/%D7%A7%D7%91%D7%95%D7%A6%D7%AA_%D7%A8%D7%95%D7%93%D7%92%D7%A1\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"ערך בוויקיפדיה: קבוצת רודגס\" class=\"text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition\">קבוצת רודגס</a> בפתח תקווה, שם עבד בחקלאות ובבניין. ב־1934 נישאו מנחם ושרה בקבוצה.",
                         highlights: [
                             "עלייה ארצה בספטמבר 1932 באונייה \"אדריה\" מטריאסטה, הצטרפות לקבוצת רודגס בפתח תקווה ול\"ארגון א' אינטנסיבי של הפועל המזרחי\"",
                             "נישואין לשרה (מושקוביץ) בשנת תרצ\"ד (1934)"
@@ -6192,41 +6222,23 @@
                     },
                     {
                         year: "1946",
-                        pillName: "רפיח",
-                        name: "מחנה המעצר ברפיח",
+                        pillName: "רפיח ולטרון",
+                        name: "מחנות המעצר ברפיח ובלטרון",
                         mapQuery: "Rafah",
-                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Rafah",
-                        region: "רפיח (המנדט הבריטי)",
+                        region: "רפיח ולטרון (המנדט הבריטי)",
                         role: "מעצר בידי הבריטים (11.9.1946)",
-                        desc: "ב־11.9.1946 נעצר בעוצר בריטי בתל אביב ונכלא תחילה במחנה המעצר ברפיח (לצד יצחק רבין ושמואל טולדנו; טופל שם ע\"י ד\"ר חיים שיבא).",
+                        desc: "ב־11.9.1946 נעצר בעוצר בריטי בתל אביב ונכלא במחנה המעצר ברפיח (לצד יצחק רבין ושמואל טולדנו; טופל שם ע\"י ד\"ר חיים שיבא) ובהמשך בלטרון.",
                         highlights: [
-                            "מעצר בידי הבריטים (11.9.1946) וכליאה במחנה המעצר ברפיח"
+                            "מעצר בידי הבריטים (11.9.1946) וכליאה במחנות המעצר ברפיח ובלטרון"
                         ],
                         lat: 31.2969,
                         lng: 34.2436,
-                        zoom: 9
-                    },
-                    {
-                        year: "1946",
-                        pillName: "לטרון",
-                        name: "מחנה המעצר בלטרון",
-                        mapQuery: "Latrun, Israel",
-                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Latrun,+Israel",
-                        region: "לטרון (המנדט הבריטי)",
-                        role: "העברה ללטרון לקראת השחרור (1946)",
-                        desc: "לאחר תקופת המעצר ברפיח הועבר שמואל ללטרון לעשרת הימים האחרונים לפני שחרורו.",
-                        highlights: [
-                            "העברה למחנה המעצר בלטרון לפני השחרור (1946)"
-                        ],
-                        lat: 31.8389,
-                        lng: 34.9781,
-                        zoom: 10
+                        zoom: 8
                     },
                     {
                         year: "1947–1949",
                         name: "תל אביב",
                         mapQuery: "Tel Aviv, Israel",
-                        mapUrl: "https://maps.app.goo.gl/ZYzNz8CmoQzNiPuE9",
                         region: "תל אביב, חזית הדרום והגליל",
                         role: "מגורים ברחוב ריינס ולחימה במלחמת העצמאות (1948–1949)",
                         desc: "ב־1947 התגורר ברחוב ריינס בתל אביב, ובמלחמת העצמאות לחם כתותחן אנטי־טנקי בחזית הדרום מול הצבא המצרי (קיבוץ ניר עם), היה עד להפגזת ה\"<a href=\"https://he.wikipedia.org/wiki/%D7%90%D7%9C%D7%98%D7%9C%D7%A0%D7%94\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"ערך בוויקיפדיה: אלטלנה\" class=\"text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition\">אלטלנה</a>\" בחוף תל אביב, ולחם בגליל העליון (מחניים) ובנגב מול רפיח עד שחרורו ב־1949 בדרגת סמל.",
@@ -6259,7 +6271,7 @@
                         mapQuery: "Ra'anana, Israel",
                         region: "השרון, ישראל",
                         role: "השיבה ארצה (ספטמבר 1969) והתיישבות ברעננה",
-                        desc: "בספטמבר 1969 חזרו שמואל וגבי לישראל עם הבנות מוניקה ודפנה, והתיישבו ברעננה. שמואל נפטר ב־2017 וגבי נפטרה ב־2025. שניהם טמונים בהר המנוחות בירושלים.",
+                        desc: "בספטמבר 1969 חזרו שמואל וגבי לישראל יחד עם שתי בנותיהם מוניקה ודפנה, והתיישבו ברעננה. שמואל נפטר ב־2017 וגבי נפטרה ב־2025. שניהם טמונים בהר המנוחות בירושלים.",
                         highlights: [
                             "ספטמבר 1969: שיבה לישראל עם גבי והבנות מוניקה ודפנה והתיישבות ברעננה",
                             "פטירת שמואל (11.7.2017) ופטירת גבי (29.5.2025)"
@@ -6355,8 +6367,7 @@
         const ISRAEL_STANDALONE_PLACES = new Set([
             'ירושלים', 'רחובות', 'נתניה', 'מרכז שפירא', 'מודיעין',
             'מבשרת ציון', 'לוד', 'חריש', 'אשדוד', 'מעלה אדומים',
-            'רמת בית שמש', 'כפר פינס', 'פתח תקווה', 'נוף איילון',
-            'גבעת שמואל', 'בית זית'
+            'רמת בית שמש', 'כפר פינס', 'פתח תקווה', 'נוף איילון'
         ]);
 
         const ISRAEL_RESIDENT_SHORT_NAMES = {
@@ -6375,9 +6386,9 @@
             'חננאל־מאיר וורדית כפיר': 'חננאל וורדית כפיר',
             'בנימין־זאב (בני) ומלכה לב': 'בני ומלכה לב',
             'בנימין (ביני) ואפרת כפיר': 'ביני ואפרת כפיר',
-            'תרצה ושמואל (שמוליק) צימרינג': 'תרצה ושמואל צימרינג',
+            'תרצה ושמואל (שמוליק) צימרינג': 'תרצה ושמוליק צימרינג',
             'ישראל ובתיה (גולדברג) כפיר': 'ישראל ובתיה כפיר',
-            'אביגיל־יונית ושמואל שקרי': 'אביגיל ושמואל שקרי',
+            'אביגיל־יונית ושמוליק שקרי': 'אביגיל ושמוליק שקרי',
             'לאה ויוסף־שלמה קצבורג': 'לאה ויוסף קצבורג',
             'שרה (שרי) ואברהם (אבי) ברטיש': 'שרי ואבי ברטיש',
             'בנימין־זאב (ביני) ושולמית־אביגיל (שולה) כפיר': 'ביני ושולה כפיר',
@@ -6884,7 +6895,7 @@
                                     הודות לראיית הנולד של ההורים ובעזרת הצאצאים מנחם וליזה שהקדימו לעלות ארצה, עזבו פנחס, חנה ושלושת ילדיהם הצעירים שהיו מתחת לגיל 18 (רחל, שמואל וישעיהו) את קלן במרץ 1936 וכך ניצלו חייהם. היה זה כשנתיים וחצי לפני ${mapLink('https://he.wikipedia.org/wiki/%D7%92%D7%99%D7%A8%D7%95%D7%A9_%D7%96%D7%91%D7%95%D7%A0%D7%A9%D7%99%D7%9F', 'ערך בוויקיפדיה: גירוש זבונשין', '"גירוש זבונשין"')} באוקטובר 1938, שבו גורשו מגרמניה יהודים בעלי אזרחות פולנית - ובהם טוני וזלמן וכן לייביש וגוסטי. מנחם ניסה להשיג רישיון עלייה גם לאחיו הגדול לייביש אך לא הצליח; לעומת זאת, הצליח להשיג סרטיפיקט תוך זמן קצר לסבו ולסבתו, בנימין־זאב ודינה ליפסקר - הוריה של אמו חנה.
                                 </p>
                                 <p class="mt-2.5">
-                                    את הסרטיפיקט להורים השיגו כך: מנחם השתדל אצל משה שפירא (אז נציג הפועל המזרחי בסוכנות היהודית ולימים שר הפנים), וכדי לעמוד בדרישת הבריטים להוכחת יכולת כלכלית ("בעלי הון"), נרשמו בתם ליזה ובעלה משה פיטובסקי כערבים וכמבקשי הרישיון - כשותפים במסעדה <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">"קפה פרברוב" שברחוב יפו ליד כיכר ציון</mark> בירושלים. במהלך מלחמת העולם השנייה ולאחריה נהג פנחס לומר ביידיש: <em>"ווען נישט מענדל, וואָלטן מיר געהאַט אַ מיתה משונה"</em> (אלמלא מנדל, היינו מתים מיתה משונה).
+                                    את הסרטיפיקט להורים השיגו כך: מנחם השתדל אצל ${mapLink('https://he.wikipedia.org/wiki/%D7%97%D7%99%D7%99%D7%9D_%D7%9E%D7%A9%D7%94_%D7%A9%D7%A4%D7%99%D7%A8%D7%90', 'ערך בוויקיפדיה: חיים משה שפירא', 'משה שפירא')} (אז נציג הפועל המזרחי בסוכנות היהודית ולימים שר הפנים), וכדי לעמוד בדרישת הבריטים להוכחת יכולת כלכלית ("בעלי הון"), נרשמו בתם ליזה ובעלה משה פיטובסקי כערבים וכמבקשי הרישיון - כשותפים במסעדה <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">"קפה פרברוב" שברחוב יפו ליד כיכר ציון</mark> בירושלים. במהלך מלחמת העולם השנייה ולאחריה נהג פנחס לומר ביידיש: <em>"ווען נישט מענדל, וואָלטן מיר געהאַט אַ מיתה משונה"</em> (אלמלא מנדל, היינו מתים מיתה משונה).
                                 </p>
                             </div>
                         </div>
@@ -6905,7 +6916,7 @@
                                 הוריה של אלטה־חנה, <strong>בנימין־זאב</strong> בן משה־אריה (~1860 – י"ג בניסן תש"ה, 27.3.1945) ו<strong>דינה</strong> <span class="font-normal text-slate-600">(פרידמן)</span> בת מנחם־מנדל (ילידת ברדיוב שבסלובקיה, 1862 – ז' בכסלו תש"ג, 16.11.1942) <strong>ליפסקר</strong> – שנישאו בברדיוב בסביבות 1880 וקבעו את ביתם בדוקלה – עלו ארצה מדוקלה בשנת 1937 בעזרת מנחם פירר, שהשיג עבורם סרטיפיקט. הם התגוררו בירושלים ונטמנו בהר הזיתים. <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">אחיה של אלטה־חנה היו <strong>מרדכי</strong> ו<strong>גיטל</strong> <span class="font-normal text-slate-600">(גוטהרר)</span> מדוקלה.</mark>
                             </p>
                             <p>
-                                סבה מצד אמה, <strong>ר' מנחם־מנדל פרידמן מצאנז</strong> (1840–1903 לערך), עלה לארץ ישראל בשנים שבהן מעטים בלבד זכו לכך (סביב 1885–1890), ונטמן בצפת. עלייתו נעשתה בברכתו של האדמו"ר <strong>${mapLink('https://meoreigalicia.com/p/2047600', 'מאורי גליציה: רבי יחזקאל שרגא הלברשטאם', 'רבי יחזקאל שרגא הלברשטאם')}</strong> <span class="text-xs text-slate-500">(${mapLink('https://he.wikipedia.org/wiki/%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C_%D7%A9%D7%A8%D7%92%D7%90_%D7%94%D7%9C%D7%91%D7%A8%D7%A9%D7%98%D7%90%D7%9D', 'ערך בוויקיפדיה: יחזקאל שרגא הלברשטאם', 'ויקיפדיה')})</span> משינאווא (בנו בכורו של בעל ה"דברי חיים" מצאנז), אשר ביקר בעצמו בארץ בשנת 1869, פעל רבות למען יישובה והקים בצפת מקווה ואת "${mapLink('https://www.hamichlol.org.il/%D7%91%D7%99%D7%AA_%D7%94%D7%9E%D7%93%D7%A8%D7%A9_%D7%A6%D7%90%D7%A0%D7%96_(%D7%A6%D7%A4%D7%AA)', 'ערך בהמכלול: בית המדרש צאנז (צפת)', 'בית המדרש צאנז')}". לימים, כשעלתה בתו דינה ליפסקר ארצה בשנת 1937, עוד חיו בצפת זקנים שזכרו את אביה. מנחם פירר נהג לציין שילדיו ובני דורם שנולדו בארץ הם כבר <em>"דור חמישי בארץ ישראל"</em>.
+                                סבה מצד אמה, <strong>ר' מנחם־מנדל פרידמן מצאנז</strong> (1840–1903 לערך), עלה לארץ ישראל בשנים שבהן מעטים בלבד זכו לכך (סביב 1885–1890), ונטמן בצפת. עלייתו נעשתה בברכתו של האדמו"ר <strong>${mapLink('https://he.wikipedia.org/wiki/%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C_%D7%A9%D7%A8%D7%92%D7%90_%D7%94%D7%9C%D7%91%D7%A8%D7%A9%D7%98%D7%90%D7%9D', 'ערך בוויקיפדיה: יחזקאל שרגא הלברשטאם', 'רבי יחזקאל שרגא הלברשטאם')}</strong> משינאווא (בנו בכורו של בעל ה"דברי חיים" מצאנז), אשר ביקר בעצמו בארץ בשנת 1869, פעל רבות למען יישובה והקים בצפת מקווה ואת "${mapLink('https://www.hamichlol.org.il/%D7%91%D7%99%D7%AA_%D7%94%D7%9E%D7%93%D7%A8%D7%A9_%D7%A6%D7%90%D7%A0%D7%96_(%D7%A6%D7%A4%D7%AA)', 'ערך בהמכלול: בית המדרש צאנז (צפת)', 'בית המדרש צאנז')}". לימים, כשעלתה בתו דינה ליפסקר ארצה בשנת 1937, עוד חיו בצפת זקנים שזכרו את אביה. מנחם פירר נהג לציין שילדיו ובני דורם שנולדו בארץ הם כבר <em>"דור חמישי בארץ ישראל"</em>.
                             </p>
                             <p>
                                 סיפורם של פנחס ואלטה־חנה פירר משקף פרק מרכזי בתולדות יהדות גליציה וחסידות צאנז: משורשים עמוקים בקהילות גליציה ובחצר החסידות, דרך תלאות המלחמות וההגירה במערב אירופה, ועד לבניית משפחה ענפה בת שבעה ענפים ושושלת של מאות צאצאים בארץ ישראל ובתפוצות.
@@ -6916,147 +6927,146 @@
                         </div>
                     </div>
 
-                    <!-- Mini Rabbinic Lineage Flowchart -->
-                    <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200">
-                        <div class="flex items-center gap-2.5 mb-5">
-                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-100/80 text-amber-900 border border-amber-300/80 shrink-0" aria-hidden="true">
-                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="9" y="3" width="6" height="4" rx="1"></rect>
-                                    <rect x="3" y="17" width="6" height="4" rx="1"></rect>
-                                    <rect x="15" y="17" width="6" height="4" rx="1"></rect>
-                                    <path d="M12 7v5"></path>
-                                    <path d="M6 17v-3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"></path>
-                                </svg>
-                            </span>
-                            <div>
-                                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">
-                                    שלשלת הרבנים והייחוס
-                                </h3>
-                                <p class="text-xs text-slate-500">
-                                    מבעלי התוספות ובעל ה"תוספות יום־טוב" ועד לאיחוד שושלות פירר וליפסקר
-                                </p>
-                            </div>
+                    <!-- Lineage Flowchart at the bottom of History & Lineage -->
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                        <div class="text-center mb-6">
+                            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">
+                                תרשים זרימה: שלשלת הייחוס ואיחוד המשפחות
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                                כל האישים המוזכרים בפרק "תולדות וייחוס" – מצאנז, שאנץ, דוקלה וברדיוב ועד פנחס, אלטה־חנה ושבעת ילדיהם
+                            </p>
                         </div>
 
-                        <div class="overflow-x-auto pb-2" dir="ltr">
-                            <div dir="rtl" class="flex flex-col items-center min-w-[540px] mx-auto">
-                                <!-- 1. Rash mi-Sens -->
-                                <div class="w-64 rounded-xl border-2 border-[#B8862D] bg-amber-50/70 px-3 py-2 text-center shadow-2xs">
-                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">רבי שמשון משאנץ (הר"ש)</div>
-                                    <div class="text-[11px] text-slate-600">1150–1214 • מבעלי התוספות</div>
-                                </div>
-                                <div class="flex flex-col items-center py-0.5 text-slate-400">
-                                    <span class="h-3 border-r-2 border-dashed border-slate-300"></span>
-                                    <span class="text-[10px] font-medium px-2">דורות ביניים</span>
-                                    <span class="h-3 border-r-2 border-dashed border-slate-300"></span>
-                                </div>
-                                <!-- 2. Tosfot Yom Tov -->
-                                <div class="w-64 rounded-xl border-2 border-[#B8862D] bg-amber-50/70 px-3 py-2 text-center shadow-2xs">
-                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">בעל ה"תוספות יום־טוב"</div>
-                                    <div class="text-[11px] text-slate-600">1579–1654 • ר' יום־טוב ליפמן הלר</div>
-                                </div>
-                                <div class="flex flex-col items-center py-0.5 text-slate-400">
-                                    <span class="h-3 border-r-2 border-dashed border-slate-300"></span>
-                                    <span class="text-[10px] font-medium px-2">דורות ביניים</span>
-                                    <span class="h-3 border-r-2 border-dashed border-slate-300"></span>
-                                </div>
-                                <!-- 3. Rabbi Yaakov of Tuchyn -->
-                                <div class="w-64 rounded-xl border border-[#8BA3C1] bg-slate-50 px-3 py-2 text-center shadow-2xs">
-                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">רבי יעקב ב"ר ברוך</div>
-                                    <div class="text-[11px] text-slate-600">אב"ד טוטשין • מחבר "ברכת יעקב"</div>
-                                </div>
-                                <div class="h-4 border-r-2 border-[#93A8C1]"></div>
-                                <!-- 4. Rabbi Eliyahu Bergman -->
-                                <div class="w-64 rounded-xl border border-[#8BA3C1] bg-slate-50 px-3 py-2 text-center shadow-2xs">
-                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">רבי אליהו ברגמן ("אלי"ש דיין")</div>
-                                    <div class="text-[11px] text-slate-600">ראב"ד צאנז • אצל ה"דברי חיים" ובנו</div>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                            <!-- Right Column (in RTL): Pinchas Fuhrer's Lineage -->
+                            <div class="flex flex-col items-center space-y-2">
+                                <div class="px-4 py-1.5 rounded-full bg-[#1E3A5F] text-white text-xs font-extrabold tracking-wide shadow-2xs">
+                                    שושלת פנחס פירר
                                 </div>
 
-                                <!-- Sanz Admorim Connection -->
-                                <div class="mt-3 px-3.5 py-2.5 rounded-xl border border-dashed border-[#B8862D]/70 bg-amber-50/40 w-full max-w-xl">
-                                    <div class="text-[11px] font-bold text-[#8C6018] text-center mb-2">חצר חסידות צאנז (זיקה וקשרי רבנות)</div>
-                                    <div class="flex flex-wrap items-center justify-center gap-2">
-                                        <div class="rounded-lg border border-[#B8862D] bg-white px-2.5 py-1.5 text-center shadow-2xs">
-                                            <div class="text-[11px] font-extrabold text-slate-900">הרב חיים הלברשטאם</div>
-                                            <div class="text-[10px] text-slate-500">ה"דברי חיים" מצאנז</div>
-                                        </div>
-                                        <span class="text-slate-400 text-xs" aria-hidden="true">←</span>
-                                        <div class="rounded-lg border border-[#8BA3C1] bg-white px-2.5 py-1.5 text-center shadow-2xs">
-                                            <div class="text-[11px] font-extrabold text-slate-900">הרב אהרן הלברשטאם</div>
-                                            <div class="text-[10px] text-slate-500">בנו • צאנז</div>
-                                        </div>
-                                        <span class="text-slate-400 text-xs" aria-hidden="true">|</span>
-                                        <div class="rounded-lg border border-[#8BA3C1] bg-white px-2.5 py-1.5 text-center shadow-2xs">
-                                            <div class="text-[11px] font-extrabold text-slate-900">הרב יחזקאל שרגא הלברשטאם</div>
-                                            <div class="text-[10px] text-slate-500">בנו בכורו • שינאווא</div>
-                                        </div>
+                                <div class="w-full max-w-sm rounded-xl bg-slate-50 border border-slate-300 p-3 text-center shadow-2xs">
+                                    <div class="text-[11px] font-bold text-slate-500">1150–1214 • שאנץ / עכו</div>
+                                    <div class="text-sm font-extrabold text-slate-900">רבי שמשון משאנץ (הר"ש)</div>
+                                    <div class="text-xs text-slate-600">נינו של רש"י דרך מרים והריב"ן • אחיו של הריצב"א</div>
+                                </div>
+
+                                <div class="flex flex-col items-center text-slate-400">
+                                    <div class="h-4 border-r-2 border-dashed border-slate-300"></div>
+                                    <span class="text-[10px] text-slate-500">דורות חלקיים / לא ידועים</span>
+                                    <div class="h-3 border-r-2 border-dashed border-slate-300"></div>
+                                </div>
+
+                                <div class="w-full max-w-sm rounded-xl bg-slate-50 border border-slate-300 p-3 text-center shadow-2xs">
+                                    <div class="text-[11px] font-bold text-slate-500">1579–1654 • פראג וקרקוב</div>
+                                    <div class="text-sm font-extrabold text-slate-900">בעל ה"תוספות יום־טוב"</div>
+                                    <div class="text-xs text-slate-600">רבי יום־טוב ליפמן הלר ולרשטיין</div>
+                                </div>
+
+                                <div class="flex flex-col items-center text-slate-400">
+                                    <div class="h-4 border-r-2 border-dashed border-slate-300"></div>
+                                    <span class="text-[10px] text-slate-500">דורות חלקיים / לא ידועים</span>
+                                    <div class="h-3 border-r-2 border-dashed border-slate-300"></div>
+                                </div>
+
+                                <div class="w-full max-w-sm rounded-xl bg-slate-50 border border-slate-300 p-3 text-center shadow-2xs">
+                                    <div class="text-[11px] font-bold text-slate-500">המאה ה־18 • טוטשין</div>
+                                    <div class="text-sm font-extrabold text-slate-900">רבי יעקב ב"ר ברוך</div>
+                                    <div class="text-xs text-slate-600">מחבר "ברכת יעקב" (1784)</div>
+                                </div>
+
+                                <div class="h-4 border-r-2 border-slate-400"></div>
+
+                                <div class="w-full max-w-sm rounded-xl bg-amber-50/70 border border-amber-300 p-2.5 text-center">
+                                    <div class="text-xs font-bold text-slate-800">ברוך ברגמן</div>
+                                    <div class="text-[11px] text-slate-500">(דור ביניים – בן או חתן רבי יעקב)</div>
+                                </div>
+
+                                <div class="h-4 border-r-2 border-slate-400"></div>
+
+                                <div class="w-full max-w-sm grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div class="rounded-xl bg-slate-50 border border-slate-300 p-2.5 text-center shadow-2xs">
+                                        <div class="text-[10px] font-bold text-slate-500">~1814 • גורליץ'</div>
+                                        <div class="text-xs font-extrabold text-slate-900">צבי־הירש פירר</div>
+                                        <div class="text-[10px] text-slate-600">6 ילדים (אברהם־לייב, שמואל, אשר־זעליג, שעיה־ברוך, נפתלי)</div>
+                                    </div>
+                                    <div class="rounded-xl bg-slate-50 border border-slate-300 p-2.5 text-center shadow-2xs">
+                                        <div class="text-[10px] font-bold text-slate-500">~1820 • צאנז</div>
+                                        <div class="text-xs font-extrabold text-slate-900">רבי אליהו ברגמן</div>
+                                        <div class="text-[10px] text-slate-600">"אלי"ש דיין" (ראב"ד צאנז)</div>
                                     </div>
                                 </div>
 
-                                <div class="h-3 border-r-2 border-[#93A8C1]"></div>
+                                <div class="h-4 border-r-2 border-slate-400"></div>
 
-                                <!-- Split to Fuhrer & Lipsker / Friedman -->
-                                <ul class="fc-tree-ul w-full max-w-3xl">
-                                    <li class="fc-tree-li flex-1">
-                                        <div class="w-52 rounded-xl border border-slate-300 bg-white px-3 py-2 text-center shadow-2xs">
-                                            <div class="text-xs font-extrabold text-slate-900">רחל־פרומה (ברגמן) ואברהם־לייב פירר</div>
-                                            <div class="text-[11px] text-slate-500">מייסדי ענף פירר בצאנז</div>
-                                        </div>
-                                        <div class="h-4 border-r-2 border-[#93A8C1]"></div>
-                                        <div class="flex flex-wrap items-start justify-center gap-2.5">
-                                            <div class="flex flex-col items-center">
-                                                <div class="w-48 rounded-xl border border-slate-300 bg-white px-3 py-2 text-center shadow-2xs">
-                                                    <div class="text-xs font-extrabold text-slate-900">שמואל ומרים־בלומה (מנדל) פירר</div>
-                                                    <div class="text-[11px] text-slate-500">הוריו של פנחס פירר</div>
-                                                </div>
-                                                <div class="h-4 border-r-2 border-[#93A8C1]"></div>
-                                                <div class="w-44 rounded-xl border-2 border-[#1E3A5F] bg-[#EEF3F9] px-3 py-2 text-center shadow-xs">
-                                                    <div class="text-xs sm:text-sm font-extrabold text-[#1E3A5F]">פנחס פירר</div>
-                                                    <div class="text-[11px] text-slate-600">1882–1953</div>
-                                                </div>
-                                            </div>
-                                            <!-- Collateral Rabbinic Branch: Fuhrer -->
-                                            <div class="flex flex-col items-center rounded-xl border border-dashed border-[#8BA3C1] bg-slate-50/70 p-2">
-                                                <div class="text-[10px] font-bold text-[#1E3A5F] mb-1">ענף רבני פירר (בן־דוד)</div>
-                                                <div class="w-36 rounded-lg border border-[#8BA3C1] bg-white px-2 py-1 text-center shadow-2xs">
-                                                    <div class="text-[11px] font-extrabold text-slate-900">הרב שמואל פירר</div>
-                                                    <div class="text-[10px] text-slate-500">ראב"ד קרוסנו</div>
-                                                </div>
-                                                <div class="h-2.5 border-r-2 border-[#93A8C1]"></div>
-                                                <div class="w-36 rounded-lg border border-[#8BA3C1] bg-white px-2 py-1 text-center shadow-2xs">
-                                                    <div class="text-[11px] font-extrabold text-slate-900">הרב יוסף־משה פירר</div>
-                                                    <div class="text-[10px] text-slate-500">ראב"ד רימנוב</div>
-                                                </div>
-                                                <div class="h-2.5 border-r-2 border-[#93A8C1]"></div>
-                                                <div class="w-36 rounded-lg border border-[#8BA3C1] bg-white px-2 py-1 text-center shadow-2xs">
-                                                    <div class="text-[11px] font-extrabold text-slate-900">הרב בנציון פירר</div>
-                                                    <div class="text-[10px] text-slate-500">רב וסופר</div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </li>
-                                    <li class="fc-tree-li flex-1">
-                                        <div class="w-52 rounded-xl border border-[#8BA3C1] bg-slate-50 px-3 py-2 text-center shadow-2xs">
-                                            <div class="text-xs font-extrabold text-slate-900">ר' מנחם־מנדל פרידמן מצאנז</div>
-                                            <div class="text-[11px] text-slate-500">מקורב לאדמו"ר משינאווא • נטמן בצפת</div>
-                                        </div>
-                                        <div class="h-4 border-r-2 border-[#93A8C1]"></div>
-                                        <div class="w-52 rounded-xl border border-slate-300 bg-white px-3 py-2 text-center shadow-2xs">
-                                            <div class="text-xs font-extrabold text-slate-900">בנימין־זאב ודינה (פרידמן) ליפסקר</div>
-                                            <div class="text-[11px] text-slate-500">דוקלה → ירושלים (1937)</div>
-                                        </div>
-                                        <div class="h-4 border-r-2 border-[#93A8C1]"></div>
-                                        <div class="w-48 rounded-xl border-2 border-[#1E3A5F] bg-[#EEF3F9] px-3 py-2 text-center shadow-xs">
-                                            <div class="text-xs sm:text-sm font-extrabold text-[#1E3A5F]">אלטה־חנה (ליפסקר)</div>
-                                            <div class="text-[11px] text-slate-600">1883–1970</div>
-                                        </div>
-                                    </li>
-                                </ul>
-
-                                <!-- Union Footer -->
-                                <div class="mt-2 px-4 py-1.5 rounded-full bg-[#FBF7EE] text-[#1E3A5F] border-2 border-[#B8862D] text-xs font-extrabold shadow-xs">
-                                    נישואי פנחס ואלטה־חנה בדוקלה • 1904 (תרס"ד)
+                                <div class="w-full max-w-sm grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div class="rounded-xl bg-slate-50 border border-slate-300 p-2.5 text-center shadow-2xs">
+                                        <div class="text-[10px] font-bold text-slate-500">צאנז (~1859)</div>
+                                        <div class="text-xs font-extrabold text-slate-900">אברהם־לייב ורחל־פרומה</div>
+                                        <div class="text-[10px] text-slate-600">(ברגמן) פירר</div>
+                                    </div>
+                                    <div class="rounded-xl bg-slate-50 border border-slate-300 p-2.5 text-center shadow-2xs">
+                                        <div class="text-[10px] font-bold text-slate-500">ילידי ~1840</div>
+                                        <div class="text-xs font-extrabold text-slate-900">זלקה וליבה מנדל</div>
+                                        <div class="text-[10px] text-slate-600">הורי מרים־בלומה</div>
+                                    </div>
                                 </div>
+
+                                <div class="h-4 border-r-2 border-slate-400"></div>
+
+                                <div class="w-full max-w-sm rounded-xl bg-blue-50/70 border-2 border-[#1E3A5F]/40 p-3 text-center shadow-xs">
+                                    <div class="text-sm font-extrabold text-slate-900">שמואל ומרים־בלומה (מנדל) פירר</div>
+                                    <div class="text-[11px] text-slate-600 mt-0.5">צאנז • אחים ואחיות של פנחס: חיים, נתן, מלכה־אלה, זלְקֶע־אשר, אפרים, איטה</div>
+                                </div>
+                            </div>
+
+                            <!-- Left Column (in RTL): Alta-Chana Lipsker's Lineage -->
+                            <div class="flex flex-col items-center space-y-2">
+                                <div class="px-4 py-1.5 rounded-full bg-[#B8862D] text-white text-xs font-extrabold tracking-wide shadow-2xs">
+                                    שושלת אלטה־חנה ליפסקר
+                                </div>
+
+                                <div class="w-full max-w-sm grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2">
+                                    <div class="rounded-xl bg-slate-50 border border-slate-300 p-2.5 text-center shadow-2xs">
+                                        <div class="text-[10px] font-bold text-slate-500">דוקלה</div>
+                                        <div class="text-xs font-extrabold text-slate-900">ר' משה־אריה ליפסקר</div>
+                                        <div class="text-[10px] text-slate-600">אבי בנימין־זאב</div>
+                                    </div>
+                                    <div class="rounded-xl bg-slate-50 border border-slate-300 p-2.5 text-center shadow-2xs">
+                                        <div class="text-[10px] font-bold text-slate-500">1840–1903 • צאנז ← צפת</div>
+                                        <div class="text-xs font-extrabold text-slate-900">ר' מנחם־מנדל פרידמן</div>
+                                        <div class="text-[10px] text-slate-600">עלה בברכת האדמו"ר משינאווא</div>
+                                    </div>
+                                </div>
+
+                                <div class="h-5 border-r-2 border-slate-400"></div>
+
+                                <div class="w-full max-w-sm rounded-xl bg-amber-50/80 border-2 border-[#B8862D]/50 p-3 text-center shadow-xs">
+                                    <div class="text-[11px] font-bold text-slate-500">דוקלה ← ירושלים (עלייה 1937)</div>
+                                    <div class="text-sm font-extrabold text-slate-900">בנימין־זאב ודינה (פרידמן) ליפסקר</div>
+                                    <div class="text-[11px] text-slate-600 mt-0.5">ילדיהם הנוספים: מרדכי וגיטל (גוטהרר) מדוקלה</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Convergence Node -->
+                        <div class="mt-6 flex flex-col items-center">
+                            <div class="h-5 border-r-2 border-[#B8862D]"></div>
+                            <div class="w-full max-w-xl rounded-2xl bg-gradient-to-r from-[#EFE5D8] via-[#F8F3EC] to-[#FFFEFC] border-2 border-[#B8862D] p-4 text-center shadow-md">
+                                <div class="text-xs font-bold text-[#8C6018]">נישואין: דוקלה, י"ג באלול תרס"ד (24.8.1904) • עלייה: מרץ 1936</div>
+                                <div class="text-base sm:text-lg font-extrabold text-[#132133] mt-0.5">
+                                    פנחס (1882–1953) ואלטה־חנה (1883–1970) פירר
+                                </div>
+                            </div>
+                            <div class="h-5 border-r-2 border-[#1E3A5F]"></div>
+                            <div class="w-full max-w-4xl grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-center">
+                                <div class="rounded-xl bg-slate-50 border border-slate-300 p-2 text-xs font-bold text-slate-900">1. טויבע<br><span class="font-normal text-[10px] text-slate-500">(קלוץ)</span></div>
+                                <div class="rounded-xl bg-slate-50 border border-slate-300 p-2 text-xs font-bold text-slate-900">2. אברהם־אריה<br><span class="font-normal text-[10px] text-slate-500">(לייביש)</span></div>
+                                <div class="rounded-xl bg-slate-50 border border-slate-300 p-2 text-xs font-bold text-slate-900">3. מנחם־מנדל<br><span class="font-normal text-[10px] text-slate-500">(כפר פינס)</span></div>
+                                <div class="rounded-xl bg-slate-50 border border-slate-300 p-2 text-xs font-bold text-slate-900">4. לואיזה<br><span class="font-normal text-[10px] text-slate-500">(פיטובסקי)</span></div>
+                                <div class="rounded-xl bg-slate-50 border border-slate-300 p-2 text-xs font-bold text-slate-900">5. רחל<br><span class="font-normal text-[10px] text-slate-500">(לאופר)</span></div>
+                                <div class="rounded-xl bg-slate-50 border border-slate-300 p-2 text-xs font-bold text-slate-900">6. שמואל<br><span class="font-normal text-[10px] text-slate-500">(מוללו)</span></div>
+                                <div class="rounded-xl bg-slate-50 border border-slate-300 p-2 text-xs font-bold text-slate-900 col-span-2 sm:col-span-1">7. ישעיהו<br><span class="font-normal text-[10px] text-slate-500">(איזי)</span></div>
                             </div>
                         </div>
                     </div>
@@ -7373,119 +7383,6 @@
             matches[normalized].scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
-        function renderFlowchartNode(node, depth = 0, q = '') {
-            if (!node) return '';
-            const totalDesc = countTreeDescendants(node);
-            const isSelfMatch = q && nodeMatchesQuery(node, q);
-            const hasChildMatch = q && (node.marriages || []).some(m => (m.children || []).some(ch => subtreeHasMatch(ch, q)));
-            const isExpanded = state.expandedNodes.has(node.id) || hasChildMatch;
-
-            const genBorders = [
-                'border-t-4 border-t-blue-500 border-slate-300 bg-white',
-                'border-t-4 border-t-emerald-500 border-slate-300 bg-white',
-                'border-t-4 border-t-violet-500 border-slate-300 bg-white',
-                'border-t-4 border-t-orange-400 border-slate-300 bg-white',
-                'border-t-4 border-t-cyan-500 border-slate-300 bg-white'
-            ];
-            const cardBorder = genBorders[Math.min(depth, genBorders.length - 1)];
-
-            const headingHtml = formatCoupleHeading(node);
-
-            const allChildren = (node.marriages || []).flatMap(m => m.children || []);
-            const childrenUlHtml = (allChildren.length > 0 && isExpanded)
-                ? `<ul class="fc-tree-ul">
-                        ${allChildren.map(ch => renderFlowchartNode(ch, depth + 1, q)).join('')}
-                   </ul>`
-                : '';
-
-            return `
-                <li class="fc-tree-li">
-                    <div class="w-40 sm:w-44 flex-1 flex flex-col justify-between rounded-xl border ${cardBorder} ${isSelfMatch ? 'search-match-card ring-2 ring-amber-500 bg-amber-50/90' : ''} p-2.5 shadow-xs text-center transition hover:shadow-md select-none">
-                        <div class="text-xs sm:text-[13px] font-extrabold text-slate-900 leading-snug">
-                            ${highlightText(headingHtml, q)}
-                        </div>
-                        ${totalDesc > 0 ? `
-                            <div class="mt-2 pt-1.5 border-t border-slate-100 flex justify-center">
-                                <button type="button" data-toggle-node="${node.id}" class="toggle-node-btn w-full py-1 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
-                                    isExpanded
-                                        ? 'bg-[#E6ECF4] text-[#1E3A5F] border-[#B4C4D8] hover:bg-[#D9E3F0]'
-                                        : 'bg-[#1E3A5F] text-white border-[#1E3A5F] hover:bg-[#2A4F7E]'
-                                }">
-                                    ${isExpanded ? `▾ הסתר (${totalDesc})` : `▸ צאצאים (${totalDesc})`}
-                                </button>
-                            </div>
-                        ` : ''}
-                    </div>
-                    ${childrenUlHtml}
-                </li>
-            `;
-        }
-
-        function renderFlowchartTree(branchesToShow, q) {
-            const visibleRoots = branchesToShow
-                .map(b => buildDescendantTree(b.indiId, 0))
-                .filter(root => root && (!q || subtreeHasMatch(root, q)));
-
-            if (visibleRoots.length === 0) {
-                return `
-                    <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500">
-                        לא נמצאו תוצאות תואמות לחיפוש בתרשים.
-                    </div>
-                `;
-            }
-
-            const zoomPercent = Math.round(state.flowZoom * 100);
-
-            return `
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                    <!-- Flowchart Toolbar -->
-                    <div class="no-print px-4 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div class="flex items-center gap-2 text-slate-700 font-semibold">
-                            <svg class="w-4 h-4 text-amber-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
-                                <path d="M9 18h6"></path>
-                                <path d="M10 22h4"></path>
-                            </svg>
-                            <span>ניתן לגרור את התרשים או לשנות את מרחק התצוגה</span>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            <div class="inline-flex items-center rounded-xl bg-[#EEF3F9] border-2 border-[#8BA3C1] overflow-hidden shadow-xs">
-                                <button id="flowZoomOutBtn" type="button" title="הקטן תצוגה" class="w-8 h-7 bg-[#1E3A5F] hover:bg-[#2A4F7E] text-white font-extrabold text-sm transition cursor-pointer flex items-center justify-center">
-                                    −
-                                </button>
-                                <span id="flowZoomLabel" class="px-2.5 py-0.5 bg-white font-mono font-extrabold text-[#1E3A5F] min-w-[3.4rem] text-center border-x border-[#8BA3C1]">
-                                    ${zoomPercent}%
-                                </span>
-                                <button id="flowZoomInBtn" type="button" title="הגדל תצוגה" class="w-8 h-7 bg-[#1E3A5F] hover:bg-[#2A4F7E] text-white font-extrabold text-sm transition cursor-pointer flex items-center justify-center">
-                                    +
-                                </button>
-                            </div>
-                            <button id="flowZoomFitBtn" type="button" title="התאם את כל רוחב התרשים למסך" class="px-2.5 py-1 rounded-lg bg-[#E8EFF7] hover:bg-[#DCE7F4] border border-[#9BB3CF] font-bold text-[#1E3A5F] cursor-pointer">
-                                התאם למסך
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Scrollable & Draggable Flowchart Viewport -->
-                    <div id="flowchartViewport" class="w-full overflow-auto max-h-[74vh] p-4 sm:p-6 cursor-grab active:cursor-grabbing bg-[#F6F8FB]" style="touch-action: pan-x pan-y;" dir="ltr">
-                        <div id="flowchartCanvas" dir="rtl" class="inline-flex flex-col items-center min-w-full origin-top transition-transform duration-150" style="transform: scale(${state.flowZoom});">
-                            <!-- Root Patriarch & Matriarch Node -->
-                            <div id="flowchartRootCard" class="w-72 sm:w-80 rounded-2xl bg-white border-2 border-[#1E3A5F] p-3.5 shadow-md text-center">
-                                <div class="text-base sm:text-lg font-extrabold text-slate-900">
-                                    פנחס ואלטה־חנה <span class="font-normal text-slate-600">(ליפסקר)</span> פירר
-                                </div>
-                            </div>
-
-                            <!-- Branches & Descendants -->
-                            <ul id="flowchartRootList" class="fc-tree-ul">
-                                ${visibleRoots.map(root => renderFlowchartNode(root, 0, q)).join('')}
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
         function renderTreeView() {
             const q = state.searchQuery.trim().toLowerCase();
             const printDateStr = new Date().toLocaleDateString('he-IL', {
@@ -7512,17 +7409,16 @@
             const selectedBranchFormattedTitle = selectedBranchDef
                 ? selectedBranchDef.title.replace(/^\d+\.\s*/, '').trim()
                 : '';
-            const selectedBranchLetterMatch = (BRANCH_SHORT_LABELS[state.selectedBranch] || '').match(/^([א-ז])\./);
-            const selectedBranchLetter = selectedBranchLetterMatch ? selectedBranchLetterMatch[1] : '';
+            const selectedBranchShortLabel = (BRANCH_SHORT_LABELS[state.selectedBranch] || '').replace(/^[א-ז]\.\s*/, '');
             const printButtonLabel = state.selectedBranch === 'all'
                 ? 'הדפס הכל'
-                : `הדפסת ענף ${selectedBranchLetter}'`;
+                : `הדפסת ענף ${selectedBranchShortLabel}`;
             const printButtonAriaLabel = printButtonLabel.replace(/<[^>]*>/g, '');
             const printDocHeading = state.selectedBranch === 'all'
                 ? 'עץ משפחה - כל השושלת (צאצאי פנחס ואלטה־חנה פירר)'
                 : `עץ משפחה - ענף ${selectedBranchFormattedTitle}`;
 
-            const branchCardsHtml = state.treeMode === 'list' ? branchesToShow.map(b => {
+            const branchCardsHtml = branchesToShow.map(b => {
                 const treeRoot = buildDescendantTree(b.indiId, 0);
                 if (!treeRoot) return '';
                 if (q && !subtreeHasMatch(treeRoot, q)) return '';
@@ -7583,18 +7479,6 @@
                                 <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">
                                     ${highlightText(b.title, q)}
                                 </h3>
-                                ${isExpanded ? `
-                                    <button type="button" data-open-branch-flow="${b.id}" data-branch-indi="${b.indiId}" title="הצג ענף זה במצב תרשים זרימה" aria-label="הצג ענף זה במצב תרשים זרימה" class="no-print hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#EEF3F9] hover:bg-[#DCE7F4] text-[#1E3A5F] border border-[#9BB3CF] text-xs font-bold shadow-2xs transition cursor-pointer shrink-0">
-                                        <svg class="w-3.5 h-3.5 text-[#1E3A5F] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <rect x="9" y="3" width="6" height="4" rx="1"></rect>
-                                            <rect x="3" y="17" width="6" height="4" rx="1"></rect>
-                                            <rect x="15" y="17" width="6" height="4" rx="1"></rect>
-                                            <path d="M12 7v5"></path>
-                                            <path d="M6 17v-3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"></path>
-                                        </svg>
-                                        <span>תרשים זרימה</span>
-                                    </button>
-                                ` : ''}
                             </div>
                             ${allDatesParts.length > 0 ? `
                                 <div class="flex flex-col items-start gap-1.5 pt-0.5">
@@ -7617,10 +7501,10 @@
                         ${marriagesHtml}
                     </div>
                 `;
-            }).filter(Boolean).join('') : '';
+            }).filter(Boolean).join('');
 
             return `
-                <div class="${state.treeMode === 'flow' ? 'max-w-7xl' : 'max-w-5xl'} mx-auto space-y-3.5 sm:space-y-6">
+                <div class="max-w-5xl mx-auto space-y-3.5 sm:space-y-6">
                     <!-- Print-only Header -->
                     <div class="print-only-header hidden border-b-2 border-slate-800 pb-3 mb-4">
                         <h1 class="text-2xl font-extrabold text-slate-900">
@@ -7663,40 +7547,6 @@
                                 </svg>
                             </div>
 
-                            <!-- View Mode Switcher: List vs Flowchart (Hidden on mobile & tablet so only List view is shown) -->
-                            <div class="hidden xl:inline-flex items-center rounded-xl bg-[#1E3A5F] p-1 border border-[#152842] shadow-xs shrink-0" role="group" aria-label="סגנון תצוגת עץ">
-                                <button type="button" data-tree-mode="list" class="tree-mode-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs sm:text-sm transition cursor-pointer whitespace-nowrap ${
-                                    (!state.showBranchStats && !state.showIsraelMap && state.treeMode === 'list')
-                                        ? 'text-[#E8C474] font-extrabold border-b-2 border-[#E8C474] bg-white/10'
-                                        : 'text-white/85 hover:text-white font-medium border-b-2 border-transparent hover:bg-white/5'
-                                }">
-                                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <line x1="8" y1="6" x2="21" y2="6"></line>
-                                        <line x1="8" y1="12" x2="21" y2="12"></line>
-                                        <line x1="8" y1="18" x2="21" y2="18"></line>
-                                        <circle cx="4" cy="6" r="1.2" fill="currentColor"></circle>
-                                        <circle cx="4" cy="12" r="1.2" fill="currentColor"></circle>
-                                        <circle cx="4" cy="18" r="1.2" fill="currentColor"></circle>
-                                    </svg>
-                                    <span>רשימה</span>
-                                </button>
-                                <span class="w-px h-4 bg-white/20 mx-1" aria-hidden="true"></span>
-                                <button type="button" data-tree-mode="flow" class="tree-mode-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs sm:text-sm transition cursor-pointer whitespace-nowrap ${
-                                    (!state.showBranchStats && !state.showIsraelMap && state.treeMode === 'flow')
-                                        ? 'text-[#E8C474] font-extrabold border-b-2 border-[#E8C474] bg-white/10'
-                                        : 'text-white/85 hover:text-white font-medium border-b-2 border-transparent hover:bg-white/5'
-                                }">
-                                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <rect x="9" y="3" width="6" height="4" rx="1"></rect>
-                                        <rect x="3" y="17" width="6" height="4" rx="1"></rect>
-                                        <rect x="15" y="17" width="6" height="4" rx="1"></rect>
-                                        <path d="M12 7v5"></path>
-                                        <path d="M6 17v-3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"></path>
-                                    </svg>
-                                    <span>תרשים זרימה</span>
-                                </button>
-                            </div>
-
                             ${(!state.showBranchStats && !state.showIsraelMap && !state.isPreparingPrint && (state.expandedNodes.size > 0 || Boolean(q))) ? `
                                 <button id="collapseAllTreeBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-transparent hover:bg-slate-100 text-slate-600 hover:text-slate-900 border border-slate-200/90 text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap shrink-0">
                                     ▴ סגור הכל
@@ -7729,7 +7579,7 @@
                                 <span>מפת ארץ ישראל</span>
                             </button>
 
-                            ${(!state.showBranchStats && !state.showIsraelMap && state.treeMode === 'list') ? `
+                            ${(!state.showBranchStats && !state.showIsraelMap) ? `
                                 <button id="printTreeBtn" type="button" title="${printButtonAriaLabel} / שמירה כ־PDF" aria-label="${printButtonAriaLabel} / שמירה כ־PDF" class="inline-flex px-3 py-1.5 rounded-xl bg-[#f3efe2] hover:bg-[#ebe4d1] text-[#1c1b18] shadow-2xs border border-[#cfa84c] transition cursor-pointer items-center gap-1.5 shrink-0">
                                     <svg class="w-4 h-4 text-[#1c1b18] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <polyline points="6 9 6 2 18 2 18 9" />
@@ -7767,9 +7617,7 @@
                         ? renderBranchStatsCard()
                         : state.showIsraelMap
                             ? renderIsraelDescendantsMapView()
-                            : state.treeMode === 'flow'
-                                ? renderFlowchartTree(branchesToShow, q)
-                                : `
+                            : `
                         <!-- Patriarch & Matriarch Root Card -->
                         <div class="patriarch-root-card bg-gradient-to-r from-[#EFE5D8] via-[#F8F3EC] to-[#FFFEFC] rounded-2xl p-5 sm:p-6 shadow-md border-2 border-[#B8862D] border-r-[6px] border-r-[#1E3A5F]">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6">
@@ -7826,7 +7674,6 @@
                 ? places.find(p => p.key === state.israelSelectedPlace)
                 : null;
             const totalFamiliesInIsrael = places.reduce((sum, p) => sum + p.residents.length, 0);
-
 
             const placesToDisplayInList = selectedPlaceObj ? [selectedPlaceObj] : places;
 
@@ -8578,13 +8425,6 @@
                 { id: 'shmuel_fuhrer', label: 'ו. מוללו וגבי פירר' },
                 { id: 'yeshayahu_fuhrer', label: 'ז. איזי וחנה פירר' }
             ];
-            const typeTabs = [
-                { id: 'all', label: 'הכל' },
-                { id: 'photo', label: 'תמונות' },
-                { id: 'document', label: 'תעודות ומסמכים' },
-                { id: 'letter', label: 'מכתבים' },
-                { id: 'video', label: 'סרטונים' }
-            ];
             const typeLabels = {
                 photo: 'תמונה',
                 document: 'תעודה / מסמך',
@@ -8593,11 +8433,10 @@
             };
 
             const filteredItems = ARCHIVE_ITEMS.filter(item => {
-                const matchBranch = state.archiveBranch === 'all' || item.branch === state.archiveBranch;
-                return matchBranch;
+                return state.archiveBranch === 'all' || item.branch === state.archiveBranch;
             });
 
-            const getBranchLabel = (branchId) => (branchOptions.find(b => b.id === branchId) || { label: 'אזור כללי' }).label;
+            const getBranchLabel = (branchId) => ((branchOptions.find(b => b.id === branchId) || { label: 'אזור כללי' }).label || '').replace(/^[א-ז]\.\s*/, '');
 
             return `
                 <div class="max-w-5xl mx-auto space-y-6">
@@ -8617,7 +8456,7 @@
                             </div>
                         </div>
 
-                        <!-- Filter Toolbar: Branch Dropdown + Item Type Switcher -->
+                        <!-- Filter Toolbar: Branch Dropdown -->
                         <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
                             <div class="relative flex items-center w-full sm:w-auto sm:min-w-[260px]">
                                 <select id="archiveBranchSelect" aria-label="בחירת אזור בארכיון" class="appearance-none ${
@@ -8687,14 +8526,13 @@
                                         `}
                                         <div class="p-3.5 space-y-1.5 flex-1 flex flex-col justify-between">
                                             <div>
+                                                ${item.branch !== 'general' ? `
                                                 <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                                                    <span class="px-2 py-0.5 rounded-full bg-[#EEF3F9] border border-[#C6D5E6] text-[#1E3A5F] text-[10px] font-bold">
-                                                        ${typeLabels[item.type] || 'פריט'}
-                                                    </span>
                                                     <span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-950 text-[10px] font-bold">
                                                         ${getBranchLabel(item.branch)}
                                                     </span>
                                                 </div>
+                                                ` : ''}
                                                 <h3 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                                                     ${item.type === 'video' ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="hover:text-[#1E3A5F] hover:underline">${item.title}</a>` : (item.src && item.src.toLowerCase().endsWith('.pdf') ? `<a href="${item.src}" target="_blank" rel="noopener noreferrer" class="hover:text-[#1E3A5F] hover:underline">${item.title}</a>` : item.title)}
                                                 </h3>
@@ -8976,8 +8814,8 @@
             const directDescendants = stats.gen1 + stats.gen2 + stats.gen3 + stats.gen4 + stats.gen5;
 
             statsEl.innerHTML = `
-                <span class="text-slate-100 font-semibold text-center leading-relaxed">
-                    ${directDescendants} צאצאים • סה"כ ${stats.totalIndis} נפשות בעץ <br class="sm:hidden"><span class="font-normal text-[#b8cbe0]">(כולל בני זוג ואבות המשפחה)</span>
+                <span class="text-slate-100 font-semibold text-center tracking-wide">
+                    ${directDescendants} צאצאים • סה"כ ${stats.totalIndis} נפשות בעץ <br class="sm:hidden">(כולל בני זוג ואבות המשפחה)
                 </span>
             `;
 
@@ -8990,7 +8828,7 @@
             ];
 
             legendEl.innerHTML = legendItems.map(item => `
-                <span class="inline-flex items-center gap-1.5 text-slate-200 text-[11px] font-medium">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-medium">
                     <span class="w-2 h-2 rounded-full ${item.dot} shrink-0"></span>
                     <span>${item.label}</span>
                     <strong class="text-white font-semibold">(${item.count})</strong>
@@ -9084,8 +8922,6 @@
                 bindTreeEvents();
                 if (state.showIsraelMap) {
                     initOrUpdateIsraelLeafletMap();
-                } else if (state.treeMode === 'flow' && !state.searchQuery.trim()) {
-                    requestAnimationFrame(() => fitFlowchartToScreen());
                 }
                 if (state.searchQuery.trim() && !state.showIsraelMap) {
                     setTimeout(() => scrollToActiveSearchMatch(state.activeSearchMatchIdx), 40);
@@ -9246,59 +9082,28 @@
             return normalizeHebrewSearchText(plainHistory).includes(normQ);
         }
 
-        function fitFlowchartToScreen() {
-            const viewport = document.getElementById('flowchartViewport');
-            const canvas = document.getElementById('flowchartCanvas');
-            const label = document.getElementById('flowZoomLabel');
-            if (!viewport || !canvas) return;
-            const prevTransform = canvas.style.transform;
-            canvas.style.transform = 'scale(1)';
-            const contentWidth = canvas.scrollWidth || canvas.offsetWidth || 1;
-            const availWidth = Math.max(200, viewport.clientWidth - 48);
-            const nextZoom = Math.min(1.0, Math.max(0.35, Math.round((availWidth / contentWidth) * 100) / 100));
-            state.flowZoom = nextZoom;
-            canvas.style.transform = `scale(${state.flowZoom})`;
-            if (label) label.textContent = `${Math.round(state.flowZoom * 100)}%`;
-            if (prevTransform && !label) {
-                canvas.style.transform = `scale(${state.flowZoom})`;
-            }
-        }
-
         function bindTreeEvents() {
             const treeBranchSelect = document.getElementById('treeBranchFilterSelect');
             if (treeBranchSelect) {
                 treeBranchSelect.addEventListener('change', (e) => {
                     state.selectedBranch = e.target.value;
                     state.israelSelectedPlace = 'all';
-                    if (state.selectedBranch !== 'all') {
-                        const bDef = BRANCH_DEFS.find(b => b.id === state.selectedBranch);
-                        if (bDef && state.treeMode === 'flow') {
-                            state.expandedNodes.add(bDef.indiId);
-                        }
-                    }
                     renderCurrentView({ preserveScroll: false });
                 });
             }
 
-            document.querySelectorAll('.tree-mode-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const nextMode = btn.getAttribute('data-tree-mode');
-                    if (nextMode) {
-                        state.treeMode = nextMode;
-                        state.showBranchStats = false;
-                        state.showIsraelMap = false;
-                        renderCurrentView({ preserveScroll: false });
-                    }
-                });
-            });
-
             const collapseAllBtn = document.getElementById('collapseAllTreeBtn');
             if (collapseAllBtn) {
                 collapseAllBtn.addEventListener('click', () => {
+                    state.view = 'tree';
+                    state.selectedBranch = 'all';
+                    state.showBranchStats = false;
+                    state.showIsraelMap = false;
                     state.expandedNodes = new Set();
                     state.searchQuery = '';
                     state.activeSearchMatchIdx = 0;
                     renderCurrentView({ preserveScroll: false });
+                    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
                 });
             }
 
@@ -9344,21 +9149,6 @@
                 });
             });
 
-            document.querySelectorAll('[data-open-branch-flow]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const branchId = btn.getAttribute('data-open-branch-flow');
-                    const indiId = btn.getAttribute('data-branch-indi');
-                    if (branchId) {
-                        state.selectedBranch = branchId;
-                        state.treeMode = 'flow';
-                        state.showBranchStats = false;
-                        state.showIsraelMap = false;
-                        if (indiId) state.expandedNodes.add(indiId);
-                        renderCurrentView({ preserveScroll: false });
-                    }
-                });
-            });
-
             document.querySelectorAll('[data-select-stats-branch]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const branchId = btn.getAttribute('data-select-stats-branch');
@@ -9385,60 +9175,6 @@
                     resetPlaceBtn.addEventListener('click', () => {
                         state.israelSelectedPlace = 'all';
                         renderCurrentView();
-                    });
-                }
-            }
-
-            if (state.treeMode === 'flow') {
-                const updateFlowZoom = (nextZoom) => {
-                    state.flowZoom = Math.min(1.6, Math.max(0.3, Math.round(nextZoom * 100) / 100));
-                    const canvas = document.getElementById('flowchartCanvas');
-                    const label = document.getElementById('flowZoomLabel');
-                    if (canvas) canvas.style.transform = `scale(${state.flowZoom})`;
-                    if (label) label.textContent = `${Math.round(state.flowZoom * 100)}%`;
-                };
-
-                const zoomOutBtn = document.getElementById('flowZoomOutBtn');
-                const zoomInBtn = document.getElementById('flowZoomInBtn');
-                const zoomFitBtn = document.getElementById('flowZoomFitBtn');
-                if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => updateFlowZoom(state.flowZoom - 0.1));
-                if (zoomInBtn) zoomInBtn.addEventListener('click', () => updateFlowZoom(state.flowZoom + 0.1));
-                if (zoomFitBtn) zoomFitBtn.addEventListener('click', () => fitFlowchartToScreen());
-
-                const viewport = document.getElementById('flowchartViewport');
-                if (viewport) {
-                    // Block pinch-to-zoom inside the flowchart viewport
-                    viewport.addEventListener('touchmove', (e) => {
-                        if (e.touches && e.touches.length > 1) {
-                            e.preventDefault();
-                        }
-                    }, { passive: false });
-                    viewport.addEventListener('gesturestart', (e) => {
-                        e.preventDefault();
-                    }, { passive: false });
-
-                    let isDragging = false;
-                    let startX = 0;
-                    let startY = 0;
-                    let scrollLeft = 0;
-                    let scrollTop = 0;
-                    viewport.addEventListener('mousedown', (e) => {
-                        if (e.target.closest('button')) return;
-                        isDragging = true;
-                        startX = e.pageX - viewport.offsetLeft;
-                        startY = e.pageY - viewport.offsetTop;
-                        scrollLeft = viewport.scrollLeft;
-                        scrollTop = viewport.scrollTop;
-                    });
-                    viewport.addEventListener('mouseleave', () => { isDragging = false; });
-                    viewport.addEventListener('mouseup', () => { isDragging = false; });
-                    viewport.addEventListener('mousemove', (e) => {
-                        if (!isDragging) return;
-                        e.preventDefault();
-                        const x = e.pageX - viewport.offsetLeft;
-                        const y = e.pageY - viewport.offsetTop;
-                        viewport.scrollLeft = scrollLeft - (x - startX);
-                        viewport.scrollTop = scrollTop - (y - startY);
                     });
                 }
             }
@@ -9568,7 +9304,6 @@
                 homeLogoBtn.addEventListener('click', () => {
                     state.view = 'tree';
                     state.selectedBranch = 'all';
-                    state.treeMode = 'list';
                     state.showBranchStats = false;
                     state.showIsraelMap = false;
                     state.mapBranch = 'all';
@@ -9612,7 +9347,6 @@
                     const isAlreadyOnMapView = wasInMapView && nextView === 'map';
                     state.view = nextView;
                     if (nextView === 'tree') {
-                        state.treeMode = 'list';
                         state.showBranchStats = false;
                         state.showIsraelMap = false;
                         state.expandedNodes = new Set();
