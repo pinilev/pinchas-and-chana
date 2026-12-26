@@ -621,7 +621,7 @@
     </div>
 
     <!-- Mobile Desktop-Tip Floating Banner (Mobile Only) -->
-    <div id="mobileDesktopTip" class="no-print sm:hidden fixed bottom-4 left-3 right-3 z-40 rounded-2xl bg-[#F8F3E6] border-2 border-[#B8862D] shadow-2xl p-4 text-[#162232]" role="dialog" aria-label="טיפ">
+    <div id="mobileDesktopTip" class="no-print sm:hidden fixed bottom-4 left-3 right-3 z-40 rounded-2xl bg-[#F8F3E6] border-2 border-[#B8862D] shadow-2xl p-4 text-[#162232] hidden" role="dialog" aria-label="טיפ">
         <button id="closeMobileTipXBtn" type="button" title="סגור" aria-label="סגור" class="absolute top-2.5 left-2.5 w-7 h-7 rounded-full bg-[#E8DCC3] hover:bg-[#DECDA9] text-[#152842] text-xs font-extrabold flex items-center justify-center cursor-pointer transition border border-[#B8862D]/70">✕</button>
         <div class="flex items-start gap-2.5 pl-6">
             <span class="text-lg leading-none shrink-0 mt-0.5" aria-hidden="true">💡</span>
@@ -5382,7 +5382,7 @@
                 title: 'הזמנה לחתונה – זלמן וטוני',
                 subtitle: 'קלן, 5.6.1928 (י"ז בסיוון תרפ"ח)',
                 year: '1928',
-                src: 'archive/הזמנה לחתונה זלמן וטוני, קלן, 1928.tif',
+                src: 'archive/wedding-invitation-toni-and-zalman.jpg',
                 fallback: 'https://placehold.co/640x240/F7F2E7/1E3A5F?text=Wedding+Invitation+1928',
                 desc: 'הזמנה דו־לשונית (עברית וגרמנית) לחתונת שלמה־זלמן קלוץ (בן יעקב קלוץ מפריסטיק) וטויבע (טוני) פירר (בת פנחס ואלטה־חנה פירר מקלן), שהתקיימה ביום ג\' פרשת בהעלותך, י"ז בסיוון תרפ"ח (5.6.1928) בשעה 6 אחה"צ בקלן, Kämmergasse 18.'
             },
@@ -5415,7 +5415,7 @@
                 title: 'מצבת בנימין־זאב ליפסקר',
                 subtitle: 'הר הזיתים, ירושלים',
                 year: '1945',
-                src: 'archive/FastFoto_0726_a.jpg',
+                src: 'archive/tombstone-benjamin-zeev-lipsker.jpg',
                 fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Binyamin+Zeev+Lipsker',
                 desc: 'מצבתו של בנימין־זאב ליפסקר, אביה של אלטה־חנה פירר, בהר הזיתים בירושלים. כיתוב המצבה: "פ"נ הרה"ת ר\' בנימין זאב ב"ר משה אריה ליפסקר. נ\' י"ג ניסן תש"ה. תנצב"ה".'
             },
@@ -5426,7 +5426,7 @@
                 title: 'מצבת דינה ליפסקר',
                 subtitle: 'הר הזיתים, ירושלים',
                 year: '1942',
-                src: 'archive/FastFoto_0725_a.jpg',
+                src: 'archive/tombstone-dina-lipsker.jpg',
                 fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Dina+Lipsker',
                 desc: 'מצבתה של דינה ליפסקר (פרידמן), אמה של אלטה־חנה פירר, בהר הזיתים בירושלים. כיתוב המצבה: "הצוה"ח מ\' דינה ב"ר מנחם מנדיל ליפסקר מצאנז. נ\' ז\' כסלו תש"ג. תנצב"ה".'
             },
@@ -5492,7 +5492,7 @@
                 title: 'לייביש וגוסטי פירר',
                 subtitle: 'ברלין, 1.12.1936',
                 year: '1936',
-                src: 'archive/לייביש וגוסטי ברלין 1-12 -1936.jpg',
+                src: 'archive/leibish-and-gusti-berlin-1-12-1936.jpg',
                 fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Leibish+%26+Gusti+1936',
                 desc: 'תצלום דיוקן של אברהם־אריה־לייב (לייביש) וגולדה (גוסטי, לבית אופן) פירר בברלין, 1 בדצמבר 1936.'
             },
@@ -5503,7 +5503,7 @@
                 title: 'משפחת פיטובסקי',
                 subtitle: 'משה וליזה פיטובסקי עם ילדיהם מרים, מיכאלה ואיתמר',
                 year: '',
-                src: 'archive/pitovski_liza,moshe,miryam,michaela,itamar.tif',
+                src: 'archive/pitowsky-family.jpg',
                 fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Pitovsky+Family',
                 desc: 'תצלום משפחתי של משה ולואיזה (ליזה) פיטובסקי עם שלושת ילדיהם: מרים, מיכאלה ואיתמר.'
             },
@@ -5539,24 +5539,24 @@
             { branch: 'all', name: 'דינה בת מנחם־מנדל ליפסקר <span class="font-normal text-slate-600">(פרידמן)</span>', hebDate: 'ז\' בכסלו תש"ג', gregDate: '16.11.1942', relation: 'אמה של אלטה־חנה', place: 'הר הזיתים, ירושלים' },
             { branch: 'all', name: 'בנימין־זאב־וולף בן משה־אריה ליפסקר', hebDate: 'י"ג בניסן תש"ה', gregDate: '27.3.1945', relation: 'אביה של אלטה־חנה', place: 'הר הזיתים, ירושלים' },
             { branch: 'all', name: 'פנחס בן שמואל פירר', hebDate: 'ז\' בשבט תשי"ג', gregDate: '23.1.1953', relation: 'אבי המשפחה', place: 'הר המנוחות, ירושלים' },
-            { branch: 'all', name: 'אלטה־חנה בת בנימין־זאב־וולף פירר <span class="font-normal text-slate-600">(ליפסקר)</span>', hebDate: 'ה\' בשבט תש"ל', gregDate: '12.1.1970', relation: 'אם המשפחה', place: 'הר המנוחות, ירושלים' },
+            { branch: 'all', name: 'אלטה־חנה בת בנימין־זאב פירר <span class="font-normal text-slate-600">(ליפסקר)</span>', hebDate: 'ה\' בשבט תש"ל', gregDate: '12.1.1970', relation: 'אם המשפחה', place: 'הר המנוחות, ירושלים' },
             { branch: 'rachel_goldberg', name: 'רחל בת פנחס לאופר <span class="font-normal text-slate-600">(פירר)</span>', hebDate: 'ז\' באדר תשל"א', gregDate: '4.3.1971', relation: 'בת חמישית', place: 'הר המנוחות, ירושלים' },
-            { branch: 'toni_klotz', name: 'שלמה־זלמן קלוץ', hebDate: 'י"ח באלול תשל"ב', gregDate: '28.8.1972', relation: 'בעלה של טויבע', place: 'הר המנוחות, ירושלים' },
+            { branch: 'toni_klotz', name: 'שלמה־זלמן בן __________ קלוץ', hebDate: 'י"ח באלול תשל"ב', gregDate: '28.8.1972', relation: 'בעלה של טויבע', place: 'הר המנוחות, ירושלים' },
             { branch: 'toni_klotz', name: 'טויבע בת פנחס קלוץ <span class="font-normal text-slate-600">(פירר)</span>', hebDate: 'ד\' באב תשל"ט', gregDate: '28.7.1979', relation: 'בת בכורה', place: 'הר המנוחות, ירושלים' },
-            { branch: 'liza_pitovsky', name: 'משה פיטובסקי הכהן', hebDate: 'ל\' בניסן תשמ"ד', gregDate: '2.5.1984', relation: 'בעלה של ליזה־לואיזה', place: 'הר המנוחות, ירושלים' },
+            { branch: 'liza_pitovsky', name: 'משה בן __________ פיטובסקי הכהן', hebDate: 'ל\' בניסן תשמ"ד', gregDate: '2.5.1984', relation: 'בעלה של ליזה־לואיזה', place: 'הר המנוחות, ירושלים' },
             { branch: 'menachem_fuhrer', name: 'שרה בת יהודה פירר <span class="font-normal text-slate-600">(מושקוביץ)</span>', hebDate: 'י"א בתמוז תשמ"ט', gregDate: '14.7.1989', relation: 'אשת מנחם־מנדל', place: 'כפר פינס' },
             { branch: 'avraham_fuhrer', name: 'גולדה בת חיים פירר <span class="font-normal text-slate-600">(אופן)</span>', hebDate: 'תש"ן', gregDate: '1990', relation: 'אשת אברהם־אריה', place: 'ניו ג\'רזי' },
             { branch: 'menachem_fuhrer', name: 'מנחם־מנדל בן פנחס פירר', hebDate: 'ח\' באייר תשנ"ז', gregDate: '15.5.1997', relation: 'בן שלישי', place: 'כפר פינס' },
             { branch: 'yeshayahu_fuhrer', name: 'ישעיהו בן פנחס פירר', hebDate: 'י"ח באב תשנ"ז', gregDate: '21.8.1997', relation: 'בן שביעי (צעיר הבנים)', place: '-' },
-            { branch: 'rachel_goldberg', name: 'אריה לאופר', hebDate: 'כ"ז בניסן תשנ"ט', gregDate: '13.4.1999', relation: 'בעלה של רחל', place: 'הר המנוחות, ירושלים' },
+            { branch: 'rachel_goldberg', name: 'אריה בן __________ לאופר', hebDate: 'כ"ז בניסן תשנ"ט', gregDate: '13.4.1999', relation: 'בעלה של רחל', place: 'הר המנוחות, ירושלים' },
             { branch: 'liza_pitovsky', name: 'לואיזה (ליזה) בת פנחס פיטובסקי <span class="font-normal text-slate-600">(פירר)</span>', hebDate: 'כ"א באב תשס"ב', gregDate: '30.7.2002', relation: 'בת רביעית', place: 'הר המנוחות, ירושלים' },
-            { branch: 'menachem_fuhrer', name: 'יצחק לב', hebDate: 'י"ז בכסלו תשס"ט', gregDate: '14.12.2008', relation: 'בעלה של רות לב', place: 'עפרה' },
+            { branch: 'menachem_fuhrer', name: 'יצחק בן נתן־נטע לב', hebDate: 'י"ז בכסלו תשס"ט', gregDate: '14.12.2008', relation: 'בעלה של רות לב', place: 'עפרה' },
             { branch: 'avraham_fuhrer', name: 'אברהם־אריה־לייב בן פנחס פירר', hebDate: 'י\' באלול תשס"ט', gregDate: '30.8.2009', relation: 'בן שני', place: 'ניו ג\'רזי' },
             { branch: 'menachem_fuhrer', name: 'איתמר בן משה פיטובסקי הכהן', hebDate: 'כ"ז בשבט תש"ע', gregDate: '11.2.2010', relation: 'בן ליזה ומשה פיטובסקי', place: 'הר המנוחות, ירושלים' },
-            { branch: 'yeshayahu_fuhrer', name: 'חנה פירר', hebDate: 'ט"ו בסיוון תשע"ב', gregDate: '5.6.2012', relation: 'אשת ישעיהו', place: '-' },
+            { branch: 'yeshayahu_fuhrer', name: 'חנה פירר בת __________ פירר', hebDate: 'ט"ו בסיוון תשע"ב', gregDate: '5.6.2012', relation: 'אשת ישעיהו', place: '-' },
             { branch: 'menachem_fuhrer', name: 'נועה־תהילה בת אליעזר כפיר', hebDate: 'כ"ט באלול תשע"ד', gregDate: '24.9.2014', relation: 'בת אליעזר ומיכל־שלי כפיר', place: 'מודיעין' },
             { branch: 'menachem_fuhrer', name: 'רות בת מנחם־מנדל לב <span class="font-normal text-slate-600">(פירר)</span>', hebDate: 'ל\' בשבט תשע"ה', gregDate: '19.2.2015', relation: 'בת מנחם־מנדל ושרה פירר', place: 'עפרה' },
-            { branch: 'menachem_fuhrer', name: 'גבריאלה־גולדה פירר <span class="font-normal text-slate-600">(פרלמן)</span>', hebDate: 'ב\' בסיוון תשפ"ה', gregDate: '29.5.2025', relation: 'אשת שמואל', place: 'הר המנוחות, ירושלים' },
+            { branch: 'menachem_fuhrer', name: 'גבריאלה בת נפתלי־בנימין פירר <span class="font-normal text-slate-600">(פרלמן)</span>', hebDate: 'ב\' בסיוון תשפ"ה', gregDate: '29.5.2025', relation: 'אשת שמואל', place: 'הר המנוחות, ירושלים' },
             { branch: 'menachem_fuhrer', name: 'יהודה בן מנחם־מנדל פירר', hebDate: 'ט"ו בטבת תש"א', gregDate: '14.1.1941', relation: 'בן מנחם־מנדל ושרה פירר', place: 'נחלת יצחק, תל אביב' },
             { branch: 'menachem_fuhrer', name: 'בנימין־זאב בן מנחם־מנדל כפיר הי"ד', hebDate: 'ט\' באב תש"ל', gregDate: '11.8.1970', relation: 'בן מנחם־מנדל ושרה פירר', place: 'כפר פינס' }
         ];
@@ -6889,8 +6889,7 @@
 
                         <div class="space-y-4 text-slate-700 leading-relaxed text-base">
                             <p>
-                                <strong>פנחס פירר</strong> נולד ב${mapLink('https://www.google.com/maps/search/?api=1&query=Nowy+S%C4%85cz,+Poland', 'צאנז ב-Google Maps', 'צאנז')} שבגליציה בכ"ג בשבט תרמ"ב (6.2.1882), ואלטה־חנה (ליפסקר) נולדה ב${mapLink('https://www.google.com/maps/search/?api=1&query=Dukla,+Poland', 'דוקלה ב-Google Maps', 'דוקלה')} שבגליציה בי"ד בניסן תרמ"ג (21.4.1883). השניים נישאו בדוקלה בי"ג באלול תרס"ד (24.8.1904) והקימו את ביתם הראשון בצאנז, שם נולדו שלושת ילדיהם הבכורים: <strong>טויבע</strong> (1906), <strong>אברהם־אריה־לייב</strong> (1907) ו<strong>מנחם־מנדל</strong> (1909).<br>
-                                משום שהשלטונות האוסטרו־הונגריים לא הכירו בנישואים דתיים יהודיים, נרשמו השלושה במרשם האוכלוסין תחת שם נעוריה של חנה, ליפסקר.
+                                לאורך השנים שבהן גרו בקלן, עברו בני המשפחה בין כמה דירות סמוכות בלב העיר העתיקה (רובע Altstadt-Süd): תחילה ברחוב Agrippastraße עד שנת 1930, משם עברו לרחוב Krummer Büchel, ובסביבות 1934 התגוררו ברחוב Blaubach (יותר מ 90% ממרכז העיר העתיקה נהרס בהפצצות במלחמת העולם השנייה כך שרוב המבנים העומדים שם היום הם מבני שיקום שנבנו לאחר המלחמה). בני המשפחה נמנו עם הקהילה האורתודוקסית העצמאית "עדת ישורון" בראשות ${mapLink('https://he.wikipedia.org/wiki/%D7%A2%D7%9E%D7%A0%D7%95%D7%90%D7%9C_%D7%A7%D7%A8%D7%9C%D7%99%D7%91%D7%9A', 'ערך בוויקיפדיה: עמנואל קרליבך', 'הרב ד"ר עמנואל קרליבך')}, אשר בינואר 1923 אף אימת רשמית את נישואיהם מדוקלה על פי הכתובה המקורית. פנחס כיהן כגבאי ב"שטיבל" שברחוב Kämmergasse. בשנת 1931 אושפזה חנה בבית החולים היהודי בקלן (Israelitisches Asyl) ועברה ניתוח לכריתת כליה. בשנות ה־30 אירחו בני המשפחה בביתם שברחוב Blaubach אדמו"רים חסידיים מפולין שבאו לגייס כספים במערב אירופה.
                             </p>
 
                             <p>
@@ -6935,7 +6934,7 @@
                                     הודות לראיית הנולד של ההורים ובעזרת הצאצאים מנחם וליזה שהקדימו לעלות ארצה, עזבו פנחס, חנה ושלושת ילדיהם הצעירים שהיו מתחת לגיל 18 (רחל, שמואל וישעיהו) את קלן במרץ 1936 וכך ניצלו חייהם. היה זה כשנתיים וחצי לפני ${mapLink('https://he.wikipedia.org/wiki/%D7%92%D7%99%D7%A8%D7%95%D7%A9_%D7%96%D7%91%D7%95%D7%A0%D7%A9%D7%99%D7%9F', 'ערך בוויקיפדיה: גירוש זבונשין', '"גירוש זבונשין"')} באוקטובר 1938, שבו גורשו מגרמניה יהודים בעלי אזרחות פולנית - ובהם טוני וזלמן וכן לייביש וגוסטי. מנחם ניסה להשיג רישיון עלייה גם לאחיו הגדול לייביש אך לא הצליח; לעומת זאת, הצליח להשיג סרטיפיקט תוך זמן קצר לסבו ולסבתו, בנימין־זאב ודינה ליפסקר - הוריה של אמו חנה.
                                 </p>
                                 <p class="mt-2.5">
-                                    את הסרטיפיקט להורים השיגו כך: מנחם השתדל אצל ${mapLink('https://he.wikipedia.org/wiki/%D7%97%D7%99%D7%99%D7%9D_%D7%9E%D7%A9%D7%94_%D7%A9%D7%A4%D7%99%D7%A8%D7%90', 'ערך בוויקיפדיה: חיים משה שפירא', 'משה שפירא')} (אז נציג הפועל המזרחי בסוכנות היהודית ולימים שר הפנים), וכדי לעמוד בדרישת הבריטים להוכחת יכולת כלכלית ("בעלי הון"), נרשמו בתם ליזה ובעלה משה פיטובסקי כערבים וכמבקשי הרישיון - כשותפים במסעדה <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">"קפה פרברוב" שברחוב יפו ליד כיכר ציון</mark> בירושלים. במהלך מלחמת העולם השנייה ולאחריה נהג פנחס לומר ביידיש: <em>"ווען נישט מענדל, וואָלטן מיר געהאַט אַ מיתה משונה"</em> (אלמלא מנדל, היינו מתים מיתה משונה).
+                                    את הסרטיפיקט להורים השיגו כך: מנחם השתדל אצל ${mapLink('https://he.wikipedia.org/wiki/%D7%97%D7%99%D7%99%D7%9D_%D7%9E%D7%A9%D7%94_%D7%A9%D7%A4%D7%99%D7%A8%D7%90', 'ערך בוויקיפדיה: חיים משה שפירא', 'משה שפירא')} (אז נציג הפועל המזרחי בסוכנות היהודית ולימים שר הפנים), וכדי לעמוד בדרישת הבריטים להוכחת יכולת כלכלית ("בעלי הון"), נרשמו בתם ליזה ובעלה משה פיטובסקי כערבים וכמבקשי הרישיון - כשותפים במסעדה "קפה פרברוב" שברחוב יפו ליד כיכר ציון בירושלים. במהלך מלחמת העולם השנייה ולאחריה נהג פנחס לומר ביידיש: <em>"ווען נישט מענדל, וואָלטן מיר געהאַט אַ מיתה משונה"</em> (אלמלא מנדל, היינו מתים מיתה משונה).
                                 </p>
                             </div>
                         </div>
@@ -7733,7 +7732,7 @@
                                     <span>מקומות המגורים הנוכחיים של הצאצאים בארץ ישראל</span>
                                 </h2>
                                 <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                                    ${places.length} יישובים (לפי סדר אלפביתי) • ${totalFamiliesInIsrael} בתי אב
+                                    ${places.length} יישובים • ${totalFamiliesInIsrael} בתי אב
                                 </p>
                             </div>
 
@@ -7816,7 +7815,7 @@
                                 </span>
                                 <span class="inline-flex items-center gap-1 text-[#1E3A5F] font-semibold text-xs">
                                     <span>💡</span>
-                                    <span>לחץ על סיכה לצפייה במשפחות</span>
+                                    <span>לחיצה על מיקום לצפייה בשמות</span>
                                 </span>
                             </div>
                             <div id="israelLeafletMap" class="relative w-full h-[540px] sm:h-[640px] rounded-xl overflow-hidden border border-[#C6D5E6] bg-[#DCEAF7]"></div>
@@ -8711,7 +8710,6 @@
                             <span>📈</span>
                             <span>תרשים השוואתי של צאצאים לפי ענף ודור</span>
                         </h4>
-                        <span class="text-[11px] font-medium text-slate-500">לחץ על עמודה לסינון הענף</span>
                     </div>
 
                     <div class="grid grid-cols-7 gap-1.5 sm:gap-3 pt-4 pb-1 px-1 sm:px-3 items-end h-52 border-b border-slate-300/80">
