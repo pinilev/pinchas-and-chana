@@ -5393,7 +5393,7 @@
                 title: 'הדרכון הפולני של פנחס פירר',
                 subtitle: 'קונסוליה פולנית באֶסֶן (Essen)',
                 year: '1932–1935',
-                src: 'archive/Passport - Pinhas Fuhrer.pdf',
+                src: 'archive/passport-pinhas-fuhrer.pdf',
                 fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Passport+-+Pinhas+Fuhrer',
                 desc: 'דרכון פולני (Rzeczpospolita Polska) שהונפק לפנחס פירר (Pinkas Führer) על ידי הקונסוליה הפולנית באֶסֶן (Essen) בהסתמך על רישומו במחוז צאנז מ־16.6.1920. בדרכון רשומים פרטיו האישיים: שנת לידה 1882, מקצוע: סוחר (handlarz / marchand), מצב משפחתי: נשוי, וחתימת ידו.'
             },
@@ -9374,6 +9374,7 @@
             if (homeLogoBtn) {
                 homeLogoBtn.addEventListener('click', () => {
                     state.view = 'tree';
+                    try { history.replaceState(null, '', '#tree'); } catch (e) {}
                     state.selectedBranch = 'all';
                     state.showBranchStats = false;
                     state.showIsraelMap = false;
@@ -9417,6 +9418,7 @@
                     const wasInMapView = state.view === 'map';
                     const isAlreadyOnMapView = wasInMapView && nextView === 'map';
                     state.view = nextView;
+                    try { history.replaceState(null, '', `#${nextView}`); } catch (e) {}
                     if (nextView === 'tree') {
                         state.showBranchStats = false;
                         state.showIsraelMap = false;
@@ -9561,6 +9563,13 @@
                 const xBtn = document.getElementById('closeMobileTipXBtn');
                 if (okBtn) okBtn.addEventListener('click', dismissMobileTip);
                 if (xBtn) xBtn.addEventListener('click', dismissMobileTip);
+            }
+
+            // Restore active view from URL hash on page refresh
+            const VALID_VIEWS = ['tree', 'history', 'lineage', 'map', 'archive', 'yahrzeit'];
+            const initialHash = (window.location.hash || '').replace(/^#/, '').trim();
+            if (initialHash && VALID_VIEWS.includes(initialHash)) {
+                state.view = initialHash;
             }
 
             renderCurrentView();
