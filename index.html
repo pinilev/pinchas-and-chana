@@ -357,22 +357,14 @@
                 page-break-inside: auto !important;
             }
             #mainContent .tree-children-list.is-leaf-group > :not([hidden]) ~ :not([hidden]) {
-                margin-top: 1pt !important;
-            }
-            #mainContent .tree-children-list.is-leaf-group .tree-node-card {
-                border-bottom: 0.3pt dashed #e2e8f0 !important;
-                padding: 1.5pt 4pt 1.5pt 2pt !important;
-                margin-top: 0 !important;
-                break-inside: avoid !important;
-                page-break-inside: avoid !important;
-            }
-            #mainContent .tree-children-list.is-leaf-group > :not([hidden]) ~ :not([hidden]) {
                 margin-top: 0 !important;
             }
             #mainContent .tree-children-list.is-leaf-group .tree-node-card {
                 border-bottom: 0.3pt dashed #e2e8f0 !important;
                 padding: 1.2pt 4pt 1.2pt 2pt !important;
                 margin-top: 0 !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
             }
             #mainContent .tree-branch-card > div:first-child {
                 padding-bottom: 4.5pt !important;
@@ -621,7 +613,7 @@
     </div>
 
     <!-- Mobile Desktop-Tip Floating Banner (Mobile Only) -->
-    <div id="mobileDesktopTip" class="no-print sm:hidden fixed bottom-4 left-3 right-3 z-40 rounded-2xl bg-[#F8F3E6] border-2 border-[#B8862D] shadow-2xl p-4 text-[#162232]" role="dialog" aria-label="טיפ">
+    <div id="mobileDesktopTip" class="no-print sm:hidden fixed bottom-4 left-3 right-3 z-40 rounded-2xl bg-[#F8F3E6] border-2 border-[#B8862D] shadow-2xl p-4 text-[#162232] hidden" role="dialog" aria-label="טיפ">
         <button id="closeMobileTipXBtn" type="button" title="סגור" aria-label="סגור" class="absolute top-2.5 left-2.5 w-7 h-7 rounded-full bg-[#E8DCC3] hover:bg-[#DECDA9] text-[#152842] text-xs font-extrabold flex items-center justify-center cursor-pointer transition border border-[#B8862D]/70">✕</button>
         <div class="flex items-start gap-2.5 pl-6">
             <span class="text-lg leading-none shrink-0 mt-0.5" aria-hidden="true">💡</span>
@@ -3917,7 +3909,7 @@
 1 FAMC @F3@
 1 FAMS @F96@
 1 NOTE מקומות מגורים / מסלול: צאנז, גליציה > אנטוורפן, בלגיה > קלן, גרמניה > ירושלים (עלייה 1933; נישואין 1934)
-1 NOTE תאריכים ופרטים: ליזה: <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">24.1.1912</mark> - 30.7.2002 (כ"א אב תשס"ב) | עלייה: 1933 | משה: 3.9.1903 - 2.5.1984 (ל' ניסן תשמ"ד) | נישואין: 1934
+1 NOTE תאריכים ופרטים: ליזה: 24.1.1912 - 30.7.2002 (כ"א אב תשס"ב) | עלייה: 1933 | משה: 3.9.1903 - 2.5.1984 (ל' ניסן תשמ"ד) | נישואין: 1934
 0 @I460@ INDI
 1 NAME משה /פיטובסקי/
 2 GIVN משה
@@ -4021,7 +4013,7 @@
 1 FAMC @F3@
 1 FAMS @F101@
 1 NOTE מקומות מגורים / מסלול: קלן, גרמניה > כפר פינס (1936) > ירושלים (נישואין: 1940) > תל אביב > חיפה > לונג ביץ', ניו יורק
-1 NOTE תאריכים ופרטים: רחל: <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">1.9.1918 - 4.3.1971 (ז' אדר תשל"א)</mark> | אריה: 16.4.1912 - 13.4.1999 (כ"ז ניסן תשנ"ט) | נישואין: 1940 (ירושלים)
+1 NOTE תאריכים ופרטים: רחל: 1.9.1918 - 4.3.1971 (ז' אדר תשל"א) | אריה: 16.4.1912 - 13.4.1999 (כ"ז ניסן תשנ"ט) | נישואין: 1940 (ירושלים)
 0 @I473@ INDI
 1 NAME אריה /לאופר/
 2 GIVN אריה
@@ -5517,17 +5509,39 @@
                 src: 'archive/zalman-toni-pinchas-hannah-cologne.jpg',
                 fallback: 'https://placehold.co/640x420/F7F2E7/1E3A5F?text=Zalman+Toni+Pinhas+Hanna',
                 desc: 'תצלום משפחתי בקלן שבגרמניה: פנחס ואלטה־חנה פירר (יושבים) עם בתם הבכורה טויבע (טוני) ובעלה שלמה־זלמן קלוץ (עומדים).'
+            }
+            ,{
+                id: 'marriage_certificate_pinhas_chane_1923',
+                branch: 'general',
+                type: 'document',
+                title: 'אישור נישואים דתיים – פינחס וחנה',
+                subtitle: 'קלן, 11.1.1923 (דוקלה, 24.8.1904)',
+                year: '1923',
+                src: 'archive/marriage-certificate-pinhas-and-chane-1923.jpg',
+                fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Marriage+Certificate+1923',
+                desc: 'אישור נישואים דתיים של פינחס פירר וחנה ליפסקר (דוקלה, 24 באוגוסט 1904), חתום בידי ד"ר קרליבך מקהילת "עדת ישורון" בקלן (11 בינואר 1923).'
             },
             {
-                id: 'shmuel_fuhrer_tombstone',
-                branch: 'shmuel_fuhrer',
+                id: 'id_card_pinhas_fuhrer_cologne_1919',
+                branch: 'general',
+                type: 'document',
+                title: 'תעודת זהות גרמנית – פינחס פירר',
+                subtitle: 'קלן, 1919 (מס\' 526)',
+                year: '1919',
+                src: 'archive/id-card-pinhas-fuhrer-cologne-1919.pdf',
+                fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=ID+Card+1919',
+                desc: 'תעודת זהות גרמנית (תחליף דרכון) מס\' 526 מקלן משנת 1919 על שם הסוחר פינחס פירר, הכוללת תצלום וחותמות משטרה, לשכת המסחר והצבא הבריטי.'
+            },
+            {
+                id: 'tombstones_pinchas_and_chana',
+                branch: 'general',
                 type: 'photo',
-                title: 'מצבת שמואל (מוללו) פירר',
-                subtitle: 'כ"ד בכסלו תרפ"א – י"ח בתמוז תשע"ז (05/12/1920 – 11/07/2017)',
-                year: '2017',
-                src: 'archive/tombstone-shmuel-fuhrer.jpg',
-                fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Shmuel+Fuhrer+Tombstone',
-                desc: 'מצבתו של שמואל (מוללו) פירר ב"ר פנחס וחנה ז"ל. נולד כ"ד כסלו תרפ"א (05/12/1920), נלב"ע י"ח תמוז תשע"ז (11/07/2017).'
+                title: 'מצבות פנחס ואלטה־חנה פירר',
+                subtitle: 'הר המנוחות, גבעת שאול, ירושלים',
+                year: '1953 / 1970',
+                src: 'archive/tombstones-pinchas-and-chana.jpg',
+                fallback: 'https://placehold.co/640x480/F7F2E7/1E3A5F?text=Tombstones+Pinhas+%26+Hanna',
+                desc: 'מצבותיהם של פנחס (נפטר ז\' בשבט תשי"ג, 23.1.1953) ואלטה־חנה לבית ליפסקר (נפטרה ה\' בשבט תש"ל, 12.1.1970) פירר בהר המנוחות שבגבעת שאול, ירושלים.'
             }
         ];
 
@@ -5541,22 +5555,22 @@
             { branch: 'all', name: 'פנחס בן שמואל פירר', hebDate: 'ז\' בשבט תשי"ג', gregDate: '23.1.1953', relation: 'אבי המשפחה', place: 'הר המנוחות, ירושלים' },
             { branch: 'all', name: 'אלטה־חנה בת בנימין־זאב פירר <span class="font-normal text-slate-600">(ליפסקר)</span>', hebDate: 'ה\' בשבט תש"ל', gregDate: '12.1.1970', relation: 'אם המשפחה', place: 'הר המנוחות, ירושלים' },
             { branch: 'rachel_goldberg', name: 'רחל בת פנחס לאופר <span class="font-normal text-slate-600">(פירר)</span>', hebDate: 'ז\' באדר תשל"א', gregDate: '4.3.1971', relation: 'בת חמישית', place: 'הר המנוחות, ירושלים' },
-            { branch: 'toni_klotz', name: 'שלמה־זלמן בן __________ קלוץ', hebDate: 'י"ח באלול תשל"ב', gregDate: '28.8.1972', relation: 'בעלה של טויבע', place: 'הר המנוחות, ירושלים' },
+            { branch: 'toni_klotz', name: 'שלמה־זלמן קלוץ', hebDate: 'י"ח באלול תשל"ב', gregDate: '28.8.1972', relation: 'בעלה של טויבע', place: 'הר המנוחות, ירושלים' },
             { branch: 'toni_klotz', name: 'טויבע בת פנחס קלוץ <span class="font-normal text-slate-600">(פירר)</span>', hebDate: 'ד\' באב תשל"ט', gregDate: '28.7.1979', relation: 'בת בכורה', place: 'הר המנוחות, ירושלים' },
-            { branch: 'liza_pitovsky', name: 'משה בן __________ פיטובסקי הכהן', hebDate: 'ל\' בניסן תשמ"ד', gregDate: '2.5.1984', relation: 'בעלה של ליזה־לואיזה', place: 'הר המנוחות, ירושלים' },
+            { branch: 'liza_pitovsky', name: 'משה פיטובסקי הכהן', hebDate: 'ל\' בניסן תשמ"ד', gregDate: '2.5.1984', relation: 'בעלה של ליזה־לואיזה', place: 'הר המנוחות, ירושלים' },
             { branch: 'menachem_fuhrer', name: 'שרה בת יהודה פירר <span class="font-normal text-slate-600">(מושקוביץ)</span>', hebDate: 'י"א בתמוז תשמ"ט', gregDate: '14.7.1989', relation: 'אשת מנחם־מנדל', place: 'כפר פינס' },
             { branch: 'avraham_fuhrer', name: 'גולדה בת חיים פירר <span class="font-normal text-slate-600">(אופן)</span>', hebDate: 'תש"ן', gregDate: '1990', relation: 'אשת אברהם־אריה', place: 'ניו ג\'רזי' },
             { branch: 'menachem_fuhrer', name: 'מנחם־מנדל בן פנחס פירר', hebDate: 'ח\' באייר תשנ"ז', gregDate: '15.5.1997', relation: 'בן שלישי', place: 'כפר פינס' },
             { branch: 'yeshayahu_fuhrer', name: 'ישעיהו בן פנחס פירר', hebDate: 'י"ח באב תשנ"ז', gregDate: '21.8.1997', relation: 'בן שביעי (צעיר הבנים)', place: '-' },
-            { branch: 'rachel_goldberg', name: 'אריה בן __________ לאופר', hebDate: 'כ"ז בניסן תשנ"ט', gregDate: '13.4.1999', relation: 'בעלה של רחל', place: 'הר המנוחות, ירושלים' },
+            { branch: 'rachel_goldberg', name: 'אריה לאופר', hebDate: 'כ"ז בניסן תשנ"ט', gregDate: '13.4.1999', relation: 'בעלה של רחל', place: 'הר המנוחות, ירושלים' },
             { branch: 'liza_pitovsky', name: 'לואיזה (ליזה) בת פנחס פיטובסקי <span class="font-normal text-slate-600">(פירר)</span>', hebDate: 'כ"א באב תשס"ב', gregDate: '30.7.2002', relation: 'בת רביעית', place: 'הר המנוחות, ירושלים' },
             { branch: 'menachem_fuhrer', name: 'יצחק בן נתן־נטע לב', hebDate: 'י"ז בכסלו תשס"ט', gregDate: '14.12.2008', relation: 'בעלה של רות לב', place: 'עפרה' },
             { branch: 'avraham_fuhrer', name: 'אברהם־אריה־לייב בן פנחס פירר', hebDate: 'י\' באלול תשס"ט', gregDate: '30.8.2009', relation: 'בן שני', place: 'ניו ג\'רזי' },
             { branch: 'menachem_fuhrer', name: 'איתמר בן משה פיטובסקי הכהן', hebDate: 'כ"ז בשבט תש"ע', gregDate: '11.2.2010', relation: 'בן ליזה ומשה פיטובסקי', place: 'הר המנוחות, ירושלים' },
-            { branch: 'yeshayahu_fuhrer', name: 'חנה פירר בת __________ פירר', hebDate: 'ט"ו בסיוון תשע"ב', gregDate: '5.6.2012', relation: 'אשת ישעיהו', place: '-' },
+            { branch: 'yeshayahu_fuhrer', name: 'חנה פירר', hebDate: 'ט"ו בסיוון תשע"ב', gregDate: '5.6.2012', relation: 'אשת ישעיהו', place: '-' },
             { branch: 'menachem_fuhrer', name: 'נועה־תהילה בת אליעזר כפיר', hebDate: 'כ"ט באלול תשע"ד', gregDate: '24.9.2014', relation: 'בת אליעזר ומיכל־שלי כפיר', place: 'מודיעין' },
             { branch: 'menachem_fuhrer', name: 'רות בת מנחם־מנדל לב <span class="font-normal text-slate-600">(פירר)</span>', hebDate: 'ל\' בשבט תשע"ה', gregDate: '19.2.2015', relation: 'בת מנחם־מנדל ושרה פירר', place: 'עפרה' },
-            { branch: 'menachem_fuhrer', name: 'גבריאלה בת נפתלי־בנימין פירר <span class="font-normal text-slate-600">(פרלמן)</span>', hebDate: 'ב\' בסיוון תשפ"ה', gregDate: '29.5.2025', relation: 'אשת שמואל', place: 'הר המנוחות, ירושלים' },
+            { branch: 'shmuel_fuhrer', name: 'גבריאלה בת נפתלי־בנימין פירר <span class="font-normal text-slate-600">(פרלמן)</span>', hebDate: 'ב\' בסיוון תשפ"ה', gregDate: '29.5.2025', relation: 'אשת שמואל', place: 'הר המנוחות, ירושלים' },
             { branch: 'menachem_fuhrer', name: 'יהודה בן מנחם־מנדל פירר', hebDate: 'ט"ו בטבת תש"א', gregDate: '14.1.1941', relation: 'בן מנחם־מנדל ושרה פירר', place: 'נחלת יצחק, תל אביב' },
             { branch: 'menachem_fuhrer', name: 'בנימין־זאב בן מנחם־מנדל כפיר הי"ד', hebDate: 'ט\' באב תש"ל', gregDate: '11.8.1970', relation: 'בן מנחם־מנדל ושרה פירר', place: 'כפר פינס' }
         ];
@@ -6665,7 +6679,7 @@
                 {
                     num: 'ג',
                     era: 'המאה ה־18',
-                    titleHtml: `רבי יעקב ב"ר ברוך - אב"ד וראש ישיבה ב${externalLink('https://www.google.com/maps/search/?api=1&query=Tuchyn,+Rivne+Oblast,+Ukraine', 'טוטשין (Tuchyn) ב-Google Maps', 'טוטשין')}`,
+                    titleHtml: `רבי יעקב ב"ר ברוך - אב"ד וראש ישיבה בטוטשין`,
                     bodyHtml: `מחבר הספר "${externalLink('https://hebrewbooks.org/8594', 'ספר ברכת יעקב (HebrewBooks)', 'ברכת יעקב')}" - ביאור מעמיק על חלק משולחן ערוך חושן משפט (סימנים א'–צ"ו). נדפס לראשונה בלבוב (למברג) בשנת תקמ"ד (1784) - וסבו של רבי אליהו ברגמן ("אלי"ש דיין"). בשער ספרו מכונה "נין ונכד" (צאצא ישיר) לבעל ה"תוספות יום־טוב", וכן מוזכר ייחוסו אל "מוהר"ר יעקב הי"ד, אב"ד ור"מ בק"ק צויזמר (סנדומייז') שמסר נפשו על קידוש השם" - שעל שמו ככל הנראה נקרא.`,
                     bridge: '<mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">דור ביניים: <strong class="font-bold text-slate-700">ברוך ברגמן</strong> (בן או חתן של רבי יעקב ב"ר ברוך)</mark>'
                 },
@@ -6673,14 +6687,14 @@
                     num: 'ד',
                     era: '',
                     titleHtml: `${externalLink('https://meoreigalicia.com/p/1054301', 'מאורי גליציה: רבי אליהו בן ברוך ברגמן', 'רבי אליהו בן ברוך ברגמן')} - בעל הכינוי "אלי"ש דיין" <span class="font-normal text-slate-600">(או "איליש מצאנז")</span>`,
-                    bodyHtml: `יליד ~1820 (לפי מקור אחר: ~1837). כיהן במשך 52 שנה כראב"ד בבית הדין של ${wikiLink('חסידות צאנז', 'חסידות צאנז')} אצל בעל ה"דברי חיים" (${externalLink('https://meoreigalicia.com/p/2044604', 'מאורי גליציה: הרב חיים הלברשטאם', 'הרב חיים הלברשטאם')}) ובנו ${externalLink('https://meoreigalicia.com/p/2041300', 'מאורי גליציה: הרב אהרן הלברשטאם', 'הרב אהרן הלברשטאם')}.`,
+                    bodyHtml: `יליד ~1820 (לפי מקור אחר: ~1837). בעל הכינוי "אלי"ש דיין" (או "איליש מצאנז" – צורת החיבה והקיצור המקובלת ביידיש לשם אליהו, והתוספת "דיין" דבקה בו מתוקף תפקידו). כיהן במשך 52 שנה כראב"ד בבית הדין של ${wikiLink('חסידות צאנז', 'חסידות צאנז')} אצל בעל ה"דברי חיים" (${externalLink('https://meoreigalicia.com/p/2044604', 'מאורי גליציה: הרב חיים הלברשטאם', 'הרב חיים הלברשטאם')}) ובנו ${externalLink('https://meoreigalicia.com/p/2041300', 'מאורי גליציה: הרב אהרן הלברשטאם', 'הרב אהרן הלברשטאם')}. נטמן בבית העלמין היהודי העתיק בצאנז; לפי הכיתוב על מצבתו, היה נכדו של רבי יעקב מחבר ספר "ברכת יעקב", צאצא של הגאון משאנץ (צרפת), של בעל ה"תוספות יום־טוב" ושל רבי יעקב הי"ד אב"ד צויזמר (סנדומייז'), שנהרג בגזירות ת"ח–ת"ט.`,
                     bridge: null
                 },
                 {
                     num: 'ה',
                     era: '',
                     titleHtml: `רחל־פרומה <span class="font-normal text-slate-600">(ברגמן)</span> <span class="font-normal text-slate-600">(1838)</span> ואברהם־לייב פירר <span class="font-normal text-slate-600">(1837)</span>`,
-                    bodyHtml: `בגיל 13 לערך עזב אברהם־לייב את ${externalLink('https://maps.app.goo.gl/BeCb3C8KZgN7NhKE9', 'גורליץ ב-Google Maps', "גורליץ'")} ועבר לצאנז לקראת נישואיו לרחל־פרומה, בתו של הרב "אלי"ש דיין". בני הזוג נישאו בסביבות 1859, השתקעו בצאנז ועסקו במסחר בחיטה ובקמח. אברהם־לייב ייסד בכך את ענף משפחת פירר בעיר. לאביו, <strong>צבי־הירש פירר</strong> (~1814) מגורליץ', נולדו שישה ילדים, ובהם שמואל, אשר־זעליג, שעיה־ברוך ונפתלי.`,
+                    bodyHtml: `בגיל 13 לערך עזב אברהם־לייב את גורליץ' ועבר לצאנז לקראת נישואיו לרחל־פרומה, בתו של הרב "אלי"ש דיין". בני הזוג נישאו בסביבות 1859, השתקעו בצאנז ועסקו במסחר בחיטה ובקמח. אברהם־לייב ייסד בכך את ענף משפחת פירר בעיר. לאביו, <strong>צבי־הירש פירר</strong> (~1814) מגורליץ', נולדו שישה ילדים, ובהם שמואל, אשר־זעליג, שעיה־ברוך ונפתלי.`,
                     bridge: null
                 },
                 {
@@ -6884,36 +6898,37 @@
                         </div>
 
                         <p class="text-xs text-slate-500 text-left mb-3">
-                            * כל המסומן כרגע במרקר צהוב - מצריך אישור נוסף
+                            * כל המסומן במרקר צהוב - מצריך בירור נוסף
                         </p>
 
                         <div class="space-y-4 text-slate-700 leading-relaxed text-base">
                             <p>
-                                לאורך השנים שבהן גרו בקלן, עברו בני המשפחה בין כמה דירות סמוכות בלב העיר העתיקה (רובע Altstadt-Süd): תחילה ברחוב Agrippastraße עד שנת 1930, משם עברו לרחוב Krummer Büchel, ובסביבות 1934 התגוררו ברחוב Blaubach (יותר מ 90% ממרכז העיר העתיקה נהרס בהפצצות במלחמת העולם השנייה כך שרוב המבנים העומדים שם היום הם מבני שיקום שנבנו לאחר המלחמה). בני המשפחה נמנו עם הקהילה האורתודוקסית העצמאית "עדת ישורון" בראשות ${mapLink('https://he.wikipedia.org/wiki/%D7%A2%D7%9E%D7%A0%D7%95%D7%90%D7%9C_%D7%A7%D7%A8%D7%9C%D7%99%D7%91%D7%9A', 'ערך בוויקיפדיה: עמנואל קרליבך', 'הרב ד"ר עמנואל קרליבך')}, אשר בינואר 1923 אף אימת רשמית את נישואיהם מדוקלה על פי הכתובה המקורית. פנחס כיהן כגבאי ב"שטיבל" שברחוב Kämmergasse. בשנת 1931 אושפזה חנה בבית החולים היהודי בקלן (Israelitisches Asyl) ועברה ניתוח לכריתת כליה. בשנות ה־30 אירחו בני המשפחה בביתם שברחוב Blaubach אדמו"רים חסידיים מפולין שבאו לגייס כספים במערב אירופה.
+                                <strong>פנחס פירר</strong> נולד ב<a href="https://www.google.com/maps/search/?api=1&query=Nowy+S%C4%85cz,+Poland" target="_blank" rel="noopener noreferrer" title="צאנז ב-Google Maps" class="text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition">צאנז</a> שבגליציה בכ"ג בשבט תרמ"ב (6.2.1882), ו<strong>אלטה־חנה</strong> <span class="font-normal text-slate-600">(ליפסקר)</span> נולדה ב<a href="https://www.google.com/maps/search/?api=1&query=Dukla,+Poland" target="_blank" rel="noopener noreferrer" title="דוקלה ב-Google Maps" class="text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition">דוקלה</a> שבגליציה בי"ד בניסן תרמ"ג (21.4.1883). השניים נישאו בדוקלה בי"ג באלול תרס"ד (24.8.1904) והקימו את ביתם הראשון בצאנז, שם נולדו שלושת ילדיהם הבכורים: <strong>טויבע</strong> (1906), <strong>אברהם־אריה־לייב</strong> (1907) ו<strong>מנחם־מנדל</strong> (1909).
+                                משום שהשלטונות האוסטרו־הונגריים לא הכירו בנישואים יהודיים, נרשמו השלושה במרשם האוכלוסין תחת שם נעוריה של חנה, ליפסקר.
                             </p>
 
                             <p>
-                                סבו <strong>אברהם־לייב</strong> ואביו <strong>שמואל</strong> היו בעלי בית מסחר סיטונאי לחיטה ולקמח. פנחס הלך בעקבותיהם ופתח גם הוא עסק דומה, אך לנוכח התחרות העזה מצד הקואופרטיבים החל לשקול מעבר למערב אירופה. כבר בנובמבר 1909 הצטייד פנחס בתעודת יושר מעיריית צאנז לקראת חיפוש עבודה, וב־1911 יצא ל${mapLink('https://maps.app.goo.gl/SFfS8p4LiRA4A9aV9', 'אנטוורפן ב-Google Maps', 'אנטוורפן')} שבבלגיה <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">בעקבות אחיו הבכור חיים</mark>, כדי ללמוד את מלאכת ליטוש היהלומים. בתקופת התאקלמותו שם שהתה חנה שנה נוספת עם הבנים אצל הוריה בדוקלה, <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">ואילו טויבע הקטנה נשארה בצאנז ולמדה בבית הספר המקומי גם בסתיו 1912.</mark> בהמשך הצטרפה המשפחה כולה לפנחס באנטוורפן, ושם נולדה בתם הרביעית, <strong>לואיזה־ליזה</strong> (1912).
+                                סבו <strong>אברהם־לייב</strong> ואביו <strong>שמואל</strong> היו בעלי בית מסחר סיטונאי לחיטה ולקמח. פנחס הלך בעקבותיהם ופתח גם הוא עסק דומה, אך לנוכח התחרות העזה מצד הקואופרטיבים החל לשקול מעבר למערב אירופה. כבר בנובמבר 1909 הצטייד פנחס בתעודת יושר מעיריית צאנז לקראת חיפוש עבודה, וב־1911 יצא ל<a href="https://maps.app.goo.gl/SFfS8p4LiRA4A9aV9" target="_blank" rel="noopener noreferrer" title="אנטוורפן ב-Google Maps" class="text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition">אנטוורפן</a> שבבלגיה <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">בעקבות אחיו הבכור חיים</mark>, כדי ללמוד את מלאכת ליטוש היהלומים. בתקופת התאקלמותו שם שהתה חנה שנה נוספת עם הבנים אצל הוריה בדוקלה, <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">ואילו טויבע־טוני הקטנה נשארה בצאנז ולמדה בבית הספר המקומי גם בסתיו 1912.</mark> בהמשך הצטרפה המשפחה כולה לפנחס באנטוורפן, ושם נולדה בתם הרביעית, <strong>לואיזה־ליזה</strong> (1912).
                             </p>
 
                             <p>
-                                <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">עוד ב־1913 הקדימה חנה ועברה לעיירה ${mapLink('https://www.google.com/maps/search/?api=1&query=Landstuhl,+Germany', 'לנדשטול (Landstuhl) ב-Google Maps', 'לנדשטול')} שבגרמניה, שם פתחה עסק למכירות ולגביית תשלומים שבמסגרתו נסעה ברחבי חבל הריין. עם פרוץ מלחמת העולם הראשונה (אוגוסט 1914) פלש הצבא הגרמני לבלגיה חרף הכרזתה על נייטרליות, ובתגובה גירשו השלטונות הבלגיים את האזרחים האוסטרו־הונגרים שנחשבו ל"נתיני אויב" מתוקף היותם "בעלי ברית" של גרמניה. תוך מספר שעות נאלצו פנחס והילדים להותיר את רכושם באנטוורפן, צעדו דרך ארוכה ברגל עד לגבול הולנד, ומשם הוסעו ברכבת לגרמניה - והתאחדו עם חנה בלנדשטול. בגלל מהירות הגירוש, נשארה ליזה אצל משפחה של גויים בבלגיה ועבר זמן רב עד שאיתרו אותה והחזירו אותה לחיק המשפחה. מכיוון שבלנדשטול לא עמד לרשותם חינוך יהודי מספק, נאלצה המשפחה לנסוע לקהילות אחרות בכל חג. קושי זה, לצד העובדה שאחיה של חנה כבר התגורר ב${mapLink('https://maps.app.goo.gl/VCsR46aQp4ZPF3VQ6', 'קלן ב-Google Maps', 'קלן')} שבגרמניה הוביל למעברם לעיר בינואר 1917.</mark>
+                                עוד ב־1913 הקדימה חנה ועברה לעיירה <a href="https://www.google.com/maps/search/?api=1&query=Landstuhl,+Germany" target="_blank" rel="noopener noreferrer" title="לנדשטול ב-Google Maps" class="text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition">לנדשטול</a> שבגרמניה, שם פתחה עסק למכירות ולגביית תשלומים שבמסגרתו נסעה ברחבי חבל הריין. עם פרוץ מלחמת העולם הראשונה (אוגוסט 1914) פלש הצבא הגרמני לבלגיה חרף הכרזתה על נייטרליות, ובתגובה גירשו השלטונות הבלגיים את האזרחים האוסטרו־הונגרים שנחשבו ל"נתיני אויב" מתוקף היותם "בעלי ברית" של גרמניה. תוך מספר שעות נאלצו פנחס והילדים להותיר את רכושם באנטוורפן, צעדו ברגל בטורים ארוכים לאורך דרך ממושכת עד גבול הולנד, ומשם הוסעו ברכבת לגרמניה - והתאחדו עם חנה בלנדשטול. בגלל מהירות הגירוש, נשארה ליזה אצל משפחה של גויים בבלגיה ועבר זמן רב עד שאיתרו אותה והחזירו אותה לחיק המשפחה. מכיוון שבלנדשטול לא עמד לרשותם חינוך יהודי מספק, נאלצה המשפחה לנסוע לקהילות אחרות בכל חג. קושי זה, לצד העובדה שאחיה של חנה כבר התגורר ב<a href="https://maps.app.goo.gl/JmunJ2mu7DzvrsDJ9" target="_blank" rel="noopener noreferrer" title="קלן ב-Google Maps" class="text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition">קלן</a> שבגרמניה, הוביל למעברם לעיר בינואר 1917.
                             </p>
 
                             <p>
-                                <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">בקלן נולדו שלושת ילדיהם הצעירים של בני הזוג: <strong>רחל</strong> (1918), <strong>שמואל</strong> (1920) ו<strong>ישעיהו</strong> (1922). במהלך מלחמת העולם הראשונה, חלק ניכר מבתי הספר בעיר הוסבו לבתי חולים, ובשל כך למדו ילדי המשפחה במשמרות בוקר ואחר הצהריים. במקביל הקימה חנה חנות לכלי מיטה, מוצרי כביסה וריהוט - שפעלה גם במתכונת של מכירה בתשלומים בדואר ובמזומן - ונסעה בעצמה ברחבי חבל הריין למכירה ולגבייה, בעוד פנחס מרכז את ניהול העסק והחשבונות מהבית. המשפחה בת תשע הנפשות נהנתה מרמת חיים נוחה של מעמד הביניים. במחצית השנייה של שנות העשרים, לאחר שהתייצבה הכלכלה ומטבע הרייכסמרק נכנס למחזור, נאמדה הכנסתם החודשית כ־1,000 רייכסמרק – סכום שנחשב מכובד באותם ימים.</mark>
+                                <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">בקלן נולדו שלושת ילדיהם הצעירים: <strong>רחל</strong> (1918), <strong>שמואל</strong> (1920) ו<strong>ישעיהו</strong> (1922). במהלך מלחמת העולם הראשונה, חלק ניכר מבתי הספר בעיר הוסבו לבתי חולים, ובשל כך חלקו ילדי היהודים את בית הספר עם הגויים במשמרות – לפרקים בבוקר ולפרקים אחר הצהריים. חנה פתחה חנות לכלי מיטה, מוצרי כביסה וריהוט - שפעלה גם במתכונת של מכירה בתשלומים בדואר ובמזומן - ונסעה בעצמה ברחבי חבל הריין למכירה ולגבייה, בעוד פנחס מרכז את ניהול העסק והחשבונות מהבית. המשפחה בת תשע הנפשות נהנתה מרמת חיים נוחה של מעמד הביניים. במחצית השנייה של שנות העשרים, לאחר שהתייצבה הכלכלה ומטבע הרייכסמרק נכנס למחזור, נאמדה הכנסתם החודשית כ־1,000 רייכסמרק – סכום שנחשב מכובד באותם ימים.</mark>
                             </p>
 
                             <p>
-                                מתעודות מינואר 1917 עולה כי כנתין אוסטרו־הונגרי הרשום כבן מחוז צאנז, קיבל פנחס מהקונסוליה הכללית האוסטרו־הונגרית בקלן אישור שחרור רשמי מהצבא, ובמקביל נרשם כ"סוחר ממוסד" במסגרת חובת הרישום לפי "חוק שירות העזר למולדת". מצילום תעודת זהות גרמנית (תחליף דרכון) שהונפקה לו בקלן בנובמבר 1919 עולה כי לאחר קריסת האימפריה האוסטרו־הונגרית (1918) נכתב בה: "נתינות נוכחית: עדיין לא הוחלט (unbestimmt)". בתעודה נרשם כ"עוסק במסחר עצמאי" וצורפה לה המלצה רשמית מלשכת המסחר של קלן. מכיוון שקלן וחבל הריין היו נתונים אז תחת כיבוש בריטי, נדרש פנחס לאישור מיוחד מהשלטון הצבאי הבריטי וממשרד הדרכונים הגרמני כדי לחצות את הגבול לצורך נסיעות מסחר חוזרות ונשנות מקלן אל "גרמניה הבלתי כבושה" וחזרה - שמטרתן הרשומה הייתה "מכירת מעילים/ז'קטים".
+                                מתעודות מינואר 1917 עולה כי כנתין אוסטרו־הונגרי הרשום כבן מחוז צאנז, קיבל פנחס מהקונסוליה הכללית האוסטרו־הונגרית בקלן אישור שחרור רשמי מהצבא, ובמקביל נרשם כ"סוחר ממוסד" במסגרת חובת הרישום לפי "חוק שירות העזר למולדת". בשנת לאחר קריסת האימפריה האוסטרו־הונגרית (1918) הונפקה לו תעודת זהות גרמנית (תחליף דרכון, נובמבר 1919) ובה הוצג מעמדו כך: "נתינות נוכחית: עדיין לא הוחלט (unbestimmt)". בתעודה נרשם כ"עוסק במסחר עצמאי" וצורפה לה המלצה רשמית מלשכת המסחר של קלן. מכיוון שקלן וחבל הריין היו נתונים אז תחת כיבוש בריטי, נדרש פנחס לאישור מיוחד מהשלטון הצבאי הבריטי וממשרד הדרכונים הגרמני כדי לחצות את הגבול לצורך נסיעות מסחר חוזרות ונשנות מקלן אל "גרמניה הבלתי כבושה" וחזרה - שמטרתן הרשומה הייתה "מכירת מעילים/ז'קטים".
                             </p>
 
                             <p>
-                                לאורך השנים שבהן גרו בקלן, עברו בני המשפחה בין כמה דירות סמוכות בלב העיר העתיקה (רובע Altstadt-Süd): תחילה ברחוב Agrippastraße עד שנת 1930, משם עברו לרחוב Krummer Büchel, ובסביבות 1934 התגוררו ברחוב Blaubach (יותר מ 90% ממרכז העיר העתיקה נהרס בהפצצות במלחמת העולם השנייה כך שרוב המבנים העומדים שם היום הם מבני שיקום שנבנו לאחר המלחמה). בני המשפחה נמנו עם הקהילה האורתודוקסית העצמאית "עדת ישורון" בראשות ${mapLink('https://he.wikipedia.org/wiki/%D7%A2%D7%9E%D7%A0%D7%95%D7%90%D7%9C_%D7%A7%D7%A8%D7%9C%D7%99%D7%91%D7%9A', 'ערך בוויקיפדיה: עמנואל קרליבך', 'הרב ד"ר עמנואל קרליבך')}, אשר בינואר 1923 אף אימת רשמית את נישואיהם מדוקלה על פי הכתובה המקורית. <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">פנחס כיהן כגבאי ב"שטיבל" שברחוב Kämmergasse.</mark> בשנת 1931 אושפזה חנה בבית החולים היהודי בקלן (Israelitisches Asyl) ועברה ניתוח לכריתת כליה. בשנות ה־30 אירחו בני המשפחה בביתם שברחוב Blaubach אדמו"רים חסידיים מפולין שבאו לגייס כספים במערב אירופה.
+                                לאורך השנים שבהן גרו בקלן, עברו בני המשפחה בין כמה דירות סמוכות בלב העיר העתיקה (רובע Altstadt-Süd): תחילה ברחוב Agrippastraße עד שנת 1930, משם עברו לרחוב Krummer Büchel, ובסביבות 1934 התגוררו ברחוב Blaubach (יותר מ 90% ממרכז העיר העתיקה נהרס בהפצצות במלחמת העולם השנייה כך שרוב המבנים העומדים שם היום הם מבני שיקום שנבנו לאחר המלחמה). בני המשפחה נמנו עם הקהילה האורתודוקסית העצמאית "עדת ישורון" בראשות <a href="https://he.wikipedia.org/wiki/%D7%A2%D7%9E%D7%A0%D7%95%D7%90%D7%9C%20%D7%A7%D7%A8%D7%9C%D7%99%D7%91%D7%9A" target="_blank" rel="noopener noreferrer" title="ערך בוויקיפדיה: עמנואל קרליבך" class="text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition">הרב ד"ר עמנואל קרליבך</a>, אשר בינואר 1923 אף אימת רשמית את נישואיהם מדוקלה על פי הכתובה המקורית. <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">פנחס כיהן כגבאי ב"שטיבל" שברחוב Kämmergasse.</mark> בשנת 1931 אושפזה חנה בבית החולים היהודי בקלן (Israelitisches Asyl) ועברה ניתוח לכריתת כליה. בשנות ה־30 אירחו בני המשפחה בביתם אדמו"רים חסידיים מפולין שבאו לגייס כספים במערב אירופה.
                             </p>
 
                             <p>
-                                לאחר עליית הנאצים לשלטון, נקלעה המשפחה למציאות של חרם צרכנים ורדיפות. חנה צמצמה בהדרגה את נסיעותיה ואף הותקפה פיזית בבראנד שליד אַאכֶן בעת שניסתה לגבות חוב. באותם ימים השמיד פנחס את רישיונות העסק השנתיים ומסמכים נוספים, כשבידי חנה נותר רק תצלום מתוך רישיון העסק. במאי 1935 קיבל מהקונסול הפולני באֶסֶן דרכון פולני. בשלהי 1935 נאלצו לחסל את עסקם, ובמרץ 1936 עלו לארץ ישראל.
+                                לאחר עליית הנאצים לשלטון, נקלעה המשפחה למציאות של חרם צרכנים ורדיפות. חנה צמצמה בהדרגה את נסיעותיה ואף הותקפה פיזית בבראנד שליד אַאכֶן בעת שניסתה לגבות חוב. במאי 1935 קיבל פנחס מהקונסול הפולני באֶסֶן דרכון פולני. בשנת 1936 השמידו יהודים בקלן מסמכים כדי להגן על עצמם מפני פשיטות הגסטפו והחרפת אכיפת חוקי הגזע, בעיקר לאחר המיליטריזציה מחדש של חבל הריין. פנחס השמיד את רישיונות העסק השנתיים ומסמכים נוספים (בידי חנה נותר רק תצלום מתוך רישיון העסק). בשלהי 1935 נאלצו לחסל את עסקם, ובמרץ 1936 עלו לארץ ישראל.
                             </p>
 
                             <div class="p-5 rounded-2xl bg-amber-50/90 border border-amber-200/80 text-slate-800 shadow-xs">
@@ -6928,13 +6943,13 @@
                                             <path d="m14.7 17.5-.7 2.5 1.5-.8 1.5.8-.7-2.5" />
                                         </svg>
                                     </span>
-                                    <span>השגת ה${mapLink('https://he.wikipedia.org/wiki/%D7%A1%D7%A8%D7%98%D7%99%D7%A4%D7%99%D7%A7%D7%98', 'ערך בוויקיפדיה: סרטיפיקט', 'סרטיפיקט')} והעלייה לארץ ישראל</span>
+                                    <span>השגת ה<a href="https://he.wikipedia.org/wiki/%D7%A1%D7%A8%D7%98%D7%99%D7%A4%D7%99%D7%A7%D7%98" target="_blank" rel="noopener noreferrer" title="ערך בוויקיפדיה: סרטיפיקט" class="text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition">סרטיפיקט</a> והעלייה לארץ ישראל</span>
                                 </h3>
                                 <p>
-                                    הודות לראיית הנולד של ההורים ובעזרת הצאצאים מנחם וליזה שהקדימו לעלות ארצה, עזבו פנחס, חנה ושלושת ילדיהם הצעירים שהיו מתחת לגיל 18 (רחל, שמואל וישעיהו) את קלן במרץ 1936 וכך ניצלו חייהם. היה זה כשנתיים וחצי לפני ${mapLink('https://he.wikipedia.org/wiki/%D7%92%D7%99%D7%A8%D7%95%D7%A9_%D7%96%D7%91%D7%95%D7%A0%D7%A9%D7%99%D7%9F', 'ערך בוויקיפדיה: גירוש זבונשין', '"גירוש זבונשין"')} באוקטובר 1938, שבו גורשו מגרמניה יהודים בעלי אזרחות פולנית - ובהם טוני וזלמן וכן לייביש וגוסטי. מנחם ניסה להשיג רישיון עלייה גם לאחיו הגדול לייביש אך לא הצליח; לעומת זאת, הצליח להשיג סרטיפיקט תוך זמן קצר לסבו ולסבתו, בנימין־זאב ודינה ליפסקר - הוריה של אמו חנה.
+                                    הודות לראיית הנולד של ההורים ובעזרת הצאצאים מנחם וליזה שהקדימו לעלות ארצה, עזבו פנחס, חנה ושלושת ילדיהם הצעירים שהיו מתחת לגיל 18 (רחל, שמואל וישעיהו) את קלן במרץ 1936 וכך ניצלו חייהם. היה זה כשנתיים וחצי לפני <a href="https://he.wikipedia.org/wiki/%D7%92%D7%99%D7%A8%D7%95%D7%A9%20%D7%96%D7%91%D7%95%D7%A0%D7%A9%D7%99%D7%9F" target="_blank" rel="noopener noreferrer" title="ערך בוויקיפדיה: גירוש זבונשין" class="text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition">"גירוש זבונשין"</a> באוקטובר 1938, שבו גורשו מגרמניה יהודים בעלי אזרחות פולנית - ובהם טוני וזלמן וכן לייביש וגוסטי. מנחם ניסה להשיג רישיון עלייה גם לאחיו הגדול לייביש אך לא הצליח; לעומת זאת, הצליח להשיג סרטיפיקט תוך זמן קצר לסבו ולסבתו, בנימין־זאב ודינה ליפסקר - הוריה של אמו חנה.
                                 </p>
                                 <p class="mt-2.5">
-                                    את הסרטיפיקט להורים השיגו כך: מנחם השתדל אצל ${mapLink('https://he.wikipedia.org/wiki/%D7%97%D7%99%D7%99%D7%9D_%D7%9E%D7%A9%D7%94_%D7%A9%D7%A4%D7%99%D7%A8%D7%90', 'ערך בוויקיפדיה: חיים משה שפירא', 'משה שפירא')} (אז נציג הפועל המזרחי בסוכנות היהודית ולימים שר הפנים), וכדי לעמוד בדרישת הבריטים להוכחת יכולת כלכלית ("בעלי הון"), נרשמו בתם ליזה ובעלה משה פיטובסקי כערבים וכמבקשי הרישיון - כשותפים במסעדה "קפה פרברוב" שברחוב יפו ליד כיכר ציון בירושלים. במהלך מלחמת העולם השנייה ולאחריה נהג פנחס לומר ביידיש: <em>"ווען נישט מענדל, וואָלטן מיר געהאַט אַ מיתה משונה"</em> (אלמלא מנדל, היינו מתים מיתה משונה).
+                                    את הסרטיפיקט להורים השיגו כך: מנחם השתדל אצל משה שפירא (אז נציג הפועל המזרחי בסוכנות היהודית ולימים שר הפנים), וכדי לעמוד בדרישת הבריטים להוכחת יכולת כלכלית ("בעלי הון"), נרשמו בתם ליזה ובעלה משה פיטובסקי כערבים וכמבקשי הרישיון - כשותפים במסעדה "קפה פרברוב" שברחוב יפו ליד כיכר ציון בירושלים. במהלך מלחמת העולם השנייה ולאחריה נהג פנחס לומר ביידיש: <em>"ווען נישט מענדל, וואָלטן מיר געהאַט אַ מיתה משונה"</em> (אלמלא מנדל, היינו מתים מיתה משונה).
                                 </p>
                             </div>
                         </div>
@@ -7029,13 +7044,6 @@
 
                                 <div class="w-full max-w-sm grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                     <div class="rounded-xl bg-slate-50 border border-slate-300 p-2.5 text-center shadow-2xs">
-                                        <div class="text-[10px] font-bold text-slate-500">
-                                            ~1814 • גורליץ'
-                                        </div>
-                                        <div class="text-xs font-extrabold text-slate-900">צבי־הירש פירר</div>
-                                        <div class="text-[10px] text-slate-600">6 ילדים (אברהם־לייב, שמואל, אשר־זעליג, שעיה־ברוך, נפתלי)</div>
-                                    </div>
-                                    <div class="rounded-xl bg-[#FBF4E2] border-2 border-[#B8862D] p-2.5 text-center shadow-sm">
                                         <span class="inline-block px-3 py-1 mb-1.5 rounded-full bg-[#F3E5B8] border border-[#C89D45] text-xs font-extrabold shadow-2xs">
                                             ${mapLink('https://he.wikipedia.org/wiki/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA_%D7%A6%D7%90%D7%A0%D7%96', 'ערך בוויקיפדיה: חסידות צאנז', '★ חסידות צאנז')}
                                         </span>
@@ -7082,13 +7090,6 @@
 
                                 <div class="w-full max-w-sm grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2">
                                     <div class="rounded-xl bg-slate-50 border border-slate-300 p-2.5 text-center shadow-2xs">
-                                        <div class="text-[10px] font-bold text-slate-500">
-                                            דוקלה
-                                        </div>
-                                        <div class="text-xs font-extrabold text-slate-900">ר' משה־אריה ליפסקר</div>
-                                        <div class="text-[10px] text-slate-600">אבי בנימין־זאב</div>
-                                    </div>
-                                    <div class="rounded-xl bg-[#FBF4E2] border-2 border-[#B8862D] p-2.5 text-center shadow-sm">
                                         <span class="inline-block px-3 py-1 mb-1.5 rounded-full bg-[#F3E5B8] border border-[#C89D45] text-xs font-extrabold shadow-2xs">
                                             ${mapLink('https://he.wikipedia.org/wiki/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA_%D7%A6%D7%90%D7%A0%D7%96', 'ערך בוויקיפדיה: חסידות צאנז', '★ חסידות צאנז')}
                                         </span>
@@ -8018,11 +8019,22 @@
                 scrollWheelZoom: false
             });
             state.leafletMap = map;
-            L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=iw&x={x}&y={y}&z={z}', {
+            const googleTileLayer = L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=iw&x={x}&y={y}&z={z}', {
                 subdomains: ['0', '1', '2', '3'],
                 attribution: '&copy; Google Maps',
                 maxZoom: 20
-            }).addTo(map);
+            });
+            let osmFallbackAdded = false;
+            googleTileLayer.on('tileerror', () => {
+                if (!osmFallbackAdded) {
+                    osmFallbackAdded = true;
+                    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '&copy; OpenStreetMap contributors',
+                        maxZoom: 19
+                    }).addTo(map);
+                }
+            });
+            googleTileLayer.addTo(map);
 
             const layerGroup = L.layerGroup().addTo(map);
             state.leafletLayerGroup = layerGroup;
@@ -8051,16 +8063,27 @@
 
             const map = L.map('israelLeafletMap', {
                 center: [31.95, 35.05],
-                zoom: 8,
+                zoom: 9,
                 scrollWheelZoom: true
             });
             state.israelLeafletMap = map;
 
-            L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=iw&x={x}&y={y}&z={z}', {
+            const googleTileLayer = L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=iw&x={x}&y={y}&z={z}', {
                 subdomains: ['0', '1', '2', '3'],
                 attribution: '&copy; Google Maps',
                 maxZoom: 20
-            }).addTo(map);
+            });
+            let osmFallbackAdded = false;
+            googleTileLayer.on('tileerror', () => {
+                if (!osmFallbackAdded) {
+                    osmFallbackAdded = true;
+                    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '&copy; OpenStreetMap contributors',
+                        maxZoom: 19
+                    }).addTo(map);
+                }
+            });
+            googleTileLayer.addTo(map);
 
             const layerGroup = L.layerGroup().addTo(map);
             state.israelLeafletLayerGroup = layerGroup;
@@ -8123,7 +8146,7 @@
                 if (selectedObj && typeof selectedObj.lat === 'number' && typeof selectedObj.lng === 'number') {
                     state.israelLeafletMap.setView([selectedObj.lat, selectedObj.lng], 13);
                 } else if (coordsForBounds.length > 0) {
-                    state.israelLeafletMap.fitBounds(L.latLngBounds(coordsForBounds), { padding: [35, 35], maxZoom: 11 });
+                    state.israelLeafletMap.setView([31.95, 35.08], 9);
                 }
             }, 80);
         }
@@ -8513,6 +8536,7 @@
         function renderArchiveView() {
             const branchOptions = [
                 { id: 'all', label: 'כל הארכיון' },
+                { id: 'general', label: 'כללי / אבות המשפחה' },
                 { id: 'toni_klotz', label: 'א. טוני וזלמן קלוץ' },
                 { id: 'avraham_fuhrer', label: 'ב. לייביש וגוסטי פירר' },
                 { id: 'menachem_fuhrer', label: 'ג. מנחם ושרה פירר' },
@@ -8566,6 +8590,12 @@
                                     <polyline points="6 9 12 15 18 9"></polyline>
                                 </svg>
                             </div>
+                            ${state.archiveBranch !== 'all' ? `
+                                <button id="backToAllArchiveBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#FBF7EE] hover:bg-[#F5EEDB] text-[#1E3A5F] border border-[#B8862D] text-xs sm:text-sm font-extrabold transition cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-2xs">
+                                    <span>↩</span>
+                                    <span>חזרה לכל הארכיון</span>
+                                </button>
+                            ` : ''}
                         </div>
 
                         <!-- Archive Items Grid -->
@@ -9059,6 +9089,13 @@
                         renderCurrentView();
                     });
                 }
+                const backToAllArchiveBtn = document.getElementById('backToAllArchiveBtn');
+                if (backToAllArchiveBtn) {
+                    backToAllArchiveBtn.addEventListener('click', () => {
+                        state.archiveBranch = 'all';
+                        renderCurrentView({ preserveScroll: false });
+                    });
+                }
                 document.querySelectorAll('.archive-open-btn').forEach(btn => {
                     btn.addEventListener('click', () => {
                         const itemId = btn.getAttribute('data-archive-open');
@@ -9319,17 +9356,6 @@
                     renderCurrentView();
                 });
             }
-
-            document.querySelectorAll('.israel-place-pin').forEach(el => {
-                el.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const key = el.getAttribute('data-israel-place');
-                    if (key) {
-                        state.israelSelectedPlace = state.israelSelectedPlace === key ? 'all' : key;
-                        renderCurrentView();
-                    }
-                });
-            });
 
             const resetPlaceBtn = document.getElementById('israelResetPlaceBtn');
             if (resetPlaceBtn) {
