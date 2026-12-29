@@ -162,7 +162,7 @@
         @media print {
             @page {
                 size: A4 portrait;
-                margin: 14mm 15mm 16mm 15mm;
+                margin: 20mm 20mm 22mm 20mm;
                 @bottom-center {
                     content: "עמוד " counter(page) " מתוך " counter(pages);
                     font-family: 'Heebo', 'Inter', sans-serif;
@@ -217,7 +217,7 @@
             }
             #mainContent {
                 max-width: 100% !important;
-                padding: 2mm 4mm !important;
+                padding: 3mm 6mm !important;
                 margin: 0 !important;
                 box-sizing: border-box !important;
                 display: block !important;
@@ -305,6 +305,47 @@
                 border-radius: 4pt !important;
                 break-inside: auto !important;
                 page-break-inside: auto !important;
+            }
+            #mainContent h1,
+            #mainContent h2,
+            #mainContent h3,
+            #mainContent h4 {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                break-after: avoid !important;
+                page-break-after: avoid !important;
+            }
+            #mainContent p,
+            #mainContent li,
+            #mainContent blockquote {
+                orphans: 3;
+                widows: 3;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            #mainContent #rabbinicLineageSection {
+                break-before: page !important;
+                page-break-before: always !important;
+            }
+            #mainContent #familyStorySection > div:first-child,
+            #mainContent #rabbinicLineageSection .bg-white > div:first-child,
+            #mainContent #rabbinicLineageSection .space-y-4 > .flex {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                break-after: avoid !important;
+                page-break-after: avoid !important;
+            }
+            #mainContent #rabbinicLineageSection .space-y-4 > .rounded-2xl,
+            #mainContent #rabbinicLineageSection .grid > div,
+            #mainContent .bg-amber-50\/90 {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            #mainContent #rabbinicLineageSection .grid {
+                display: block !important;
+            }
+            #mainContent #rabbinicLineageSection .grid > div {
+                margin-bottom: 5pt !important;
             }
             #mainContent [class*="from-amber"],
             #mainContent [class*="bg-amber"],
@@ -449,13 +490,6 @@
                 <!-- Right: Archival Gold Emblem + Title -->
                 <div class="flex items-center justify-between gap-2 shrink-0">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <button id="downloadHtmlBtn" type="button" title="הורדת קובץ HTML של האפליקציה" aria-label="הורדת קובץ HTML של האפליקציה" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-white/20 text-[#E8C474] border border-white/25 hover:border-[#E8C474]/70 shadow-2xs flex items-center justify-center hover:scale-105 active:scale-95 transition transform cursor-pointer select-none focus:outline-none shrink-0">
-                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                <polyline points="7 10 12 15 17 10"></polyline>
-                                <line x1="12" y1="15" x2="12" y2="3"></line>
-                            </svg>
-                        </button>
                         <button id="homeLogoBtn" type="button" title="חזרה לדף הראשי" aria-label="חזרה לדף הראשי" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#C89D45] hover:bg-[#D4A446] text-[#152842] shadow-xs flex items-center justify-center hover:scale-105 active:scale-95 transition transform cursor-pointer select-none focus:outline-none shrink-0">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M12 20.5v-8"></path>
@@ -5608,12 +5642,11 @@
                         },
                         mapLinks: [
                             { label: "צאנז", url: "https://www.google.com/maps/search/?api=1&query=Nowy+S%C4%85cz,+Poland" },
-                            { label: "לבובסקה 219", url: "https://maps.app.goo.gl/gwdyhnPmdUREWuNj8" },
                             { label: "דוקלה", url: "https://www.google.com/maps/search/?api=1&query=Dukla,+Poland" }
                         ],
                         region: "גליציה (האימפריה האוסטרו־הונגרית / פולין)",
                         role: "ערי השורשים: הולדתם בצאנז ובדוקלה, נישואיהם (1904) והקמת ביתם בצאנז",
-                        desc: "<div class=\"space-y-2\"><p><strong>צאנז:</strong> עיר הולדתו של פנחס (1882).<br>לאחר נישואיהם קבעו פנחס ואלטה־חנה את ביתם הראשון בצאנז (ברחוב <a href=\"https://maps.app.goo.gl/gwdyhnPmdUREWuNj8\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"רחוב לבובסקה 219 (ul. Lwowska 219) בצאנז ב-Google Maps\" class=\"text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition\">לבובסקה 219</a>) ושם נולדו שלושת ילדיהם הבכורים: טוני (1906), אברהם־אריה (1907) ומנחם־מנדל (1909).</p><p><strong>דוקלה:</strong> עיירת הולדתה של אלטה־חנה (1883).<br>בדוקלה נישאו השניים ב־1904 ואליה גם שבה אלטה־חנה עם הבנים ב־1911 בעת שפנחס יצא לאנטוורפן להתבסס בעבודה.</p></div>",
+                        desc: "<div class=\"space-y-2\"><p><strong>צאנז:</strong> עיר הולדתו של פנחס (1882).<br>לאחר נישואיהם קבעו פנחס ואלטה־חנה את ביתם הראשון בצאנז (ברחוב לבובסקה 219) ושם נולדו שלושת ילדיהם הבכורים: טוני (1906), אברהם־אריה (1907) ומנחם־מנדל (1909).</p><p><strong>דוקלה:</strong> עיירת הולדתה של אלטה־חנה (1883).<br>בדוקלה נישאו השניים ב־1904 ואליה גם שבה אלטה־חנה עם הבנים ב־1911 בעת שפנחס יצא לאנטוורפן להתבסס בעבודה.</p></div>",
                         highlights: [
                             "לידת פנחס בצאנז (6.2.1882) ולידת אלטה־חנה בדוקלה (21.4.1883)",
                             "נישואי פנחס ואלטה־חנה בדוקלה: 24.8.1904 (י\"ג באלול תרס\"ד)",
@@ -5629,9 +5662,9 @@
                         name: "אנטוורפן, בלגיה",
                         mapQuery: "Antwerp, Belgium",
                         mapUrl: "https://maps.app.goo.gl/SFfS8p4LiRA4A9aV9",
-                        region: "בלגיה",
+                        region: "",
                         role: "לימוד ליטוש יהלומים ולידת לואיזה־ליזה (1912)",
-                        desc: "בשנת 1911 יצא פנחס לאנטוורפן בעקבות אחיו הבכור חיים כדי ללמוד את מלאכת ליטוש היהלומים. לאחר שהתאקלם הצטרפה אליו אלטה־חנה עם הילדים, ושם נולדה בתם הרביעית לואיזה־ליזה (1912). עם פרוץ מלחמת העולם הראשונה (אוגוסט 1914) גורשו הנתינים האוסטרו־הונגרים מבלגיה.",
+                        desc: "בשנת 1911 יצא פנחס לאנטוורפן כדי ללמוד את מלאכת ליטוש היהלומים. לאחר שהתאקלם הצטרפה אליו אלטה־חנה עם הילדים, ושם נולדה בתם הרביעית לואיזה־ליזה (1912). עם פרוץ מלחמת העולם הראשונה (אוגוסט 1914) גורשו מבלגיה בשל היותם \"נתיני אויב\".",
                         highlights: [
                             "יציאת פנחס לאנטוורפן ללמוד ליטוש יהלומים (1911)",
                             "לידת הבת הרביעית לואיזה (ליזה) באנטוורפן (1912)",
@@ -5649,7 +5682,7 @@
                         mapUrl: "https://www.google.com/maps/search/?api=1&query=Landstuhl,+Germany",
                         region: "חבל הריין, גרמניה",
                         role: "פתיחת עסק למכירות ואיחוד המשפחה לאחר הגירוש מבלגיה",
-                        desc: "עוד ב־1913 הקדימה אלטה־חנה ועברה לעיירה לנדשטול שבגרמניה, שם פתחה עסק למכירות ולגביית תשלומים ברחבי חבל הריין. באוגוסט 1914 התאחדו עמה פנחס והילדים לאחר שגורשו מאנטוורפן. מכיוון שלא עמד לרשותם חינוך יהודי מספק בלנדשטול, עברו בינואר 1917 לקלן.",
+                        desc: "עוד ב־1913 הקדימה אלטה־חנה ועברה לעיירה לנדשטול שבגרמניה, שם פתחה עסק למכירות ולגביית תשלומים ברחבי חבל הריין. באוגוסט 1914 התאחדו עמה <mark class=\"yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs\">פנחס והילדים</mark> לאחר שגורשו מאנטוורפן. מכיוון שלא עמד לרשותם חינוך יהודי מספק בלנדשטול, עברו בינואר 1917 לקלן.",
                         highlights: [
                             "פתיחת עסק עצמאי למכירות וגבייה ברחבי חבל הריין (1913)",
                             "איחוד המשפחה בלנדשטול לאחר הגירוש מאנטוורפן (אוגוסט 1914)"
@@ -5739,7 +5772,7 @@
                         name: "אנטוורפן, בלגיה",
                         mapQuery: "Antwerp, Belgium",
                         mapUrl: "https://maps.app.goo.gl/TMMTaQiyBP5An1vWA",
-                        region: "בלגיה",
+                        region: "",
                         role: "ילדות באנטוורפן עם משפחת פירר",
                         desc: "בשנת 1911 עברה עם המשפחה לאנטוורפן, שם התגוררו עד פרוץ מלחמת העולם הראשונה ב־1914.",
                         highlights: ["ילדות באנטוורפן עם משפחת פירר (1911–1914)"],
@@ -5779,7 +5812,7 @@
                         name: "אנטוורפן ובריסל, בלגיה",
                         mapQuery: "Antwerp, Belgium",
                         mapUrl: "https://maps.app.goo.gl/TMMTaQiyBP5An1vWA",
-                        region: "בלגיה",
+                        region: "",
                         role: "מסתור בעליית גג במלחה\"ע ה־2 וחיים באנטוורפן",
                         desc: "במהלך מלחמת העולם השנייה הסתתרו טוני וזלמן בעליית גג באנטוורפן ובבריסל ושרדו את השואה. לאחר המלחמה שבו והתגוררו באנטוורפן. זלמן נפטר ב־28.8.1972 וטוני נפטרה ב־28.7.1979.",
                         highlights: [
@@ -5817,7 +5850,7 @@
                         name: "אנטוורפן, בלגיה",
                         mapQuery: "Antwerp, Belgium",
                         mapUrl: "https://maps.app.goo.gl/TMMTaQiyBP5An1vWA",
-                        region: "בלגיה",
+                        region: "",
                         role: "ילדות באנטוורפן עם משפחת פירר",
                         desc: "בשנת 1911 עבר עם הוריו, אחיו ואחותו מצאנז לאנטוורפן, שם התגוררו עד פרוץ מלחמת העולם הראשונה ב־1914.",
                         highlights: [
@@ -5961,7 +5994,7 @@
                         name: "אנטוורפן, בלגיה",
                         mapQuery: "Diamantkwartier, Antwerp, Belgium",
                         mapUrl: "https://maps.app.goo.gl/TMMTaQiyBP5An1vWA",
-                        region: "בלגיה",
+                        region: "",
                         role: "מעבר למערב אירופה עם המשפחה",
                         desc: "בשנת 1911 עבר עם הוריו, אחיו ואחותו מצאנז לאנטוורפן, שם התגוררו עד פרוץ מלחמת העולם הראשונה ב־1914.",
                         highlights: ["מגורים באנטוורפן עם משפחת פירר (1911–1914)"],
@@ -6056,7 +6089,7 @@
                         name: "אנטוורפן, בלגיה",
                         mapQuery: "Diamantkwartier, Antwerp, Belgium",
                         mapUrl: "https://maps.app.goo.gl/TMMTaQiyBP5An1vWA",
-                        region: "בלגיה",
+                        region: "",
                         role: "לידה וילדות מוקדמת באנטוורפן",
                         desc: "ליזה־לואיזה נולדה באנטוורפן שבבלגיה ב־24.1.1912 (22.1.1912 ?), והתגוררה בה עם הוריה ואחיה עד פרוץ מלחה\"ע הראשונה ב־1914.",
                         highlights: ["לידת ליזה־לואיזה באנטוורפן (22.1.1912) ומגורים בה (1912–1914)"],
@@ -6923,7 +6956,7 @@
                             </p>
 
                             <p>
-                                <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">עוד ב־1913 הקדימה חנה ועברה לעיירה <a href="https://www.google.com/maps/search/?api=1&query=Landstuhl,+Germany" target="_blank" rel="noopener noreferrer" title="לנדשטול ב-Google Maps" class="text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition">לנדשטול</a> שבגרמניה, שם פתחה עסק למכירות ולגביית תשלומים שבמסגרתו נסעה ברחבי חבל הריין.</mark> עם פרוץ מלחמת העולם הראשונה (אוגוסט 1914) פלש הצבא הגרמני לבלגיה חרף הכרזתה על נייטרליות, ובתגובה גירשו השלטונות הבלגיים את האזרחים האוסטרו־הונגרים שנחשבו ל"נתיני אויב" מתוקף היותם "בעלי ברית" של גרמניה. תוך מספר שעות נאלצו פנחס והילדים להותיר את רכושם באנטוורפן, צעדו ברגל בטורים ארוכים לאורך דרך ממושכת עד גבול הולנד, ומשם הוסעו ברכבת לגרמניה - והתאחדו עם חנה בלנדשטול. <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">בגלל מהירות הגירוש, נשארה ליזה אצל משפחה של גויים בבלגיה ועבר זמן רב עד שאיתרו אותה והחזירו אותה לחיק המשפחה.</mark> מכיוון שבלנדשטול לא עמד לרשותם חינוך יהודי מספק, נאלצה המשפחה לנסוע לקהילות אחרות בכל חג. קושי זה, לצד העובדה שאחיה של חנה כבר התגורר ב<a href="https://maps.app.goo.gl/JmunJ2mu7DzvrsDJ9" target="_blank" rel="noopener noreferrer" title="קלן ב-Google Maps" class="text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition">קלן</a> שבגרמניה, הוביל למעברם לעיר בינואר 1917.
+                                <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">עוד ב־1913 הקדימה חנה ועברה לעיירה <a href="https://www.google.com/maps/search/?api=1&query=Landstuhl,+Germany" target="_blank" rel="noopener noreferrer" title="לנדשטול ב-Google Maps" class="text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition">לנדשטול</a> שבגרמניה, שם פתחה עסק למכירות ולגביית תשלומים שבמסגרתו נסעה ברחבי חבל הריין.</mark> עם פרוץ מלחמת העולם הראשונה (אוגוסט 1914) פלש הצבא הגרמני לבלגיה חרף הכרזתה על נייטרליות, ובתגובה גירשו השלטונות הבלגיים את האזרחים האוסטרו־הונגרים שנחשבו ל"נתיני אויב" מתוקף היותם "בעלי ברית" של גרמניה. תוך מספר שעות נאלצו <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">פנחס והילדים</mark> להותיר את רכושם באנטוורפן, צעדו ברגל בטורים ארוכים לאורך דרך ממושכת עד גבול הולנד, ומשם הוסעו ברכבת לגרמניה - <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">והתאחדו עם חנה בלנדשטול</mark>. <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">בגלל מהירות הגירוש, נשארה ליזה אצל משפחה של גויים בבלגיה ועבר זמן רב עד שאיתרו אותה והחזירו אותה לחיק המשפחה.</mark> מכיוון שבלנדשטול לא עמד לרשותם חינוך יהודי מספק, נאלצה המשפחה לנסוע לקהילות אחרות בכל חג. קושי זה, לצד העובדה שאחיה של חנה כבר התגורר ב<a href="https://maps.app.goo.gl/JmunJ2mu7DzvrsDJ9" target="_blank" rel="noopener noreferrer" title="קלן ב-Google Maps" class="text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition">קלן</a> שבגרמניה, הוביל למעברם לעיר בינואר 1917.
                             </p>
 
                             <p>
