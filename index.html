@@ -646,25 +646,24 @@
     </div>
 
     <!-- Mobile Desktop-Tip Floating Banner (Mobile Only) -->
-    <div id="mobileDesktopTip" class="no-print sm:hidden fixed bottom-4 left-3 right-3 z-40 rounded-2xl bg-[#F8F3E6] border-2 border-[#B8862D] shadow-2xl p-4 text-[#162232] hidden" role="dialog" aria-label="טיפ">
-        <button id="closeMobileTipXBtn" type="button" title="סגור" aria-label="סגור" class="absolute top-2.5 left-2.5 w-7 h-7 rounded-full bg-[#E8DCC3] hover:bg-[#DECDA9] text-[#152842] text-xs font-extrabold flex items-center justify-center cursor-pointer transition border border-[#B8862D]/70">✕</button>
+    <div id="mobileDesktopTip" class="no-print sm:hidden fixed bottom-4 left-3 right-3 z-40 rounded-2xl bg-white border-2 border-[#1E3A5F] shadow-[0_20px_50px_rgba(19,33,51,0.35)] p-4 text-[#132133] hidden" role="dialog" aria-label="הודעה למשתמשי מובייל">
+        <button id="closeMobileTipXBtn" type="button" title="סגור" aria-label="סגור" class="absolute top-2.5 left-2.5 w-7 h-7 rounded-full bg-[#EEF2F7] hover:bg-[#DCE4F0] text-[#152842] text-xs font-extrabold flex items-center justify-center cursor-pointer transition border border-[#1E3A5F]/30">✕</button>
         <div class="flex items-start gap-2.5 pl-6">
             <span class="text-lg leading-none shrink-0 mt-0.5" aria-hidden="true">💡</span>
             <div class="space-y-1.5 text-xs leading-relaxed">
-                <p class="font-extrabold text-sm text-[#8C6018]">טיפ</p>
-                <p class="text-[#26364A]">האתר פועל טוב גם בנייד, אך בגרסת המחשב זמינות יכולות נוספות:</p>
+                <p class="font-bold text-[#132133]">האתר פועל טוב גם בנייד, אך בגרסת המחשב זמינות יכולות נוספות:</p>
                 <ol class="list-decimal pr-4 space-y-0.5 text-[#26364A]">
                     <li><strong class="text-[#132133]">סטטיסטיקה ומפת התיישבות</strong> – התפלגות צאצאים ובתי אב לפי ענף ויישוב בארץ.</li>
                     <li><strong class="text-[#132133]">הדפסה ושמירה כ־PDF</strong>.</li>
                 </ol>
             </div>
         </div>
-        <div class="mt-3 pt-2.5 border-t border-[#D8C7A4] flex items-center justify-between gap-2">
+        <div class="mt-3 pt-2.5 border-t border-[#D5DDE8] flex items-center justify-between gap-2">
             <label class="inline-flex items-center gap-1.5 text-xs font-medium text-[#26364A] cursor-pointer select-none">
-                <input id="mobileTipDontShowChk" type="checkbox" class="w-4 h-4 rounded border-[#B8862D] accent-[#B8862D] cursor-pointer">
+                <input id="mobileTipDontShowChk" type="checkbox" class="w-4 h-4 rounded border-[#1E3A5F] accent-[#1E3A5F] cursor-pointer">
                 <span>אל תציג שוב</span>
             </label>
-            <button id="mobileTipOkBtn" type="button" class="px-4 py-1.5 rounded-full bg-[#B8862D] hover:bg-[#9E7223] text-white text-xs font-extrabold border border-[#8C6018] shadow-xs cursor-pointer transition">
+            <button id="mobileTipOkBtn" type="button" class="px-4 py-1.5 rounded-full bg-[#1E3A5F] hover:bg-[#152842] text-white text-xs font-extrabold border border-[#152842] shadow-xs cursor-pointer transition">
                 הבנתי
             </button>
         </div>
@@ -5383,7 +5382,7 @@
                 branch: 'general',
                 type: 'photo',
                 title: 'בנימין־זאב ליפסקר',
-                subtitle: '1860–1945 • דוקלה • אביה של אלטה־חנה פירר',
+                subtitle: '',
                 year: '1860–1945',
                 src: 'archive/benjamin-zeev-lipsker-1860-1945.jpg',
                 fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Binyamin+Zeev+Lipsker+Portrait',
@@ -5394,7 +5393,7 @@
                 branch: 'general',
                 type: 'photo',
                 title: 'דינה ליפסקר (פרידמן)',
-                subtitle: '1862–1942 • אמה של אלטה־חנה פירר',
+                subtitle: '',
                 year: '1862–1942',
                 src: 'archive/dina-lipsker-friedman-1862-1942.jpg',
                 fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Dina+Lipsker+Portrait',
@@ -5405,7 +5404,7 @@
                 branch: 'general',
                 type: 'document',
                 title: 'תעודת זהות גרמנית – פינחס פירר',
-                subtitle: 'קלן, 1919 (מס\' 526)',
+                subtitle: '',
                 year: '1919',
                 src: 'archive/id-card-pinhas-fuhrer-cologne-1919.pdf',
                 fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=ID+Card+1919',
@@ -5415,8 +5414,8 @@
                 id: 'marriage_certificate_pinhas_chane_1923',
                 branch: 'general',
                 type: 'document',
-                title: 'אישור נישואים דתיים – פינחס וחנה',
-                subtitle: 'קלן, 11.1.1923 (דוקלה, 24.8.1904)',
+                title: 'אישור נישואים – פנחס וחנה',
+                subtitle: '',
                 year: '1923',
                 src: 'archive/marriage-certificate-pinhas-and-chane-1923.jpg',
                 fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Marriage+Certificate+1923',
@@ -5427,7 +5426,7 @@
                 branch: 'toni_klotz',
                 type: 'document',
                 title: 'הזמנה לחתונה – זלמן וטוני',
-                subtitle: 'קלן, 5.6.1928 (י"ז בסיוון תרפ"ח)',
+                subtitle: '',
                 year: '1928',
                 src: 'archive/wedding-invitation-toni-and-zalman.jpg',
                 fallback: 'https://placehold.co/640x240/F7F2E7/1E3A5F?text=Wedding+Invitation+1928',
@@ -5438,7 +5437,7 @@
                 branch: 'general',
                 type: 'photo',
                 title: 'פנחס ואלטה־חנה פירר',
-                subtitle: 'קלן, שנות השלושים',
+                subtitle: '',
                 year: 'שנות ה־30',
                 src: 'archive/Pinhas&Hanna.jpg',
                 fallback: 'https://placehold.co/480x360/EEF3F9/1E3A5F?text=Pinhas+%26+Hanna',
@@ -5449,18 +5448,18 @@
                 branch: 'general',
                 type: 'document',
                 title: 'הדרכון הפולני של פנחס פירר',
-                subtitle: 'קונסוליה פולנית באֶסֶן (Essen)',
+                subtitle: '',
                 year: '1932–1935',
                 src: 'archive/passport-pinhas-fuhrer.pdf',
                 fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Passport+-+Pinhas+Fuhrer',
-                desc: 'דרכון פולני (Rzeczpospolita Polska) שהונפק לפנחס פירר (Pinkas Führer) על ידי הקונסוליה הפולנית באֶסֶן (Essen) בהסתמך על רישומו במחוז צאנז מ־16.6.1920. בדרכון רשומים פרטיו האישיים: שנת לידה 1882, מקצוע: סוחר (handlarz / marchand), מצב משפחתי: נשוי, וחתימת ידו.'
+                desc: 'דרכון פולני (Rzeczpospolita Polska) שהונפק לפנחס פירר (Pinkas Führer) בשנת 1932 על ידי הקונסוליה הפולנית באֶסֶן (Essen) בהסתמך על רישומו במחוז צאנז מ־16.6.1920. בדרכון רשומים פרטיו האישיים: שנת לידה 1882, מקצוע: סוחר (handlarz / marchand), מצב משפחתי: נשוי, וחתימת ידו.'
             },
             {
                 id: 'leibish_gusti_berlin_1936',
                 branch: 'avraham_fuhrer',
                 type: 'photo',
                 title: 'לייביש וגוסטי פירר',
-                subtitle: 'ברלין, 1.12.1936',
+                subtitle: '',
                 year: '1936',
                 src: 'archive/leibish-and-gusti-berlin-1-12-1936.jpg',
                 fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Leibish+%26+Gusti+1936',
@@ -5471,7 +5470,7 @@
                 branch: 'avraham_fuhrer',
                 type: 'document',
                 title: 'הזמנה לחתונה – לייביש וגוסטי',
-                subtitle: 'ברלין, 19.2.1937 (ח\' באדר תרצ"ז)',
+                subtitle: '',
                 year: '1937',
                 src: 'archive/wedding-invitation-leibish-and-gusti.jpg',
                 fallback: 'https://placehold.co/640x360/F7F2E7/1E3A5F?text=Wedding+Invitation+1937',
@@ -5482,7 +5481,7 @@
                 branch: 'general',
                 type: 'photo',
                 title: 'פנחס ואלטה־חנה פירר עם רות',
-                subtitle: 'כפר פינס, 1937',
+                subtitle: '',
                 year: '1937',
                 src: 'archive/pinhas-hannah-ruth-kfar-pines-1937.jpg',
                 fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Pinhas+Hanna+Ruth+1937',
@@ -5526,7 +5525,7 @@
                 branch: 'menachem_fuhrer',
                 type: 'photo',
                 title: 'בנימין־זאב כפיר הי"ד',
-                subtitle: '1945–1970 • בן מנחם־מנדל ושרה פירר',
+                subtitle: '',
                 year: '1945–1970',
                 src: 'archive/binyamin-kfir.jpg',
                 fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Binyamin+Kfir',
@@ -5537,7 +5536,7 @@
                 branch: 'general',
                 type: 'photo',
                 title: 'מצבות פנחס ואלטה־חנה פירר',
-                subtitle: 'הר המנוחות, גבעת שאול, ירושלים',
+                subtitle: '',
                 year: '1953 / 1970',
                 src: 'archive/tombstones-pinchas-and-chana.jpg',
                 fallback: 'https://placehold.co/640x480/F7F2E7/1E3A5F?text=Tombstones+Pinhas+%26+Hanna',
@@ -5570,7 +5569,7 @@
                 branch: 'liza_pitovsky',
                 type: 'photo',
                 title: 'משפחת פיטובסקי',
-                subtitle: 'משה וליזה פיטובסקי עם ילדיהם מרים, מיכאלה ואיתמר',
+                subtitle: '',
                 year: '',
                 src: 'archive/pitowsky-family.jpg',
                 fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Pitovsky+Family',
@@ -5596,7 +5595,7 @@
             { branch: 'all', name: 'שמואל בן אברהם־לייב פירר', hebDate: 'ט"ז בכסלו תרע"ב', gregDate: '7.12.1911', relation: 'אביו של פנחס', place: 'צאנז' },
             { branch: 'all', name: 'מרים־בלומה בת זלקה פירר <span class="font-normal text-slate-600">(מנדל)</span>', hebDate: 'י"ב בתשרי תרצ"ו', gregDate: '9.10.1935', relation: 'אמו של פנחס', place: 'צאנז' },
             { branch: 'all', name: 'דינה בת מנחם־מנדל ליפסקר <span class="font-normal text-slate-600">(פרידמן)</span>', hebDate: 'ז\' בכסלו תש"ג', gregDate: '16.11.1942', relation: 'אמה של אלטה־חנה', place: 'הר הזיתים, ירושלים' },
-            { branch: 'all', name: 'בנימין־זאב־וולף בן משה־אריה ליפסקר', hebDate: 'י"ג בניסן תש"ה', gregDate: '27.3.1945', relation: 'אביה של אלטה־חנה', place: 'הר הזיתים, ירושלים' },
+            { branch: 'all', name: 'בנימין־זאב בן משה־אריה ליפסקר', hebDate: 'י"ג בניסן תש"ה', gregDate: '27.3.1945', relation: 'אביה של אלטה־חנה', place: 'הר הזיתים, ירושלים' },
             { branch: 'all', name: 'פנחס בן שמואל פירר', hebDate: 'ז\' בשבט תשי"ג', gregDate: '23.1.1953', relation: 'אבי המשפחה', place: 'הר המנוחות, ירושלים' },
             { branch: 'all', name: 'אלטה־חנה בת בנימין־זאב פירר <span class="font-normal text-slate-600">(ליפסקר)</span>', hebDate: 'ה\' בשבט תש"ל', gregDate: '12.1.1970', relation: 'אם המשפחה', place: 'הר המנוחות, ירושלים' },
             { branch: 'rachel_goldberg', name: 'רחל בת פנחס לאופר <span class="font-normal text-slate-600">(פירר)</span>', hebDate: 'ז\' באדר תשל"א', gregDate: '4.3.1971', relation: 'בת חמישית', place: 'הר המנוחות, ירושלים' },
@@ -5645,7 +5644,7 @@
                             { label: "לבובסקה 219", url: "https://maps.app.goo.gl/gwdyhnPmdUREWuNj8" },
                             { label: "דוקלה", url: "https://www.google.com/maps/search/?api=1&query=Dukla,+Poland" }
                         ],
-                        region: "גליציה (האימפריה האוסטרו־הונגרית / פולין)",
+                        region: "(האימפריה האוסטרו־הונגרית / פולין)",
                         role: "ערי השורשים: הולדתם בצאנז ובדוקלה, נישואיהם (1904) והקמת ביתם בצאנז",
                         desc: "<div class=\"space-y-2\"><p><strong>צאנז:</strong> עיר הולדתו של פנחס (1882).<br>לאחר נישואיהם קבעו פנחס ואלטה־חנה את ביתם הראשון בצאנז (ברחוב לבובסקה 219) ושם נולדו שלושת ילדיהם הבכורים: טוני (1906), אברהם־אריה (1907) ומנחם־מנדל (1909).</p><p><strong>דוקלה:</strong> עיירת הולדתה של אלטה־חנה (1883).<br>בדוקלה נישאו השניים ב־1904 ואליה גם שבה אלטה־חנה עם הבנים ב־1911 בעת שפנחס יצא לאנטוורפן להתבסס בעבודה.</p></div>",
                         highlights: [
@@ -5718,7 +5717,7 @@
                         mapUrl: "https://maps.app.goo.gl/mGUrJ3BMGTMz9kL97",
                         region: "",
                         role: "עלייה לארץ ישראל (מרץ 1936) ומגורים אצל הבן מנחם־מנדל",
-                        desc: "במרץ 1936 עלו פנחס, אלטה־חנה ושלושת ילדיהם הצעירים (רחל, שמואל וישעיהו) לארץ ישראל בעזרת בנם מנחם־מנדל ובתם ליזה ובעלה משה פיטובסקי. בתחילה התגוררו בכפר פינס בבית בן שני חדרים, מטבח קטן ומרפסת פתוחה שבנה עבורם מנחם־מנדל. לאחר פטירת פנחס ב־1953 שבה אלטה־חנה להתגורר בכפר פינס עד פטירתה ב־1970.",
+                        desc: "במרץ 1936 עלו פנחס, אלטה־חנה ושלושת ילדיהם הצעירים (רחל, שמואל וישעיהו) לארץ ישראל בעזרת בנם מנחם־מנדל ובתם ליזה ובעלה משה פיטובסקי. בתחילה התגוררו בכפר פינס בבית בן שני חדרים, מטבח קטן ומרפסת פתוחה שבנה עבורם מנחם־מנדל.",
                         highlights: [
                             "עלייה לארץ ישראל מקלן במרץ 1936",
                             "מגורים בבית שבנה עבורם מנחם־מנדל בכפר פינס (1936–1940)",
@@ -5736,7 +5735,7 @@
                         mapUrl: "https://www.google.com/maps/search/?api=1&query=Mea+Shearim+Street,+Jerusalem,+Israel",
                         region: "",
                         role: "מגורים ברחוב מאה שערים וקבורה בהר המנוחות",
-                        desc: "בינואר 1940 עברו פנחס ואלטה־חנה להתגורר ברחוב מאה שערים שבירושלים. פנחס נפטר בז' בשבט תשי\"ג (23.1.1953) ונטמן בהר המנוחות שבגבעת שאול. אלטה־חנה נפטרה בכפר פינס בה' בשבט תש\"ל (12.1.1970) ונטמנה לצדו בהר המנוחות.",
+                        desc: "בינואר 1940 עברו פנחס וחנה להתגורר ברחוב מאה שערים שבירושלים. פנחס נפטר בז' בשבט תשי\"ג (23.1.1953) ונטמן בהר המנוחות שבגבעת שאול. לאחר פטירת פנחס שבה חנה להתגורר בכפר פינס עד פטירתה בה' בשבט תש\"ל (12.1.1970). נטמנה לצדו בהר המנוחות.",
                         highlights: [
                             "מעבר לירושלים (רחוב מאה שערים) בינואר 1940",
                             "פטירת פנחס: ז' בשבט תשי\"ג (23.1.1953) – הר המנוחות, ירושלים",
@@ -5831,7 +5830,7 @@
             },
             avraham_fuhrer: {
                 title: "ב׳. מסלול משפחת אברהם־אריה־לייב (לייביש) וגולדה (גוסטי) פירר",
-                subtitle: "מצאנז, אנטוורפן, קלן וברלין למסתור בבריסל, שווייץ וניו יורק (וושינגטון הייטס וברוקלין)",
+                subtitle: "",
                 stops: [
                     {
                         year: "1907–1911",
@@ -5975,7 +5974,7 @@
             },
             menachem_fuhrer: {
                 title: "ג׳. מסלול משפחת מנחם־מנדל ושרה פירר",
-                subtitle: "מצאנז, אנטוורפן וקלן להכשרה חקלאית ברודגס ובגרינגסהוף (1930), עלייה (1932) והקמת כפר פינס",
+                subtitle: "",
                 stops: [
                     {
                         year: "1909–1911",
@@ -6064,7 +6063,7 @@
                         mapUrl: "https://maps.app.goo.gl/mGUrJ3BMGTMz9kL97",
                         region: "",
                         role: "ממייסדי כפר פינס (1934), ענפי הלול, הרפת והפרדס והמאבק מול הבדואים (1935)",
-                        desc: "ב־1934 הצטרפו מנחם ושרה לחברי \"ארגון א' אינטנסיבי של הפועל המזרחי\" והיו ממייסדי המושב כפר פינס. בתחילה גרו בשטח זעיר של 8 מ\"ר, ובמקביל בנו את צריפם. בהמשך הזמן בנו בית קבע. ב־1937 התקבל התקציב הראשון ללול עופות וב־1939 הגיעה הפרה הראשונה. החזיק רפת של עד 6 פרות במשך 28 שנה ולול במשך 42 שנה, ונטע עצי פרי ופרדס.<br>לצד עבודת המשק, גידלו מנחם ושרה את ילדיהם בתנאי החלוציות של השנים הראשונות. היו פעילים בחיי הקהילה והדת של המושב וצלחו את תקופות המתח הביטחוני והכלכלי של ימי המרד הערבי ומלחמת העצמאות.<br>הם עברו שעות מבחן קשות. הבן הקטן יהודה נפטר בשנים הראשונות של הכפר בגלל תנאי המקום והזמן. בתשעה באב תש\"ל נפל בנם בנימין־זאב הי\"ד בשדות רמת מגשימים. בנימין ממקימי רמת מגשימים, מרכז המשק ודמות מופת, היה ממשיך דרכו הנאמן. מנחם ושרה עמדו בגבורה גם בנסיון העקידה, וראו בכך חלק מהיסורים שבהם נקנית ארץ ישראל.<br>את שנותיהם האחרונות עשו בכפר פינס, כשהם מותירים אחריהם משפחה ענפה ומורשת של עבודה ואמונה.",
+                        desc: "ב־1934 הצטרפו מנחם ושרה לחברי \"ארגון א' אינטנסיבי של הפועל המזרחי\" והיו ממייסדי המושב כפר פינס. בתחילה גרו בשטח זעיר של 8 מ\"ר, ובמקביל בנו את צריפם. בהמשך הזמן בנו בית קבע. ב־1937 התקבל התקציב הראשון ללול עופות וב־1939 הגיעה הפרה הראשונה. החזיקו רפת של עד 6 פרות במשך 28 שנה ולול במשך 42 שנה, ונטעו עצי פרי ופרדס.<br>לצד עבודת המשק, גידלו מנחם ושרה את ילדיהם בתנאי החלוציות של השנים הראשונות. היו פעילים בחיי הקהילה והדת של המושב וצלחו את תקופות המתח הביטחוני והכלכלי של ימי המרד הערבי ומלחמת העצמאות.<br>הם עברו שעות מבחן קשות. הבן הקטן יהודה נפטר בשנים הראשונות של הכפר בגלל תנאי המקום והזמן. בתשעה באב תש\"ל נפל בנם בנימין־זאב הי\"ד בשדות רמת מגשימים. בנימין ממקימי רמת מגשימים, מרכז המשק ודמות מופת, היה ממשיך דרכם הנאמן. מנחם ושרה עמדו בגבורה גם בנסיון העקידה, וראו בכך חלק מהיסורים שבהם נקנית ארץ ישראל.<br>את שנותיהם האחרונות עשו בכפר פינס, כשהם מותירים אחריהם משפחה ענפה ומורשת של עבודה ואמונה.",
                         highlights: [
                             "ממייסדי כפר פינס (1934): מגורים בדירת 8 מ\"ר, בניית צריף בלילות ובניית בית להורים (2 חדרים, מטבח ומרפסת; הובלת חומרים על גמלים)",
                             "השגת סרטיפיקט לסבים בנימין־זאב ודינה ליפסקר תוך 5 ימים (1937)",
@@ -6083,7 +6082,7 @@
             },
             liza_pitovsky: {
                 title: "ד׳. מסלול משפחת לואיזה (ליזה) ומשה פיטובסקי",
-                subtitle: "מאנטוורפן וקלן לעלייה לארץ ישראל (1933) והתיישבות בירושלים",
+                subtitle: "",
                 stops: [
                     {
                         year: "1912–1914",
@@ -6139,7 +6138,7 @@
             },
             rachel_goldberg: {
                 title: "ה׳. מסלול משפחת רחל ואריה לאופר",
-                subtitle: "מקלן לעלייה (1936), כפר פינס, ירושלים, תל אביב, חיפה ולונג ביץ', ניו יורק",
+                subtitle: "",
                 stops: [
                     {
                         year: "1918–1936",
@@ -6226,7 +6225,7 @@
             },
             shmuel_fuhrer: {
                 title: "ו׳. מסלול משפחת שמואל (מוללו) וגבריאלה־גולדה פירר",
-                subtitle: "מקלן לכפר פינס, ירושלים, כפר גדעון, טירת צבי, נתניה, רפיח ולטרון, תל אביב, ניו יורק (1952) ורעננה (1969)",
+                subtitle: "",
                 stops: [
                     {
                         year: "1920–1936",
@@ -6309,30 +6308,16 @@
                         name: "נתניה",
                         mapQuery: "Netanya, Israel",
                         region: "השרון, ארץ ישראל",
-                        role: "חיתוך יהלומים ומנהל מחלקת החיתוך במפעל דנקנר ('טוברוק')",
-                        desc: "עבר לנתניה, למד חיתוך יהלומים ועבד במשך 6 שנים במפעלו של משה דנקנר, ובשנתיים האחרונות כיהן כמנהל מחלקת החיתוך באזור שכונת \"<a href=\"https://moreshet.netanya.muni.il/sites/sitepage/?itemId=464\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"שכונת טוברוק - מורשת נתניה\" class=\"text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition\">טוברוק</a>\".",
+                        role: "חיתוך יהלומים במפעל דנקנר ('טוברוק') ומעצר ברפיח ובלטרון (1946)",
+                        desc: "עבר לנתניה, למד חיתוך יהלומים ועבד במשך 6 שנים במפעלו של משה דנקנר, ובשנתיים האחרונות כיהן כמנהל מחלקת החיתוך באזור שכונת \"<a href=\"https://moreshet.netanya.muni.il/sites/sitepage/?itemId=464\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"שכונת טוברוק - מורשת נתניה\" class=\"text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition\">טוברוק</a>\".<br>ב־11.9.1946 נעצר בעוצר בריטי בתל אביב ונכלא במחנה המעצר ברפיח (לצד יצחק רבין ושמואל טולדנו; טופל שם ע\"י ד\"ר חיים שיבא) ובהמשך בלטרון.",
                         highlights: [
                             "לימוד חיתוך יהלומים ועבודה 6 שנים במפעל משה דנקנר בנתניה",
-                            "מנהל מחלקת החיתוך במפעל ב\"טוברוק\""
+                            "מנהל מחלקת החיתוך במפעל ב\"טוברוק\"",
+                            "מעצר בידי הבריטים (11.9.1946) וכליאה במחנות המעצר ברפיח ובלטרון"
                         ],
                         lat: 32.3215,
                         lng: 34.8532,
                         zoom: 11
-                    },
-                    {
-                        year: "1946",
-                        pillName: "רפיח ולטרון",
-                        name: "מחנות המעצר ברפיח ובלטרון",
-                        mapQuery: "Rafah",
-                        region: "רפיח ולטרון (המנדט הבריטי)",
-                        role: "מעצר בידי הבריטים (11.9.1946)",
-                        desc: "ב־11.9.1946 נעצר בעוצר בריטי בתל אביב ונכלא במחנה המעצר ברפיח (לצד יצחק רבין ושמואל טולדנו; טופל שם ע\"י ד\"ר חיים שיבא) ובהמשך בלטרון.",
-                        highlights: [
-                            "מעצר בידי הבריטים (11.9.1946) וכליאה במחנות המעצר ברפיח ובלטרון"
-                        ],
-                        lat: 31.2969,
-                        lng: 34.2436,
-                        zoom: 8
                     },
                     {
                         year: "1947–1949",
@@ -6382,12 +6367,12 @@
                 ],
                 milestones: [
                     { icon: "aliyah", label: "עלייה: מרץ 1936 • שיבה ארצה: ספטמבר 1969", stopIndex: 1 },
-                    { icon: "", label: "נישואין: 22.12.1953 (ניו יורק, ארה\"ב)", stopIndex: 8 }
+                    { icon: "", label: "נישואין: 22.12.1953 (ניו יורק, ארה\"ב)", stopIndex: 7 }
                 ]
             },
             yeshayahu_fuhrer: {
                 title: "ז׳. מסלול משפחת ישעיהו (איזי) וחנה פירר",
-                subtitle: "מקלן לעלייה (1936), כפר פינס, ירושלים וקווינס, ניו יורק",
+                subtitle: "",
                 stops: [
                     {
                         year: "1922–1936",
@@ -6948,7 +6933,7 @@
 
                         <div class="space-y-4 text-slate-700 leading-relaxed text-base">
                             <p>
-                                <strong>פנחס פירר</strong> נולד ב<a href="https://www.google.com/maps/search/?api=1&query=Nowy+S%C4%85cz,+Poland" target="_blank" rel="noopener noreferrer" title="צאנז ב-Google Maps" class="text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition">צאנז</a> שבגליציה בכ"ג בשבט תרמ"ב (6.2.1882), ו<strong>אלטה־חנה</strong> <span class="font-normal text-slate-600">(ליפסקר)</span> נולדה ב<a href="https://www.google.com/maps/search/?api=1&query=Dukla,+Poland" target="_blank" rel="noopener noreferrer" title="דוקלה ב-Google Maps" class="text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition">דוקלה</a> שבגליציה בי"ד בניסן תרמ"ג (21.4.1883). השניים נישאו בדוקלה בי"ג באלול תרס"ד (24.8.1904) והקימו את ביתם הראשון בצאנז, שם נולדו שלושת ילדיהם הבכורים: <strong>טויבע</strong> (1906), <strong>אברהם־אריה־לייב</strong> (1907) ו<strong>מנחם־מנדל</strong> (1909).
+                                <strong>פנחס פירר</strong> נולד ב<a href="https://www.google.com/maps/search/?api=1&query=Nowy+S%C4%85cz,+Poland" target="_blank" rel="noopener noreferrer" title="צאנז ב-Google Maps" class="text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition">צאנז</a> שבגליציה בכ"ג בשבט תרמ"ב (6.2.1882), ו<strong>אלטה־חנה</strong> <span class="font-normal text-slate-600">(ליפסקר)</span> נולדה ב<a href="https://www.google.com/maps/search/?api=1&query=Dukla,+Poland" target="_blank" rel="noopener noreferrer" title="דוקלה ב-Google Maps" class="text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition">דוקלה</a> שבגליציה בי"ד בניסן תרמ"ג (21.4.1883). השניים נישאו בדוקלה בי"ג באלול תרס"ד (24.8.1904) והקימו את ביתם הראשון בצאנז, שם נולדו שלושת ילדיהם הבכורים: <strong>טויבע</strong> (1906), <strong>אברהם־אריה־לייב</strong> (1907) ו<strong>מנחם־מנדל</strong> (1909).<br>
                                 משום שהשלטונות האוסטרו־הונגריים לא הכירו בנישואים יהודיים, נרשמו שלושת הילדים במרשם האוכלוסין תחת שם נעוריה של חנה - ליפסקר.
                             </p>
 
@@ -6973,7 +6958,7 @@
                             </p>
 
                             <p>
-                                לאחר עליית הנאצים לשלטון, נקלעה המשפחה למציאות של חרם צרכנים ורדיפות. חנה צמצמה בהדרגה את נסיעותיה ואף הותקפה פיזית בבראנד שליד אַאכֶן בעת שניסתה לגבות חוב. במאי 1935 קיבל פנחס מהקונסול הפולני באֶסֶן דרכון פולני. בשנת 1936 השמידו יהודים בקלן מסמכים כדי להגן על עצמם מפני פשיטות הגסטפו והחרפת אכיפת חוקי הגזע, בעיקר לאחר המיליטריזציה מחדש של חבל הריין. פנחס השמיד את רישיונות העסק השנתיים ומסמכים נוספים (בידי חנה נותר רק תצלום מתוך רישיון העסק). בשלהי 1935 נאלצו לחסל את עסקם, ובמרץ 1936 עלו לארץ ישראל.
+                                לאחר עליית הנאצים לשלטון, נקלעה המשפחה למציאות של חרם צרכנים ורדיפות. חנה צמצמה בהדרגה את נסיעותיה ואף הותקפה פיזית בבראנד שליד אַאכֶן בעת שניסתה לגבות חוב. בשנת 1936 השמידו יהודים בקלן מסמכים כדי להגן על עצמם מפני פשיטות הגסטפו והחרפת אכיפת חוקי הגזע, בעיקר לאחר המיליטריזציה מחדש של חבל הריין. פנחס השמיד את רישיונות העסק השנתיים ומסמכים נוספים (בידי חנה נותר רק תצלום מתוך רישיון העסק). בשלהי 1935 נאלצו לחסל את עסקם, ובמרץ 1936 עלו לארץ ישראל.
                             </p>
 
                             <div class="p-5 rounded-2xl bg-amber-50/90 border border-amber-200/80 text-slate-800 shadow-xs">
@@ -7018,7 +7003,7 @@
                                 סבה מצד אמה, <strong>ר' מנחם־מנדל פרידמן מצאנז</strong> (1840–1903 לערך), עלה לארץ ישראל בשנים שבהן מעטים בלבד זכו לכך (סביב 1885–1890), ונטמן בצפת. עלייתו נעשתה בברכתו של האדמו"ר <strong>${mapLink('https://he.wikipedia.org/wiki/%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C_%D7%A9%D7%A8%D7%92%D7%90_%D7%94%D7%9C%D7%91%D7%A8%D7%A9%D7%98%D7%90%D7%9D', 'ערך בוויקיפדיה: יחזקאל שרגא הלברשטאם', 'רבי יחזקאל־שרגא הלברשטאם')}</strong> משינאווא (בנו בכורו של בעל ה"דברי חיים" מצאנז), אשר ביקר בעצמו בארץ בשנת 1869, פעל רבות למען יישובה והקים בצפת מקווה ואת "${mapLink('https://www.hamichlol.org.il/%D7%91%D7%99%D7%AA_%D7%94%D7%9E%D7%93%D7%A8%D7%A9_%D7%A6%D7%90%D7%A0%D7%96_(%D7%A6%D7%A4%D7%AA)', 'ערך בהמכלול: בית המדרש צאנז (צפת)', 'בית המדרש צאנז')}". לימים, כשעלתה בתו דינה ליפסקר ארצה בשנת 1937, עוד חיו בצפת זקנים שזכרו את אביה. מנחם פירר נהג לציין שילדיו ובני דורם שנולדו בארץ הם כבר <em>"דור חמישי בארץ ישראל"</em>.
                             </p>
                             <p>
-                                סיפורם של פנחס ואלטה־חנה פירר משקף פרק מרכזי בתולדות יהדות גליציה וחסידות צאנז: משורשים עמוקים בקהילות גליציה ובחצר החסידות, דרך תלאות המלחמות וההגירה במערב אירופה, ועד לבניית משפחה ענפה בת שבעה ענפים ושושלת של מאות צאצאים בארץ ישראל ובתפוצות.
+                                חתונתם של פנחס וחנה חיברה שני בתים המושרשים בחסידות צאנז, וייסדה שושלת ענפה הממשיכה את מורשתם בארץ ישראל ובתפוצות.
                             </p>
                         </div>
                     </div>
