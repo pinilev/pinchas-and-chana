@@ -5525,6 +5525,13 @@
             selectedBranch: 'all',
             showBranchStats: false,
             showIsraelMap: false,
+            showTreeChart: false,
+            chartExpandedNodes: new Set(['PATRIARCH']),
+            chartDirection: 'horizontal', // 'vertical' | 'horizontal'
+            chartZoom: 1,
+            chartPanX: 0,
+            chartPanY: 0,
+            chartSelectedNodeId: null,
             isPreparingPrint: false,
             searchQuery: '',
             activeSearchMatchIdx: 0,
@@ -7147,7 +7154,7 @@
                             </p>
 
                             <p>
-                                לאורך השנים שבהן גרו בקלן, עברו בני המשפחה בין כמה דירות סמוכות בלב העיר העתיקה (רובע Altstadt-Süd): תחילה ברחוב Agrippastraße עד שנת 1930, משם עברו לרחוב Krummer Büchel, ובסביבות 1934 התגוררו ברחוב Blaubach (יותר מ 90% ממרכז העיר העתיקה נהרס בהפצצות במלחמת העולם השנייה כך שרוב המבנים העומדים שם היום הם מבני שיקום שנבנו לאחר המלחמה). בני המשפחה נמנו עם הקהילה האורתודוקסית "עדת ישורון" בראשות <a href="https://he.wikipedia.org/wiki/%D7%A2%D7%9E%D7%A0%D7%95%D7%90%D7%9C%20%D7%A7%D7%A8%D7%9C%D7%99%D7%91%D7%9A" target="_blank" rel="noopener noreferrer" title="ערך בוויקיפדיה: עמנואל קרליבך" class="text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition">הרב ד"ר עמנואל קרליבך</a>, אשר אף אימת רשמית את נישואיהם מדוקלה על פי הכתובה המקורית. פנחס כיהן כגבאי ב"שטיבל" שברחוב Kämmergasse. בשנת 1931 אושפזה חנה בבית החולים היהודי בקלן (Israelitisches Asyl) ועברה ניתוח לכריתת כליה. בשנות ה־30 אירחו בני המשפחה בביתם אדמו"רים חסידיים מפולין שבאו לגייס כספים במערב אירופה.
+                                לאורך השנים שבהן גרו בקלן, עברו בני המשפחה בין כמה דירות סמוכות בלב העיר העתיקה (רובע Altstadt-Süd): תחילה ברחוב Agrippastraße עד שנת 1930, משם עברו לרחוב Krummer Büchel, ומאמצע 1933 התגוררו ברחוב Blaubach (יותר מ 90% ממרכז העיר העתיקה נהרס בהפצצות במלחמת העולם השנייה כך שרוב המבנים העומדים שם היום הם מבני שיקום שנבנו לאחר המלחמה). בני המשפחה נמנו עם הקהילה האורתודוקסית "עדת ישורון" בראשות <a href="https://he.wikipedia.org/wiki/%D7%A2%D7%9E%D7%A0%D7%95%D7%90%D7%9C%20%D7%A7%D7%A8%D7%9C%D7%99%D7%91%D7%9A" target="_blank" rel="noopener noreferrer" title="ערך בוויקיפדיה: עמנואל קרליבך" class="text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition">הרב ד"ר עמנואל קרליבך</a>, אשר אף אימת רשמית את נישואיהם מדוקלה על פי הכתובה המקורית. פנחס כיהן כגבאי ב"שטיבל" שברחוב Kämmergasse. בשנת 1931 אושפזה חנה בבית החולים היהודי בקלן (Israelitisches Asyl) ועברה ניתוח לכריתת כליה. בשנות ה־30 אירחו בני המשפחה בביתם אדמו"רים חסידיים מפולין שבאו לגייס כספים במערב אירופה.
                             </p>
 
                             <p>
@@ -7695,7 +7702,31 @@
                                 <span>מפת ארץ ישראל</span>
                             </button>
 
-                            ${(!state.showBranchStats && !state.showIsraelMap && !state.isPreparingPrint && (state.expandedNodes.size > 0 || Boolean(q) || state.selectedBranch !== 'all')) ? `
+                            <button id="toggleTreeChartBtn" type="button" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl text-xs sm:text-sm transition cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 ${
+                                state.showTreeChart
+                                    ? 'bg-[#1E3A5F] text-white font-bold shadow-2xs'
+                                    : 'bg-transparent hover:bg-[#EEF3F9] text-[#2C4563] hover:text-[#1E3A5F] font-semibold border border-[#9BB3CF] hover:border-[#1E3A5F]'
+                            }">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="9" y="3" width="6" height="4" rx="1" fill="#D4A446" stroke="#B8862D" stroke-width="1.5"/>
+                                    <path d="M12 7v4"/>
+                                    <path d="M6 11h12"/>
+                                    <path d="M6 11v4"/>
+                                    <path d="M18 11v4"/>
+                                    <rect x="3" y="15" width="6" height="5" rx="1"/>
+                                    <rect x="15" y="15" width="6" height="5" rx="1"/>
+                                </svg>
+                                <span>תרשים עץ</span>
+                            </button>
+
+                            ${state.showTreeChart ? `
+                                <button id="backToTreeFromSubViewBtn" type="button" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-[#FBF7EE] hover:bg-[#F5EEDB] text-[#1E3A5F] border border-[#B8862D] text-xs sm:text-sm font-extrabold transition cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 shadow-2xs">
+                                    <span>↩</span>
+                                    <span>חזרה לעץ</span>
+                                </button>
+                            ` : ''}
+
+                            ${(!state.showBranchStats && !state.showIsraelMap && !state.showTreeChart && !state.isPreparingPrint && (state.expandedNodes.size > 0 || Boolean(q) || state.selectedBranch !== 'all')) ? `
                                 <button id="collapseAllTreeBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-transparent hover:bg-slate-100 text-slate-600 hover:text-slate-900 border border-slate-200/90 text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap shrink-0">
                                     ▴ סגור הכל
                                 </button>
@@ -7703,7 +7734,7 @@
                         </div>
 
                         <div class="hidden sm:flex items-center gap-1.5 sm:gap-2 mr-auto shrink-0">
-                            ${(!state.showBranchStats && !state.showIsraelMap) ? `
+                            ${(!state.showBranchStats && !state.showIsraelMap && !state.showTreeChart) ? `
                                 <button id="printTreeBtn" type="button" title="${printButtonAriaLabel} / שמירה כ-PDF" aria-label="${printButtonAriaLabel}" class="inline-flex px-2.5 py-1.5 rounded-xl text-xs sm:text-sm transition cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 bg-transparent hover:bg-[#EEF3F9] text-[#2C4563] hover:text-[#1E3A5F] font-semibold border border-[#9BB3CF] hover:border-[#1E3A5F]">
                                     <span>🖨️</span>
                                     <span>הדפסה / PDF</span>
@@ -7741,7 +7772,7 @@
                         </div>
                     ` : ''}
 
-                    ${(!state.showBranchStats && !state.showIsraelMap && q) ? `
+                    ${(!state.showBranchStats && !state.showIsraelMap && !state.showTreeChart && q) ? `
                         <div class="no-print sticky top-[134px] sm:top-[116px] z-30 bg-amber-50/95 backdrop-blur-md border-2 border-amber-400 shadow-md rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2.5">
                             <div class="text-xs sm:text-sm font-bold text-amber-950 flex items-center gap-2">
                                 <span>🔍 תוצאות חיפוש עבור <mark class="bg-sky-200/85 text-sky-950 px-1.5 py-0.5 rounded-md font-extrabold border border-sky-300/70">"${state.searchQuery}"</mark>:</span>
@@ -7765,7 +7796,9 @@
                         ? renderBranchStatsCard()
                         : state.showIsraelMap
                             ? renderIsraelDescendantsMapView()
-                            : `
+                            : state.showTreeChart
+                                ? renderTreeChartView()
+                                : `
                         <!-- Patriarch & Matriarch Root Card -->
                         <div class="patriarch-root-card bg-gradient-to-r from-[#EFE5D8] via-[#F8F3EC] to-[#FFFEFC] rounded-2xl p-5 sm:p-6 shadow-md border-2 border-[#B8862D] border-r-[6px] border-r-[#1E3A5F]">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6">
@@ -7814,6 +7847,468 @@
                     `}
                 </div>
             `;
+        }
+
+        function initChartForBranch(branchId) {
+            state.chartExpandedNodes = new Set();
+            state.chartSelectedNodeId = null;
+            state.chartZoom = 1;
+            state.chartPanX = 0;
+            state.chartPanY = 0;
+            if (branchId === 'all') {
+                state.chartExpandedNodes.add('PATRIARCH');
+            } else {
+                const bDef = BRANCH_DEFS.find(b => b.id === branchId);
+                if (bDef) {
+                    state.chartExpandedNodes.add(bDef.indiId);
+                }
+            }
+        }
+
+        function buildChartDataNode(treeNode, depth) {
+            if (!treeNode) return null;
+            const heading = formatCoupleHeading(treeNode).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+            const children = [];
+            (treeNode.marriages || []).forEach(m => {
+                (m.children || []).forEach(ch => {
+                    const childChartNode = buildChartDataNode(ch, depth + 1);
+                    if (childChartNode) children.push(childChartNode);
+                });
+            });
+            const details = [];
+            if (treeNode.datesText) details.push(removeMarriageAndAliyahFromDates(treeNode.datesText));
+            (treeNode.marriages || []).forEach(m => {
+                if (m.spouseDates) {
+                    const spObj = m.spouseId ? PARSED_GEDCOM.indis[m.spouseId] : null;
+                    const spLabel = spObj?.nick || spObj?.givn || spObj?.name || '';
+                    const cleaned = removeMarriageAndAliyahFromDates(m.spouseDates);
+                    if (cleaned) details.push(spLabel && !cleaned.startsWith(`${spLabel}:`) ? `${spLabel}: ${cleaned}` : cleaned);
+                }
+            });
+            return {
+                id: treeNode.id,
+                heading,
+                details: details.filter(Boolean),
+                route: treeNode.route || '',
+                extraNotes: treeNode.extraNotes || [],
+                totalDesc: countTreeDescendants(treeNode),
+                depth,
+                children
+            };
+        }
+
+        function renderTreeChartView() {
+            let rootNode = null;
+            if (state.selectedBranch === 'all') {
+                const branchChildren = BRANCH_DEFS.map(b => buildChartDataNode(buildDescendantTree(b.indiId, 0), 0)).filter(Boolean);
+                rootNode = {
+                    id: 'PATRIARCH',
+                    heading: 'פנחס ואלטה־חנה פירר',
+                    details: ['פנחס: 6.2.1882 - 23.1.1953 (ז\' שבט תשי"ג)', 'חנה: 21.4.1883 - 12.1.1970 (ה\' שבט תש"ל)'],
+                    route: 'גליציה → גרמניה → ארץ ישראל',
+                    extraNotes: [],
+                    totalDesc: 384,
+                    depth: -1,
+                    children: branchChildren
+                };
+            } else {
+                const bDef = BRANCH_DEFS.find(b => b.id === state.selectedBranch);
+                if (bDef) {
+                    rootNode = buildChartDataNode(buildDescendantTree(bDef.indiId, 0), 0);
+                }
+            }
+
+            if (!rootNode) {
+                return `<div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500">לא נמצאו נתונים לתרשים.</div>`;
+            }
+
+            const isVertical = state.chartDirection !== 'horizontal';
+            const NODE_W = isVertical ? 176 : 196;
+            const NODE_H = isVertical ? 64 : 56;
+            const H_GAP = isVertical ? 16 : 56;
+            const V_GAP = isVertical ? 48 : 14;
+            const PAD = 36;
+
+            const allNodesMap = new Map();
+            function indexAll(n) {
+                allNodesMap.set(n.id, n);
+                n.children.forEach(indexAll);
+            }
+            indexAll(rootNode);
+
+            const visibleNodes = [];
+            const visibleEdges = [];
+
+            function getVisibleChildren(n) {
+                return state.chartExpandedNodes.has(n.id) ? n.children : [];
+            }
+
+            if (isVertical) {
+                function computeWidth(n) {
+                    const visCh = getVisibleChildren(n);
+                    if (visCh.length === 0) {
+                        n._subSize = NODE_W;
+                        return NODE_W;
+                    }
+                    const sumCh = visCh.reduce((acc, ch) => acc + computeWidth(ch), 0) + (visCh.length - 1) * H_GAP;
+                    n._subSize = Math.max(NODE_W, sumCh);
+                    return n._subSize;
+                }
+                const totalW = computeWidth(rootNode);
+                let maxY = 0;
+
+                function assignVert(n, leftX, topY) {
+                    const x = leftX + (n._subSize - NODE_W) / 2;
+                    const y = topY;
+                    maxY = Math.max(maxY, y + NODE_H);
+                    visibleNodes.push({ node: n, x, y });
+                    const visCh = getVisibleChildren(n);
+                    if (visCh.length > 0) {
+                        const childrenTotalW = visCh.reduce((acc, ch) => acc + ch._subSize, 0) + (visCh.length - 1) * H_GAP;
+                        let curX = leftX + (n._subSize - childrenTotalW) / 2;
+                        visCh.forEach(ch => {
+                            const cx = curX + (ch._subSize - NODE_W) / 2;
+                            const cy = topY + NODE_H + V_GAP;
+                            visibleEdges.push({
+                                x1: x + NODE_W / 2,
+                                y1: y + NODE_H,
+                                x2: cx + NODE_W / 2,
+                                y2: cy
+                            });
+                            assignVert(ch, curX, cy);
+                            curX += ch._subSize + H_GAP;
+                        });
+                    }
+                }
+                assignVert(rootNode, PAD, PAD);
+                var canvasW = Math.max(totalW + PAD * 2, 600);
+                var canvasH = Math.max(maxY + PAD, 420);
+            } else {
+                function computeHeight(n) {
+                    const visCh = getVisibleChildren(n);
+                    if (visCh.length === 0) {
+                        n._subSize = NODE_H;
+                        return NODE_H;
+                    }
+                    const sumCh = visCh.reduce((acc, ch) => acc + computeHeight(ch), 0) + (visCh.length - 1) * V_GAP;
+                    n._subSize = Math.max(NODE_H, sumCh);
+                    return n._subSize;
+                }
+                const totalH = computeHeight(rootNode);
+                let maxDepthLevel = 0;
+                function findMaxD(n, lvl) {
+                    maxDepthLevel = Math.max(maxDepthLevel, lvl);
+                    getVisibleChildren(n).forEach(ch => findMaxD(ch, lvl + 1));
+                }
+                findMaxD(rootNode, 0);
+                var canvasW = Math.max((maxDepthLevel + 1) * NODE_W + maxDepthLevel * H_GAP + PAD * 2, 700);
+                var canvasH = Math.max(totalH + PAD * 2, 420);
+
+                function assignHoriz(n, rightX, topY) {
+                    const x = rightX - NODE_W;
+                    const y = topY + (n._subSize - NODE_H) / 2;
+                    visibleNodes.push({ node: n, x, y });
+                    const visCh = getVisibleChildren(n);
+                    if (visCh.length > 0) {
+                        const childrenTotalH = visCh.reduce((acc, ch) => acc + ch._subSize, 0) + (visCh.length - 1) * V_GAP;
+                        let curY = topY + (n._subSize - childrenTotalH) / 2;
+                        visCh.forEach(ch => {
+                            const cx = x - H_GAP - NODE_W;
+                            const cy = curY + (ch._subSize - NODE_H) / 2;
+                            visibleEdges.push({
+                                x1: x,
+                                y1: y + NODE_H / 2,
+                                x2: cx + NODE_W,
+                                y2: cy + NODE_H / 2
+                            });
+                            assignHoriz(ch, x - H_GAP, curY);
+                            curY += ch._subSize + V_GAP;
+                        });
+                    }
+                }
+                assignHoriz(rootNode, canvasW - PAD, PAD);
+            }
+
+            const depthThemes = {
+                '-1': { bg: '#FBF7EE', border: '#B8862D', accent: '#1E3A5F', text: '#132133', badge: 'מייסדים' },
+                '0': { bg: '#eff6ff', border: '#93c5fd', accent: '#2563eb', text: '#1e3a8a', badge: 'דור א׳' },
+                '1': { bg: '#ecfdf5', border: '#6ee7b7', accent: '#059669', text: '#064e3b', badge: 'דור ב׳' },
+                '2': { bg: '#f5f3ff', border: '#c4b5fd', accent: '#7c3aed', text: '#4c1d95', badge: 'דור ג׳' },
+                '3': { bg: '#fff7ed', border: '#fdba74', accent: '#ea580c', text: '#7c2d12', badge: 'דור ד׳' },
+                '4': { bg: '#ecfeff', border: '#67e8f9', accent: '#0891b2', text: '#164e63', badge: 'דור ה׳' }
+            };
+
+            const svgPathsHtml = visibleEdges.map(e => {
+                if (isVertical) {
+                    const midY = (e.y1 + e.y2) / 2;
+                    return `<path d="M ${e.x1} ${e.y1} C ${e.x1} ${midY}, ${e.x2} ${midY}, ${e.x2} ${e.y2}" fill="none" stroke="#94a3b8" stroke-width="1.75" />`;
+                } else {
+                    const midX = (e.x1 + e.x2) / 2;
+                    return `<path d="M ${e.x1} ${e.y1} C ${midX} ${e.y1}, ${midX} ${e.y2}, ${e.x2} ${e.y2}" fill="none" stroke="#94a3b8" stroke-width="1.75" />`;
+                }
+            }).join('');
+
+            const nodesHtml = visibleNodes.map(({ node, x, y }) => {
+                const dKey = String(node.depth < 0 ? -1 : Math.min(node.depth, 4));
+                const theme = depthThemes[dKey];
+                const isExp = state.chartExpandedNodes.has(node.id);
+                const isSel = state.chartSelectedNodeId === node.id;
+                const hasChildren = node.children.length > 0;
+
+                return `
+                    <div
+                        data-chart-select="${node.id}"
+                        style="position:absolute;left:${x}px;top:${y}px;width:${NODE_W}px;height:${NODE_H}px;background:${theme.bg};border:1.5px solid ${isSel ? '#1E3A5F' : theme.border};border-right:4px solid ${theme.accent};"
+                        class="rounded-xl px-2.5 py-1.5 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between select-none ${isSel ? 'ring-2 ring-[#B8862D] shadow-md' : ''}"
+                    >
+                        <div class="flex items-start justify-between gap-1 min-w-0">
+                            <div class="text-[11.5px] font-extrabold leading-tight line-clamp-2" style="color:${theme.text};">
+                                ${node.heading}
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-1 mt-0.5">
+                            <span class="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-white/80 border border-slate-200/80 text-slate-600">
+                                ${theme.badge}
+                            </span>
+                            ${hasChildren ? `
+                                <button
+                                    type="button"
+                                    data-chart-toggle="${node.id}"
+                                    title="${isExp ? 'כווץ ענף' : 'הרחב צאצאים'}"
+                                    class="px-1.5 py-0.5 rounded-md text-[10px] font-bold transition cursor-pointer ${
+                                        isExp
+                                            ? 'bg-slate-200/90 hover:bg-slate-300 text-slate-800'
+                                            : 'bg-[#1E3A5F] hover:bg-[#2A4F7E] text-white'
+                                    }"
+                                >
+                                    ${isExp ? `− (${node.children.length})` : `+ (${node.totalDesc})`}
+                                </button>
+                            ` : `<span class="text-[10px] text-slate-400">•</span>`}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const selectedNode = state.chartSelectedNodeId ? allNodesMap.get(state.chartSelectedNodeId) : null;
+
+            return `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <!-- Chart Top Toolbar -->
+                    <div class="px-3.5 py-2.5 bg-[#F8FAFC] border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                            <button id="chartDirHorizontalBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition cursor-pointer ${!isVertical ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]' : 'bg-white text-[#2C4563] border-[#9BB3CF] hover:bg-[#EEF3F9]'}">
+                                ⬅ מימין לשמאל
+                            </button>
+                            <button id="chartDirVerticalBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition cursor-pointer ${isVertical ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]' : 'bg-white text-[#2C4563] border-[#9BB3CF] hover:bg-[#EEF3F9]'}">
+                                ⬇ מלמעלה למטה
+                            </button>
+                            <span class="hidden sm:inline-block w-px h-4 bg-slate-300 mx-0.5"></span>
+                            <button id="chartExpandLevelBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white hover:bg-[#EEF3F9] text-[#1E3A5F] border border-[#9BB3CF] transition cursor-pointer">
+                                + הרחב רמה
+                            </button>
+                            <button id="chartResetBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition cursor-pointer">
+                                ↺ איפוס תצוגה
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[11px] text-slate-500 hidden md:inline ml-2">גרור להזזה / גלגל לזום</span>
+                            <button id="chartZoomOutBtn" type="button" class="w-7 h-7 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-sm cursor-pointer">−</button>
+                            <span id="chartZoomLabel" class="text-xs font-mono font-bold text-slate-700 w-11 text-center">${Math.round(state.chartZoom * 100)}%</span>
+                            <button id="chartZoomInBtn" type="button" class="w-7 h-7 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-sm cursor-pointer">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Pan/Zoom Viewport -->
+                    <div id="treeChartViewport" class="relative w-full h-[640px] bg-[#FAF8F4] overflow-hidden cursor-grab select-none" style="background-image: radial-gradient(#CBD5E1 1px, transparent 1px); background-size: 20px 20px;">
+                        <div
+                            id="treeChartStage"
+                            data-canvas-w="${canvasW}"
+                            data-canvas-h="${canvasH}"
+                            style="position:absolute;left:0;top:0;width:${canvasW}px;height:${canvasH}px;transform-origin:0 0;transform:translate(${state.chartPanX}px, ${state.chartPanY}px) scale(${state.chartZoom});"
+                        >
+                            <svg width="${canvasW}" height="${canvasH}" style="position:absolute;left:0;top:0;pointer-events:none;overflow:visible;">
+                                ${svgPathsHtml}
+                            </svg>
+                            ${nodesHtml}
+                        </div>
+
+                        ${selectedNode ? `
+                            <div class="absolute bottom-3 right-3 z-20 max-w-sm bg-white/95 backdrop-blur-md rounded-xl border-2 border-[#B8862D] shadow-lg p-3.5 text-right space-y-1.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <h4 class="text-sm font-extrabold text-[#132133]">${selectedNode.heading}</h4>
+                                    <button id="chartCloseDetailBtn" type="button" class="text-slate-400 hover:text-slate-700 font-bold text-sm cursor-pointer px-1">✕</button>
+                                </div>
+                                ${selectedNode.details.length > 0 ? `
+                                    <div class="space-y-0.5 text-xs text-slate-600">
+                                        ${selectedNode.details.map(d => `<div>• ${addMemorialCandleToHebrewDeathDates(d)}</div>`).join('')}
+                                    </div>
+                                ` : ''}
+                                ${selectedNode.route ? `<div class="text-xs font-medium text-[#2C4563]">📍 ${selectedNode.route}</div>` : ''}
+                                ${selectedNode.totalDesc > 0 ? `<div class="text-[11px] font-bold text-slate-500 pt-0.5">סה"כ צאצאים בענף זה: ${selectedNode.totalDesc}</div>` : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function bindTreeChartEvents() {
+            const viewport = document.getElementById('treeChartViewport');
+            const stage = document.getElementById('treeChartStage');
+            if (!viewport || !stage) return;
+
+            const canvasW = parseFloat(stage.getAttribute('data-canvas-w') || '800');
+            if (state.chartPanX === 0 && state.chartPanY === 0 && state.chartZoom === 1) {
+                const vpW = viewport.clientWidth || 900;
+                if (state.chartDirection === 'horizontal') {
+                    state.chartPanX = Math.min(0, vpW - canvasW);
+                } else {
+                    state.chartPanX = Math.round((vpW - canvasW) / 2);
+                }
+                stage.style.transform = `translate(${state.chartPanX}px, ${state.chartPanY}px) scale(${state.chartZoom})`;
+            }
+
+            const updateTransform = () => {
+                stage.style.transform = `translate(${state.chartPanX}px, ${state.chartPanY}px) scale(${state.chartZoom})`;
+                const lbl = document.getElementById('chartZoomLabel');
+                if (lbl) lbl.textContent = `${Math.round(state.chartZoom * 100)}%`;
+            };
+
+            let isDragging = false;
+            let startX = 0;
+            let startY = 0;
+            let origPanX = 0;
+            let origPanY = 0;
+
+            viewport.addEventListener('mousedown', (e) => {
+                if (e.target.closest('button') || e.target.closest('[data-chart-select]')) return;
+                isDragging = true;
+                startX = e.clientX;
+                startY = e.clientY;
+                origPanX = state.chartPanX;
+                origPanY = state.chartPanY;
+                viewport.style.cursor = 'grabbing';
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                state.chartPanX = origPanX + (e.clientX - startX);
+                state.chartPanY = origPanY + (e.clientY - startY);
+                updateTransform();
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (!isDragging) return;
+                isDragging = false;
+                viewport.style.cursor = 'grab';
+            });
+
+            viewport.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const delta = e.deltaY < 0 ? 0.1 : -0.1;
+                const nextZoom = Math.min(2, Math.max(0.3, +(state.chartZoom + delta).toFixed(2)));
+                if (nextZoom === state.chartZoom) return;
+                const rect = viewport.getBoundingClientRect();
+                const mx = e.clientX - rect.left;
+                const my = e.clientY - rect.top;
+                const ratio = nextZoom / state.chartZoom;
+                state.chartPanX = mx - (mx - state.chartPanX) * ratio;
+                state.chartPanY = my - (my - state.chartPanY) * ratio;
+                state.chartZoom = nextZoom;
+                updateTransform();
+            }, { passive: false });
+
+            document.querySelectorAll('[data-chart-toggle]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = btn.getAttribute('data-chart-toggle');
+                    if (!id) return;
+                    if (state.chartExpandedNodes.has(id)) {
+                        state.chartExpandedNodes.delete(id);
+                    } else {
+                        state.chartExpandedNodes.add(id);
+                    }
+                    renderCurrentView({ preserveScroll: true });
+                });
+            });
+
+            document.querySelectorAll('[data-chart-select]').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('[data-chart-toggle]')) return;
+                    const id = card.getAttribute('data-chart-select');
+                    state.chartSelectedNodeId = state.chartSelectedNodeId === id ? null : id;
+                    renderCurrentView({ preserveScroll: true });
+                });
+            });
+
+            const closeDetail = document.getElementById('chartCloseDetailBtn');
+            if (closeDetail) {
+                closeDetail.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    state.chartSelectedNodeId = null;
+                    renderCurrentView({ preserveScroll: true });
+                });
+            }
+
+            const dirVert = document.getElementById('chartDirVerticalBtn');
+            if (dirVert) {
+                dirVert.addEventListener('click', () => {
+                    state.chartDirection = 'vertical';
+                    state.chartPanX = 0;
+                    state.chartPanY = 0;
+                    renderCurrentView({ preserveScroll: true });
+                });
+            }
+
+            const dirHoriz = document.getElementById('chartDirHorizontalBtn');
+            if (dirHoriz) {
+                dirHoriz.addEventListener('click', () => {
+                    state.chartDirection = 'horizontal';
+                    state.chartPanX = 0;
+                    state.chartPanY = 0;
+                    renderCurrentView({ preserveScroll: true });
+                });
+            }
+
+            const expandLevelBtn = document.getElementById('chartExpandLevelBtn');
+            if (expandLevelBtn) {
+                expandLevelBtn.addEventListener('click', () => {
+                    const toAdd = [];
+                    document.querySelectorAll('[data-chart-toggle]').forEach(btn => {
+                        const id = btn.getAttribute('data-chart-toggle');
+                        if (id && !state.chartExpandedNodes.has(id)) {
+                            toAdd.push(id);
+                        }
+                    });
+                    toAdd.slice(0, 35).forEach(id => state.chartExpandedNodes.add(id));
+                    renderCurrentView({ preserveScroll: true });
+                });
+            }
+
+            const resetBtn = document.getElementById('chartResetBtn');
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                    initChartForBranch(state.selectedBranch);
+                    renderCurrentView({ preserveScroll: true });
+                });
+            }
+
+            const zoomInBtn = document.getElementById('chartZoomInBtn');
+            if (zoomInBtn) {
+                zoomInBtn.addEventListener('click', () => {
+                    state.chartZoom = Math.min(2, +(state.chartZoom + 0.15).toFixed(2));
+                    updateTransform();
+                });
+            }
+
+            const zoomOutBtn = document.getElementById('chartZoomOutBtn');
+            if (zoomOutBtn) {
+                zoomOutBtn.addEventListener('click', () => {
+                    state.chartZoom = Math.max(0.3, +(state.chartZoom - 0.15).toFixed(2));
+                    updateTransform();
+                });
+            }
         }
 
         function renderIsraelDescendantsMapView() {
@@ -9276,6 +9771,7 @@
                 backToTreeFromSubViewBtn.addEventListener('click', () => {
                     state.showBranchStats = false;
                     state.showIsraelMap = false;
+                    state.showTreeChart = false;
                     renderCurrentView({ preserveScroll: false });
                 });
             }
@@ -9287,6 +9783,7 @@
                     state.selectedBranch = 'all';
                     state.showBranchStats = false;
                     state.showIsraelMap = false;
+                    state.showTreeChart = false;
                     state.expandedNodes = new Set();
                     state.searchQuery = '';
                     state.activeSearchMatchIdx = 0;
@@ -9301,7 +9798,9 @@
                     const indiId = btn.getAttribute('data-branch-indi');
                     state.selectedBranch = branchId;
                     state.israelSelectedPlace = 'all';
-                    if (branchId !== 'all' && indiId && !state.showBranchStats && !state.showIsraelMap) {
+                    if (state.showTreeChart) {
+                        initChartForBranch(branchId);
+                    } else if (branchId !== 'all' && indiId && !state.showBranchStats && !state.showIsraelMap) {
                         state.expandedNodes.add(indiId);
                     }
                     renderCurrentView({ preserveScroll: true });
@@ -9312,7 +9811,10 @@
             if (toggleStatsBtn) {
                 toggleStatsBtn.addEventListener('click', () => {
                     state.showBranchStats = !state.showBranchStats;
-                    if (state.showBranchStats) state.showIsraelMap = false;
+                    if (state.showBranchStats) {
+                        state.showIsraelMap = false;
+                        state.showTreeChart = false;
+                    }
                     renderCurrentView({ preserveScroll: false });
                 });
             }
@@ -9323,7 +9825,21 @@
                     state.showIsraelMap = !state.showIsraelMap;
                     if (state.showIsraelMap) {
                         state.showBranchStats = false;
+                        state.showTreeChart = false;
                         state.israelSelectedPlace = 'all';
+                    }
+                    renderCurrentView({ preserveScroll: false });
+                });
+            }
+
+            const toggleTreeChartBtn = document.getElementById('toggleTreeChartBtn');
+            if (toggleTreeChartBtn) {
+                toggleTreeChartBtn.addEventListener('click', () => {
+                    state.showTreeChart = !state.showTreeChart;
+                    if (state.showTreeChart) {
+                        state.showBranchStats = false;
+                        state.showIsraelMap = false;
+                        initChartForBranch(state.selectedBranch);
                     }
                     renderCurrentView({ preserveScroll: false });
                 });
@@ -9537,6 +10053,10 @@
                 });
             });
 
+            if (state.showTreeChart) {
+                bindTreeChartEvents();
+            }
+
             if (state.showIsraelMap) {
                 const toggleSubViewBtn = document.getElementById('toggleIsraelSubViewBtn');
                 if (toggleSubViewBtn) {
@@ -9684,6 +10204,7 @@
                     state.selectedBranch = 'all';
                     state.showBranchStats = false;
                     state.showIsraelMap = false;
+                    state.showTreeChart = false;
                     state.mapBranch = 'all';
                     state.mapStepIndex = 0;
                     state.mapOverviewMode = false;
@@ -9728,6 +10249,7 @@
                     if (nextView === 'tree') {
                         state.showBranchStats = false;
                         state.showIsraelMap = false;
+                        state.showTreeChart = false;
                         state.expandedNodes = new Set();
                     }
                     if (nextView === 'map' && !wasInMapView) {
@@ -9773,6 +10295,7 @@
                     if (trimmed) {
                         state.showBranchStats = false;
                         state.showIsraelMap = false;
+                        state.showTreeChart = false;
                         const inTree = hasTreeSearchMatch(trimmed);
                         const inHistory = hasHistorySearchMatch(trimmed);
                         if (!inTree && inHistory) {
