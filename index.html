@@ -159,16 +159,156 @@
             background: linear-gradient(90deg, rgba(160, 125, 60, 0.35) 0%, rgba(196, 160, 90, 0.72) 25%, rgba(220, 192, 130, 0.85) 50%, rgba(196, 160, 90, 0.72) 75%, rgba(160, 125, 60, 0.35) 100%);
             box-shadow: 0 -1px 2px rgba(19, 33, 51, 0.1);
         }
+        @page {
+            size: A4 portrait;
+            margin: 22mm 18mm 24mm 18mm;
+            @bottom-center {
+                content: counter(page) " מתוך " counter(pages);
+                font-family: 'Heebo', 'Inter', sans-serif;
+                font-size: 9pt;
+                font-weight: 600;
+                color: #334155;
+                vertical-align: top;
+                padding-top: 6pt;
+            }
+        }
+        @page all-summary {
+            size: A4 portrait;
+            margin: 12mm 16mm 14mm 16mm;
+            @bottom-center {
+                content: none;
+            }
+        }
+        @page paginated-a4 {
+            size: A4 portrait;
+            margin: 0;
+            @bottom-center {
+                content: none;
+            }
+        }
+        #printPaginatedContainer {
+            display: none;
+        }
+        #printPaginatedContainer .print-flat-row,
+        #printMeasureBox .print-flat-row {
+            padding: 2.5pt 6pt;
+            margin-bottom: 2.5pt;
+            line-height: 1.22;
+        }
+        #printPaginatedContainer .print-branch-top,
+        #printMeasureBox .print-branch-top {
+            padding: 4pt 7pt;
+            margin-bottom: 4pt;
+            line-height: 1.25;
+        }
+        #printPaginatedContainer .print-flat-row .tree-node-details > * + *,
+        #printMeasureBox .print-flat-row .tree-node-details > * + *,
+        #printPaginatedContainer .print-branch-top > * + *,
+        #printMeasureBox .print-branch-top > * + * {
+            margin-top: 1.5pt !important;
+        }
+        #printPaginatedContainer .print-flat-row .flex.flex-col,
+        #printMeasureBox .print-flat-row .flex.flex-col,
+        #printPaginatedContainer .print-branch-top .flex.flex-col,
+        #printMeasureBox .print-branch-top .flex.flex-col {
+            gap: 1.5pt !important;
+            padding-top: 0 !important;
+        }
+        #printPaginatedContainer .print-flat-row .text-sm,
+        #printPaginatedContainer .print-flat-row .sm\:text-base,
+        #printMeasureBox .print-flat-row .text-sm,
+        #printMeasureBox .print-flat-row .sm\:text-base {
+            font-size: inherit !important;
+            line-height: 1.22 !important;
+        }
+        #printPaginatedContainer .print-flat-row .text-xs,
+        #printMeasureBox .print-flat-row .text-xs,
+        #printPaginatedContainer .print-branch-top .text-xs,
+        #printMeasureBox .print-branch-top .text-xs {
+            font-size: 0.9em !important;
+            line-height: 1.22 !important;
+        }
+        #printPaginatedContainer .print-flat-row .leading-relaxed,
+        #printPaginatedContainer .print-flat-row .leading-snug,
+        #printMeasureBox .print-flat-row .leading-relaxed,
+        #printMeasureBox .print-flat-row .leading-snug,
+        #printPaginatedContainer .print-branch-top .leading-relaxed,
+        #printMeasureBox .print-branch-top .leading-relaxed {
+            line-height: 1.22 !important;
+        }
+        #printPaginatedContainer .print-flat-row .w-1\.5.h-1\.5,
+        #printMeasureBox .print-flat-row .w-1\.5.h-1\.5,
+        #printPaginatedContainer .print-branch-top .w-1\.5.h-1\.5,
+        #printMeasureBox .print-branch-top .w-1\.5.h-1\.5 {
+            margin-top: 3.5pt !important;
+            width: 3.5pt !important;
+            height: 3.5pt !important;
+        }
+        #printPaginatedContainer .toggle-node-btn,
+        #printMeasureBox .toggle-node-btn {
+            display: none !important;
+        }
         @media print {
-            @page {
-                size: A4 portrait;
-                margin: 20mm 20mm 22mm 20mm;
-                @bottom-center {
-                    content: "עמוד " counter(page) " מתוך " counter(pages);
-                    font-family: 'Heebo', 'Inter', sans-serif;
-                    font-size: 7.5pt;
-                    color: #64748b;
-                }
+            body.has-paginated-print {
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+            }
+            body.has-paginated-print > *:not(#printPaginatedContainer) {
+                display: none !important;
+            }
+            body.has-paginated-print #printPaginatedContainer {
+                display: block !important;
+                page: paginated-a4;
+                direction: rtl;
+                width: 210mm;
+                margin: 0 auto;
+                background: #ffffff !important;
+                color: #0f172a !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .print-a4-page {
+                width: 210mm;
+                height: 295mm;
+                padding: 18mm 16mm 16mm 16mm;
+                box-sizing: border-box;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                background: #ffffff !important;
+                page-break-after: always;
+                break-after: page;
+                overflow: hidden;
+            }
+            .print-a4-page:last-child {
+                page-break-after: auto;
+                break-after: auto;
+            }
+            .print-a4-body {
+                flex: 1 1 auto;
+                min-height: 0;
+            }
+            .print-a4-footer {
+                flex-shrink: 0;
+                text-align: center;
+                font-family: 'Heebo', 'Inter', sans-serif;
+                font-size: 9pt;
+                font-weight: 600;
+                color: #475569;
+                padding-top: 6pt;
+                border-top: 0.5pt solid #cbd5e1;
+            }
+            .print-a4-page .print-only-header {
+                display: block !important;
+            }
+            .print-a4-page .print-legend-bar {
+                display: flex !important;
+            }
+            .print-a4-page .toggle-node-btn,
+            .print-a4-page #patriarchPortraitBtn,
+            .print-a4-page #patriarchPortraitBtn + span {
+                display: none !important;
             }
             html,
             body {
@@ -391,6 +531,40 @@
                 break-inside: auto !important;
                 page-break-inside: auto !important;
             }
+            #mainContent .print-all-branches-mode {
+                page: all-summary;
+            }
+            #mainContent .print-all-branches-mode .print-legend-bar {
+                display: none !important;
+            }
+            #mainContent .print-all-branches-mode .print-only-header {
+                margin-bottom: 6pt !important;
+                padding-bottom: 4pt !important;
+            }
+            #mainContent .print-all-branches-mode .patriarch-root-card {
+                padding: 5pt 8pt !important;
+                margin-bottom: 4pt !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            #mainContent .print-all-branches-mode .patriarch-root-card h2 {
+                font-size: 11pt !important;
+                margin-bottom: 2pt !important;
+            }
+            #mainContent .print-all-branches-mode .tree-branch-card {
+                padding: 4pt 7pt !important;
+                margin-bottom: 3.5pt !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            #mainContent .print-all-branches-mode .tree-branch-card h3 {
+                font-size: 9.5pt !important;
+                margin-bottom: 1.5pt !important;
+            }
+            #mainContent .print-all-branches-mode .tree-branch-card > div:first-child {
+                padding-bottom: 0 !important;
+                margin-bottom: 0 !important;
+            }
             #mainContent .tree-children-list.is-leaf-group {
                 display: block !important;
                 break-inside: auto !important;
@@ -448,7 +622,26 @@
                 border-right: 1.25pt solid #0891b2 !important;
                 font-size: 7.2pt !important;
             }
+            #mainContent .tree-node-card[data-depth="0"] > .tree-node-header {
+                background-color: #eff6ff !important;
+            }
+            #mainContent .tree-node-card[data-depth="1"] > .tree-node-header {
+                background-color: #ecfdf5 !important;
+            }
+            #mainContent .tree-node-card[data-depth="2"] > .tree-node-header {
+                background-color: #f5f3ff !important;
+            }
+            #mainContent .tree-node-card[data-depth="3"] > .tree-node-header {
+                background-color: #fff7ed !important;
+            }
+            #mainContent .tree-node-card[data-depth="4"] > .tree-node-header {
+                background-color: #ecfeff !important;
+            }
             #mainContent .tree-node-header {
+                padding: 3.5pt 6pt !important;
+                border-radius: 3pt !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
                 break-after: avoid !important;
@@ -6717,7 +6910,7 @@
                     num: 'ד',
                     era: '',
                     titleHtml: `${externalLink('https://meoreigalicia.com/p/1054301', 'מאורי גליציה: רבי אליהו בן ברוך ברגמן', 'רבי אליהו בן ברוך ברגמן')}`,
-                    bodyHtml: `יליד ~1820 (לפי מקור אחר: ~1837). בעל הכינוי <strong>"אלי"ש דיין"</strong> (או "איליש מצאנז") – צורת החיבה והקיצור המקובלת ביידיש לשם אליהו, והתוספת "דיין" דבקה בו מתוקף תפקידו. כיהן במשך 52 שנה כראב"ד בבית הדין של ${wikiLink('חסידות צאנז', 'חסידות צאנז')} אצל בעל ה"דברי חיים" (${externalLink('https://meoreigalicia.com/p/2044604', 'מאורי גליציה: הרב חיים הלברשטאם', 'הרב חיים הלברשטאם')}) ובנו ${externalLink('https://meoreigalicia.com/p/2041300', 'מאורי גליציה: הרב אהרן הלברשטאם', 'הרב אהרן הלברשטאם')}.<br>נטמן בבית העלמין היהודי העתיק בצאנז. לפי הכיתוב על מצבתו, היה נכדו של רבי יעקב מחבר ספר "ברכת יעקב", צאצא של הגאון משאנץ (צרפת), של בעל ה"תוספות יום־טוב" ושל רבי יעקב הי"ד אב"ד צויזמר (סנדומייז'), שנהרג בגזירות ת"ח–ת"ט.`,
+                    bodyHtml: `יליד ~1820 (לפי מקור אחר: ~1837). בעל הכינוי <strong>"אלי"ש דיין"</strong> (או "איליש מצאנז") – צורת החיבה והקיצור המקובלת ביידיש לשם אליהו, והתוספת "דיין" דבקה בו מתוקף תפקידו. כיהן במשך 52 שנה כראב"ד בבית הדין של ${wikiLink('חסידות צאנז', 'חסידות צאנז')} אצל בעל ה"דברי חיים" (${externalLink('https://meoreigalicia.com/p/2044604', 'מאורי גליציה: הרב חיים הלברשטאם', 'הרב חיים הלברשטאם')}<sup class="text-slate-500 font-bold mr-0.5">*</sup>) ובנו ${externalLink('https://meoreigalicia.com/p/2041300', 'מאורי גליציה: הרב אהרן הלברשטאם', 'הרב אהרן הלברשטאם')}<sup class="text-slate-500 font-bold mr-0.5">**</sup>.<br>נטמן בבית העלמין היהודי העתיק בצאנז. לפי הכיתוב על מצבתו, היה נכדו של רבי יעקב מחבר ספר "ברכת יעקב", צאצא של הגאון משאנץ (צרפת), של בעל ה"תוספות יום־טוב" ושל רבי יעקב הי"ד אב"ד צויזמר (סנדומייז'), שנהרג בגזירות ת"ח–ת"ט.<div class="mt-2.5 pt-2 border-t border-slate-200/80 text-xs text-slate-600 flex flex-wrap items-center gap-x-3 gap-y-1"><span>* ${wikiLink('חיים הלברשטאם', 'הרב חיים הלברשטאם (ויקיפדיה)')}</span><span>** ${wikiLink('אהרן הלברשטאם', 'הרב אהרן הלברשטאם (ויקיפדיה)')}</span></div>`,
                     bridge: null
                 },
                 {
@@ -6731,7 +6924,7 @@
                     num: 'ו',
                     era: '',
                     titleHtml: `שמואל <span class="font-normal text-slate-600">(~1860–1911)</span> ומרים־בלומה <span class="font-normal text-slate-600">(מנדל)</span> <span class="font-normal text-slate-600">(~1855–1935)</span> פירר <span class="font-normal text-slate-600">(הוריו של פנחס פירר)</span>`,
-                    bodyHtml: `השניים נישאו בסביבות שנת 1879 והתגוררו בצאנז. מרים־בלומה הייתה בתם של <strong>זלקה וליבה מנדל</strong> (ילידי ~1840). שמואל היה בן־דודו הראשון של ${externalLink('https://meoreigalicia.com/p/4007300', 'מאורי גליציה: הרב שמואל פירר', 'הרב שמואל פירר')}, ראב"ד בקרוסנו - אביו של ${externalLink('https://meoreigalicia.com/p/4007102', 'מאורי גליציה: הרב יוסף־משה פירר', 'הרב יוסף־משה פירר')}, ראב"ד ברימנוב, וסבו של הסופר והרב ${externalLink('https://meoreigalicia.com/p/4006802', 'מאורי גליציה: הרב בנציון פירר', 'בנציון פירר')}.`,
+                    bodyHtml: `השניים נישאו בסביבות שנת 1879 והתגוררו בצאנז. מרים־בלומה הייתה בתם של <strong>זלקה וליבה מנדל</strong> (ילידי ~1840). שמואל היה בן־דודו הראשון של ${externalLink('https://meoreigalicia.com/p/4007300', 'מאורי גליציה: הרב שמואל פירר', 'הרב שמואל פירר')}<sup class="text-slate-500 font-bold mr-0.5">*</sup>, ראב"ד בקרוסנו - אביו של ${externalLink('https://meoreigalicia.com/p/4007102', 'מאורי גליציה: הרב יוסף־משה פירר', 'הרב יוסף־משה פירר')}, ראב"ד ברימנוב, וסבו של הסופר והרב ${externalLink('https://meoreigalicia.com/p/4006802', 'מאורי גליציה: הרב בנציון פירר', 'בנציון פירר')}<sup class="text-slate-500 font-bold mr-0.5">**</sup>.<div class="mt-2.5 pt-2 border-t border-slate-200/80 text-xs text-slate-600 flex flex-wrap items-center gap-x-3 gap-y-1"><span>* ${wikiLink('שמואל פירר', 'הרב שמואל פירר (ויקיפדיה)')}</span><span>** ${wikiLink('בנציון פירר', 'הרב בנציון פירר (ויקיפדיה)')}</span></div>`,
                     bridge: null
                 }
             ];
@@ -7000,11 +7193,14 @@
                                 הוריה של אלטה־חנה, <strong>בנימין־זאב</strong> בן משה־אריה (~1860 – י"ג בניסן תש"ה, 27.3.1945) ו<strong>דינה</strong> <span class="font-normal text-slate-600">(פרידמן)</span> בת מנחם־מנדל (ילידת ברדיוב שבסלובקיה, 1862 – ז' בכסלו תש"ג, 16.11.1942) <strong>ליפסקר</strong> – שנישאו בברדיוב בסביבות 1880 וקבעו את ביתם בדוקלה – עלו ארצה מדוקלה בשנת 1937 בעזרת מנחם פירר, שהשיג עבורם סרטיפיקט. הם התגוררו בירושלים ונטמנו בהר הזיתים. <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">אחיה של אלטה־חנה היו <strong>מרדכי</strong> ו<strong>גיטל</strong> <span class="font-normal text-slate-600">(גוטהרר)</span> מדוקלה.</mark>
                             </p>
                             <p>
-                                סבה מצד אמה, <strong>ר' מנחם־מנדל פרידמן מצאנז</strong> (1840–1903 לערך), עלה לארץ ישראל בשנים שבהן מעטים בלבד זכו לכך (סביב 1885–1890), ונטמן בצפת. עלייתו נעשתה בברכתו של האדמו"ר <strong>${mapLink('https://he.wikipedia.org/wiki/%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C_%D7%A9%D7%A8%D7%92%D7%90_%D7%94%D7%9C%D7%91%D7%A8%D7%A9%D7%98%D7%90%D7%9D', 'ערך בוויקיפדיה: יחזקאל שרגא הלברשטאם', 'רבי יחזקאל־שרגא הלברשטאם')}</strong> משינאווא (בנו בכורו של בעל ה"דברי חיים" מצאנז), אשר ביקר בעצמו בארץ בשנת 1869, פעל רבות למען יישובה והקים בצפת מקווה ואת "${mapLink('https://www.hamichlol.org.il/%D7%91%D7%99%D7%AA_%D7%94%D7%9E%D7%93%D7%A8%D7%A9_%D7%A6%D7%90%D7%A0%D7%96_(%D7%A6%D7%A4%D7%AA)', 'ערך בהמכלול: בית המדרש צאנז (צפת)', 'בית המדרש צאנז')}". לימים, כשעלתה בתו דינה ליפסקר ארצה בשנת 1937, עוד חיו בצפת זקנים שזכרו את אביה. מנחם פירר נהג לציין שילדיו ובני דורם שנולדו בארץ הם כבר <em>"דור חמישי בארץ ישראל"</em>.
+                                סבה מצד אמה, <strong>ר' מנחם־מנדל פרידמן מצאנז</strong> (1840–1903 לערך), עלה לארץ ישראל בשנים שבהן מעטים בלבד זכו לכך (סביב 1885–1890), ונטמן בצפת. עלייתו נעשתה בברכתו של האדמו"ר <strong>${mapLink('https://meoreigalicia.com/p/2047600', 'מאורי גליציה: רבי יחזקאל־שרגא הלברשטאם', 'רבי יחזקאל־שרגא הלברשטאם')}</strong><sup class="text-slate-500 font-bold mr-0.5">*</sup> משינאווא (בנו בכורו של בעל ה"דברי חיים" מצאנז), אשר ביקר בעצמו בארץ בשנת 1869, פעל רבות למען יישובה והקים בצפת מקווה ואת "${mapLink('https://www.hamichlol.org.il/%D7%91%D7%99%D7%AA_%D7%94%D7%9E%D7%93%D7%A8%D7%A9_%D7%A6%D7%90%D7%A0%D7%96_(%D7%A6%D7%A4%D7%AA)', 'ערך בהמכלול: בית המדרש צאנז (צפת)', 'בית המדרש צאנז')}". לימים, כשעלתה בתו דינה ליפסקר ארצה בשנת 1937, עוד חיו בצפת זקנים שזכרו את אביה. מנחם פירר נהג לציין שילדיו ובני דורם שנולדו בארץ הם כבר <em>"דור חמישי בארץ ישראל"</em>.
                             </p>
                             <p>
                                 חתונתם של פנחס וחנה חיברה שני בתים המושרשים ב${mapLink('https://he.wikipedia.org/wiki/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA%20%D7%A6%D7%90%D7%A0%D7%96', 'ערך בוויקיפדיה: חסידות צאנז', 'חסידות צאנז')} - מצד פנחס: סב־אמו רבי אליהו ברגמן ("אלי"ש דיין", ראב"ד צאנז). מצד אלטה־חנה: סבה ר' מנחם־מנדל פרידמן (מקורב לאדמו"ר משינאווא) - וייסדה שושלת ענפה הממשיכה את מורשתם בארץ ישראל ובתפוצות.
                             </p>
+                            <div class="mt-2.5 pt-2 border-t border-slate-200/80 text-xs text-slate-600 flex flex-wrap items-center gap-x-3 gap-y-1">
+                                <span>* ${mapLink('https://he.wikipedia.org/wiki/%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C_%D7%A9%D7%A8%D7%92%D7%90_%D7%94%D7%9C%D7%91%D7%A8%D7%A9%D7%98%D7%90%D7%9D', 'ערך בוויקיפדיה: יחזקאל שרגא הלברשטאם', 'רבי יחזקאל־שרגא הלברשטאם (ויקיפדיה)')}</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -7191,7 +7387,7 @@
             const totalDesc = countTreeDescendants(node);
             const isSelfMatch = q && nodeMatchesQuery(node, q, depth);
             const hasChildMatch = q && (node.marriages || []).some(m => (m.children || []).some(ch => subtreeHasMatch(ch, q, depth + 1)));
-            const isExpanded = state.expandedNodes.has(node.id) || hasChildMatch;
+            const isExpanded = state.isPreparingPrint || state.expandedNodes.has(node.id) || hasChildMatch;
 
             const depthStyles = [
                 'bg-white border-slate-200 border-r-[5px] border-r-blue-600 shadow-sm',
@@ -7367,7 +7563,7 @@
                 const totalDesc = countTreeDescendants(treeRoot);
                 const isSelfMatch = q && nodeMatchesQuery(treeRoot, q, 0);
                 const hasChildMatch = q && (treeRoot.marriages || []).some(m => (m.children || []).some(ch => subtreeHasMatch(ch, q, 1)));
-                const isExpanded = state.expandedNodes.has(treeRoot.id) || hasChildMatch;
+                const isExpanded = (state.isPreparingPrint && state.selectedBranch !== 'all') || state.expandedNodes.has(treeRoot.id) || hasChildMatch;
 
                 const lifeParts = [];
                 if (treeRoot.datesText) {
@@ -7445,14 +7641,14 @@
             }).filter(Boolean).join('');
 
             return `
-                <div class="max-w-5xl mx-auto space-y-3.5 sm:space-y-6">
+                <div class="max-w-5xl mx-auto space-y-3.5 sm:space-y-6 ${state.selectedBranch === 'all' ? 'print-all-branches-mode' : ''}">
                     <!-- Print-only Header -->
                     <div class="print-only-header hidden border-b-2 border-slate-800 pb-3 mb-4">
                         <h1 class="text-2xl font-extrabold text-slate-900">
                             ${printDocHeading}
                         </h1>
                         <p class="text-xs text-slate-700 font-semibold mt-1">
-                            494 נפשות • 384 צאצאים • 109 בתי אב | מעודכן לדצמבר 2026 • תאריך הדפסה: ${printDateStr}
+                            ${state.selectedBranch === 'all' ? '494 נפשות • 384 צאצאים • 109 בתי אב | ' : ''}מעודכן לדצמבר 2026 • תאריך הדפסה: ${printDateStr}
                         </p>
                         <div class="print-legend-bar hidden items-center">
                             <span class="font-bold text-slate-700">מקרא דורות:</span>
@@ -7466,7 +7662,7 @@
 
                     <!-- Tree Controls Bar -->
                     <div class="no-print bg-white rounded-2xl p-2 sm:px-3.5 sm:py-2.5 shadow-2xs border border-slate-200/90 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2">
-                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto min-w-0">
+                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0">
 
                             ${(state.showBranchStats || state.showIsraelMap) ? `
                                 <button id="backToTreeFromSubViewBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#FBF7EE] hover:bg-[#F5EEDB] text-[#1E3A5F] border border-[#B8862D] text-xs sm:text-sm font-extrabold transition cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-2xs">
@@ -7475,15 +7671,7 @@
                                 </button>
                             ` : ''}
 
-                            ${(!state.showBranchStats && !state.showIsraelMap && !state.isPreparingPrint && (state.expandedNodes.size > 0 || Boolean(q) || state.selectedBranch !== 'all')) ? `
-                                <button id="collapseAllTreeBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-transparent hover:bg-slate-100 text-slate-600 hover:text-slate-900 border border-slate-200/90 text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap shrink-0">
-                                    ▴ סגור הכל
-                                </button>
-                            ` : ''}
-                        </div>
-
-                        <div class="hidden sm:flex items-center gap-1.5 sm:gap-2 mr-auto shrink-0">
-                            <button id="toggleBranchStatsBtn" type="button" class="inline-flex px-2.5 py-1.5 rounded-xl text-xs sm:text-sm transition cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 ${
+                            <button id="toggleBranchStatsBtn" type="button" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl text-xs sm:text-sm transition cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 ${
                                 state.showBranchStats
                                     ? 'bg-[#1E3A5F] text-white font-bold shadow-2xs'
                                     : 'bg-transparent hover:bg-[#EEF3F9] text-[#2C4563] hover:text-[#1E3A5F] font-semibold border border-[#9BB3CF] hover:border-[#1E3A5F]'
@@ -7492,7 +7680,7 @@
                                 <span>סטטיסטיקה</span>
                             </button>
 
-                            <button id="toggleIsraelMapBtn" type="button" class="inline-flex px-2.5 py-1.5 rounded-xl text-xs sm:text-sm transition cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 ${
+                            <button id="toggleIsraelMapBtn" type="button" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl text-xs sm:text-sm transition cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 ${
                                 state.showIsraelMap
                                     ? 'bg-[#1E3A5F] text-white font-bold shadow-2xs'
                                     : 'bg-transparent hover:bg-[#EEF3F9] text-[#2C4563] hover:text-[#1E3A5F] font-semibold border border-[#9BB3CF] hover:border-[#1E3A5F]'
@@ -7507,8 +7695,19 @@
                                 <span>מפת ארץ ישראל</span>
                             </button>
 
+                            ${(!state.showBranchStats && !state.showIsraelMap && !state.isPreparingPrint && (state.expandedNodes.size > 0 || Boolean(q) || state.selectedBranch !== 'all')) ? `
+                                <button id="collapseAllTreeBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-transparent hover:bg-slate-100 text-slate-600 hover:text-slate-900 border border-slate-200/90 text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap shrink-0">
+                                    ▴ סגור הכל
+                                </button>
+                            ` : ''}
+                        </div>
+
+                        <div class="hidden sm:flex items-center gap-1.5 sm:gap-2 mr-auto shrink-0">
                             ${(!state.showBranchStats && !state.showIsraelMap) ? `
-                                <div class="hidden" aria-hidden="true"></div>
+                                <button id="printTreeBtn" type="button" title="${printButtonAriaLabel} / שמירה כ-PDF" aria-label="${printButtonAriaLabel}" class="inline-flex px-2.5 py-1.5 rounded-xl text-xs sm:text-sm transition cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 bg-transparent hover:bg-[#EEF3F9] text-[#2C4563] hover:text-[#1E3A5F] font-semibold border border-[#9BB3CF] hover:border-[#1E3A5F]">
+                                    <span>🖨️</span>
+                                    <span>הדפסה / PDF</span>
+                                </button>
                             ` : ''}
                         </div>
                     </div>
@@ -7518,8 +7717,8 @@
                         <div id="branchQuickAccessBar" class="no-print bg-white rounded-2xl px-3 py-2.5 shadow-2xs border border-slate-200/90 flex flex-wrap items-center gap-1.5 sm:gap-2">
                             <button type="button" data-branch-pill="all" class="branch-quick-pill px-2.5 py-1 rounded-xl text-xs border transition cursor-pointer inline-flex items-center gap-1 whitespace-nowrap ${
                                 state.selectedBranch === 'all'
-                                    ? 'bg-[#1E3A5F] text-white border-[#1E3A5F] font-bold shadow-2xs'
-                                    : 'bg-slate-50 hover:bg-[#EEF3F9] text-[#2C4563] border border-[#9BB3CF] hover:border-[#1E3A5F] font-semibold'
+                                    ? 'bg-[#1E3A5F] text-white border-[#1E3A5F] font-extrabold shadow-sm'
+                                    : 'bg-[#EEF3F9] hover:bg-[#DCE7F5] text-[#1E3A5F] border-[#7A98BC] hover:border-[#1E3A5F] font-bold shadow-2xs'
                             }">
                                 <span>כל העץ</span>
                             </button>
@@ -7531,11 +7730,11 @@
                                 return `
                                     <button type="button" data-branch-pill="${b.id}" data-branch-indi="${b.indiId}" class="branch-quick-pill px-2.5 py-1 rounded-xl text-xs transition cursor-pointer inline-flex items-center gap-1 whitespace-nowrap ${
                                         isSelected
-                                            ? 'bg-[#FBF7EE] text-[#1E3A5F] border-2 border-[#B8862D] font-extrabold shadow-2xs ring-1 ring-[#D4A446]/50'
-                                            : 'bg-white hover:bg-[#EEF3F9] text-[#2C4563] hover:text-[#1E3A5F] border border-[#9BB3CF] hover:border-[#1E3A5F] font-medium'
+                                            ? 'bg-[#FBF7EE] text-[#1E3A5F] border-2 border-[#B8862D] font-extrabold shadow-sm ring-1 ring-[#D4A446]/60'
+                                            : 'bg-[#EEF3F9] hover:bg-[#DCE7F5] text-[#1E3A5F] border border-[#7A98BC] hover:border-[#1E3A5F] font-semibold shadow-2xs'
                                     }">
                                         <span>${shortLabel}</span>
-                                        ${bCount > 0 ? `<span class="text-[11px] font-mono ${isSelected ? 'text-[#8C6018]' : 'text-slate-600'}">(${bCount})</span>` : ''}
+                                        ${bCount > 0 ? `<span class="text-[11px] font-mono font-bold ${isSelected ? 'text-[#8C6018]' : 'text-[#3A5475]'}">(${bCount})</span>` : ''}
                                     </button>
                                 `;
                             }).join('')}
@@ -9132,7 +9331,186 @@
 
             const printTreeBtn = document.getElementById('printTreeBtn');
             if (printTreeBtn) {
-                printTreeBtn.remove();
+                printTreeBtn.addEventListener('click', () => {
+                    state.isPreparingPrint = true;
+                    renderCurrentView({ preserveScroll: true });
+
+                    const oldContainer = document.getElementById('printPaginatedContainer');
+                    if (oldContainer) oldContainer.remove();
+
+                    const container = document.createElement('div');
+                    container.id = 'printPaginatedContainer';
+                    container.setAttribute('dir', 'rtl');
+
+                    const depthStyles = [
+                        { bg: '#eff6ff', border: '#2563eb', font: '9.6pt' },
+                        { bg: '#ecfdf5', border: '#059669', font: '8.9pt' },
+                        { bg: '#f5f3ff', border: '#7c3aed', font: '8.3pt' },
+                        { bg: '#fff7ed', border: '#ea580c', font: '7.8pt' },
+                        { bg: '#ecfeff', border: '#0891b2', font: '7.4pt' }
+                    ];
+
+                    if (state.selectedBranch === 'all') {
+                        const page = document.createElement('div');
+                        page.className = 'print-a4-page';
+                        page.style.padding = '12mm 16mm 12mm 16mm';
+                        const body = document.createElement('div');
+                        body.className = 'print-a4-body';
+
+                        const hdr = document.querySelector('#mainContent .print-only-header');
+                        if (hdr) {
+                            const hdrClone = hdr.cloneNode(true);
+                            const leg = hdrClone.querySelector('.print-legend-bar');
+                            if (leg) leg.remove();
+                            hdrClone.style.marginBottom = '6pt';
+                            hdrClone.style.paddingBottom = '4pt';
+                            body.appendChild(hdrClone);
+                        }
+
+                        const rootCard = document.querySelector('#mainContent .patriarch-root-card');
+                        if (rootCard) {
+                            const rc = rootCard.cloneNode(true);
+                            rc.style.padding = '5pt 8pt';
+                            rc.style.marginBottom = '5pt';
+                            rc.style.background = '#ffffff';
+                            rc.style.border = '0.75pt solid #cbd5e1';
+                            rc.style.borderRight = '2.5pt solid #1e3a5f';
+                            body.appendChild(rc);
+                        }
+
+                        document.querySelectorAll('#mainContent .tree-branch-card').forEach(card => {
+                            const cc = card.cloneNode(true);
+                            cc.querySelectorAll('.toggle-node-btn').forEach(b => b.remove());
+                            cc.style.padding = '4.5pt 7pt';
+                            cc.style.marginBottom = '4pt';
+                            cc.style.background = '#ffffff';
+                            cc.style.border = '0.6pt solid #cbd5e1';
+                            cc.style.borderRight = '2.25pt solid #2563eb';
+                            body.appendChild(cc);
+                        });
+
+                        page.appendChild(body);
+                        container.appendChild(page);
+                    } else {
+                        const measureBox = document.createElement('div');
+                        measureBox.id = 'printMeasureBox';
+                        measureBox.style.cssText = 'position:fixed;left:-99999px;top:0;width:178mm;visibility:hidden;direction:rtl;font-family:Heebo,Inter,sans-serif;';
+                        document.body.appendChild(measureBox);
+
+                        const blocks = [];
+                        const hdr = document.querySelector('#mainContent .print-only-header');
+                        if (hdr) {
+                            const hdrClone = hdr.cloneNode(true);
+                            hdrClone.style.display = 'block';
+                            hdrClone.style.marginBottom = '6pt';
+                            hdrClone.style.paddingBottom = '4pt';
+                            const leg = hdrClone.querySelector('.print-legend-bar');
+                            if (leg) leg.style.display = 'flex';
+                            blocks.push(hdrClone);
+                        }
+
+                        const branchCard = document.querySelector('#mainContent .tree-branch-card');
+                        if (branchCard) {
+                            const branchTop = branchCard.querySelector(':scope > div:first-child');
+                            if (branchTop) {
+                                const bt = branchTop.cloneNode(true);
+                                bt.classList.add('print-branch-top');
+                                bt.querySelectorAll('.toggle-node-btn').forEach(b => b.remove());
+                                const st = depthStyles[0];
+                                bt.style.cssText = `background:${st.bg};border:0.5pt solid #cbd5e1;border-right:2.5pt solid ${st.border};border-radius:3pt;font-size:${st.font};`;
+                                blocks.push(bt);
+                            }
+
+                            branchCard.querySelectorAll('.tree-node-card').forEach(nodeCard => {
+                                const nodeHdr = nodeCard.querySelector(':scope > .tree-node-header');
+                                if (!nodeHdr) return;
+                                let actualDepth = 1;
+                                let parent = nodeCard.parentElement;
+                                while (parent && parent !== branchCard) {
+                                    if (parent.classList && parent.classList.contains('tree-node-card')) {
+                                        actualDepth++;
+                                    }
+                                    parent = parent.parentElement;
+                                }
+                                const st = depthStyles[Math.min(actualDepth, depthStyles.length - 1)];
+                                const row = document.createElement('div');
+                                row.className = 'print-flat-row';
+                                row.style.cssText = `margin-right:${(actualDepth - 1) * 12}pt;background:${st.bg};border:0.4pt solid #e2e8f0;border-right:2pt solid ${st.border};border-radius:3pt;font-size:${st.font};`;
+                                const hdrClone = nodeHdr.cloneNode(true);
+                                hdrClone.querySelectorAll('.toggle-node-btn').forEach(b => b.remove());
+                                row.appendChild(hdrClone);
+                                blocks.push(row);
+                            });
+                        }
+
+                        const MAX_BODY_PX = 925;
+                        const pagesData = [];
+                        let currentPageBlocks = [];
+                        let currentHeight = 0;
+
+                        blocks.forEach(block => {
+                            measureBox.appendChild(block);
+                            const h = block.getBoundingClientRect().height + 3.5;
+                            measureBox.removeChild(block);
+
+                            if (currentPageBlocks.length > 0 && currentHeight + h > MAX_BODY_PX) {
+                                pagesData.push(currentPageBlocks);
+                                currentPageBlocks = [block];
+                                currentHeight = h;
+                            } else {
+                                currentPageBlocks.push(block);
+                                currentHeight += h;
+                            }
+                        });
+                        if (currentPageBlocks.length > 0) {
+                            pagesData.push(currentPageBlocks);
+                        }
+                        measureBox.remove();
+
+                        const totalPages = pagesData.length;
+                        pagesData.forEach((pBlocks, idx) => {
+                            const page = document.createElement('div');
+                            page.className = 'print-a4-page';
+                            const body = document.createElement('div');
+                            body.className = 'print-a4-body';
+                            pBlocks.forEach(b => body.appendChild(b));
+                            const footer = document.createElement('div');
+                            footer.className = 'print-a4-footer';
+                            footer.textContent = `${idx + 1} מתוך ${totalPages}`;
+                            page.appendChild(body);
+                            page.appendChild(footer);
+                            container.appendChild(page);
+                        });
+                    }
+
+                    const prevDocTitle = document.title;
+                    if (state.selectedBranch !== 'all') {
+                        const bDef = BRANCH_DEFS.find(b => b.id === state.selectedBranch);
+                        const bName = bDef ? bDef.title.replace(/<[^>]*>/g, '').replace(/^(?:\d+|[א-ז]׳?)\.\s*/, '').replace(/\s+/g, ' ').trim() : '';
+                        if (bName) {
+                            document.title = `${prevDocTitle} - ענף ${bName}`;
+                        }
+                    }
+
+                    document.body.appendChild(container);
+                    document.body.classList.add('has-paginated-print');
+
+                    const restoreAfterPrint = () => {
+                        document.title = prevDocTitle;
+                        document.body.classList.remove('has-paginated-print');
+                        const c = document.getElementById('printPaginatedContainer');
+                        if (c) c.remove();
+                        if (!state.isPreparingPrint) return;
+                        state.isPreparingPrint = false;
+                        renderCurrentView({ preserveScroll: true });
+                    };
+                    window.addEventListener('afterprint', restoreAfterPrint, { once: true });
+                    try {
+                        window.print();
+                    } finally {
+                        setTimeout(restoreAfterPrint, 500);
+                    }
+                });
             }
 
             document.querySelectorAll('.toggle-node-btn').forEach(btn => {
