@@ -846,6 +846,7 @@
             <div class="space-y-1.5 text-xs leading-relaxed">
                 <p class="text-[#132133]">האתר פועל טוב גם בנייד, אך בגרסת המחשב זמינות יכולות נוספות:</p>
                 <ol class="list-decimal pr-4 space-y-0.5 text-[#26364A]">
+                    <li>תרשים זרימה של עץ המשפחה.</li>
                     <li>סטטיסטיקה ומפת התיישבות – התפלגות צאצאים ובתי אב לפי ענף ויישוב בארץ.</li>
                     <li>הדפסה ושמירה כ־PDF.</li>
                 </ol>
@@ -7745,7 +7746,7 @@
 
                     ${(!state.showBranchStats && !state.showIsraelMap) ? `
                         <!-- Quick Branch Access Bar (One-Tap Switching) -->
-                        <div id="branchQuickAccessBar" class="no-print bg-white rounded-2xl px-3 py-2.5 shadow-2xs border border-slate-200/90 flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        <div id="branchQuickAccessBar" class="no-print bg-white rounded-2xl px-3 py-2.5 shadow-2xs border border-slate-200/90 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
                             <button type="button" data-branch-pill="all" class="branch-quick-pill px-2.5 py-1 rounded-xl text-xs border transition cursor-pointer inline-flex items-center gap-1 whitespace-nowrap ${
                                 state.selectedBranch === 'all'
                                     ? 'bg-[#1E3A5F] text-white border-[#1E3A5F] font-extrabold shadow-sm'
@@ -7755,8 +7756,6 @@
                             </button>
                             ${BRANCH_DEFS.map(b => {
                                 const isSelected = state.selectedBranch === b.id;
-                                const bRoot = buildDescendantTree(b.indiId, 0);
-                                const bCount = bRoot ? countTreeDescendants(bRoot) : 0;
                                 const shortLabel = BRANCH_SHORT_LABELS[b.id] || b.title;
                                 return `
                                     <button type="button" data-branch-pill="${b.id}" data-branch-indi="${b.indiId}" class="branch-quick-pill px-2.5 py-1 rounded-xl text-xs transition cursor-pointer inline-flex items-center gap-1 whitespace-nowrap ${
@@ -7765,7 +7764,6 @@
                                             : 'bg-[#EEF3F9] hover:bg-[#DCE7F5] text-[#1E3A5F] border border-[#7A98BC] hover:border-[#1E3A5F] font-semibold shadow-2xs'
                                     }">
                                         <span>${shortLabel}</span>
-                                        ${bCount > 0 ? `<span class="text-[11px] font-mono font-bold ${isSelected ? 'text-[#8C6018]' : 'text-[#3A5475]'}">(${bCount})</span>` : ''}
                                     </button>
                                 `;
                             }).join('')}
