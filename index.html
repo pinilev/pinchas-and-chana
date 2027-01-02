@@ -680,7 +680,7 @@
             }
         }
     </style></head>
-<body class="min-h-[1024px] flex flex-col selection:bg-[#DCE6F2] selection:text-[#132133]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="selection:bg-[#DCE6F2] selection:text-[#132133]">
 
     <!-- Top Header & Navigation (Royal Navy & Cotton Paper Theme - Archival Single-Row on Desktop) -->
     <header class="gold-embossed-header bg-[#1E3A5F]/95 backdrop-blur-md text-white shadow-md sticky top-0 z-40">
@@ -746,10 +746,10 @@
     </header>
 
     <!-- Main Content Area -->
-    <main id="mainContent" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-2.5 pb-6 sm:pt-3.5 sm:pb-6"><!-- Dynamic Content Rendered Here --></main>
+    <main id="mainContent" class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-2.5 pb-4 sm:pt-3.5 sm:pb-5"><!-- Dynamic Content Rendered Here --></main>
 
     <!-- Footer -->
-    <footer id="appFooter" class="gold-embossed-footer bg-[#152842] text-[#cbd5e1] pb-20 sm:pb-6 mt-10">
+    <footer id="appFooter" class="gold-embossed-footer bg-[#152842] text-[#cbd5e1] pb-20 sm:pb-6 mt-6">
         <!-- Family Statistics & Generation Color Legend Bar -->
         <div id="footerStatsLegendBar" class="max-w-7xl mx-auto pt-6 px-4 flex flex-col items-center justify-center gap-2 text-xs">
             <!-- Dynamic Summary Line -->
@@ -5626,7 +5626,7 @@
                 year: '1923',
                 src: 'archive/marriage-certificate-pinhas-and-chane-1923.jpg',
                 fallback: 'https://placehold.co/480x640/F7F2E7/1E3A5F?text=Marriage+Certificate+1923',
-                desc: 'אישור נישואים דתיים של פינחס פירר וחנה ליפסקר (דוקלה, 24 באוגוסט 1904), חתום בידי ד"ר קרליבך מקהילת "עדת ישורון" בקלן (11 בינואר 1923).'
+                desc: 'אישור נישואים דתיים של פינחס פירר וחנה ליפסקר (דוקלה, 24 באוגוסט 1904), חתום בידי הרב ד"ר קרליבך מקהילת "עדת ישורון" בקלן (11 בינואר 1923).'
             },
             {
                 id: 'toni_zalman_wedding_invite_1928',
@@ -5832,7 +5832,7 @@
         const BRANCH_JOURNEYS = {
             all: {
                 title: "מסלול הנדודים של פנחס ואלטה־חנה פירר",
-                subtitle: "מגליציה למערב אירופה ועד העלייה לארץ ישראל (1882–1970)",
+                subtitle: "מגליציה למערב אירופה ועד העלייה לארץ ישראל",
                 stops: [
                     {
                         year: "1882–1911",
@@ -7686,6 +7686,30 @@
                                 </button>
                             ` : ''}
 
+                            <button id="toggleTreeChartBtn" type="button" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl text-xs sm:text-sm transition cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 ${
+                                state.showTreeChart
+                                    ? 'bg-[#1E3A5F] text-white font-bold shadow-2xs'
+                                    : 'bg-transparent hover:bg-[#EEF3F9] text-[#2C4563] hover:text-[#1E3A5F] font-semibold border border-[#9BB3CF] hover:border-[#1E3A5F]'
+                            }">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="9" y="3" width="6" height="4" rx="1" fill="#D4A446" stroke="#B8862D" stroke-width="1.5"/>
+                                    <path d="M12 7v4"/>
+                                    <path d="M6 11h12"/>
+                                    <path d="M6 11v4"/>
+                                    <path d="M18 11v4"/>
+                                    <rect x="3" y="15" width="6" height="5" rx="1"/>
+                                    <rect x="15" y="15" width="6" height="5" rx="1"/>
+                                </svg>
+                                <span>תרשים זרימה</span>
+                            </button>
+
+                            ${state.showTreeChart ? `
+                                <button id="backToTreeFromSubViewBtn" type="button" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-[#FBF7EE] hover:bg-[#F5EEDB] text-[#1E3A5F] border border-[#B8862D] text-xs sm:text-sm font-extrabold transition cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 shadow-2xs">
+                                    <span>↩</span>
+                                    <span>חזרה לעץ</span>
+                                </button>
+                            ` : ''}
+
                             <button id="toggleBranchStatsBtn" type="button" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl text-xs sm:text-sm transition cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 ${
                                 state.showBranchStats
                                     ? 'bg-[#1E3A5F] text-white font-bold shadow-2xs'
@@ -7709,30 +7733,6 @@
                                 </svg>
                                 <span>מפת ארץ ישראל</span>
                             </button>
-
-                            <button id="toggleTreeChartBtn" type="button" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl text-xs sm:text-sm transition cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 ${
-                                state.showTreeChart
-                                    ? 'bg-[#1E3A5F] text-white font-bold shadow-2xs'
-                                    : 'bg-transparent hover:bg-[#EEF3F9] text-[#2C4563] hover:text-[#1E3A5F] font-semibold border border-[#9BB3CF] hover:border-[#1E3A5F]'
-                            }">
-                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="9" y="3" width="6" height="4" rx="1" fill="#D4A446" stroke="#B8862D" stroke-width="1.5"/>
-                                    <path d="M12 7v4"/>
-                                    <path d="M6 11h12"/>
-                                    <path d="M6 11v4"/>
-                                    <path d="M18 11v4"/>
-                                    <rect x="3" y="15" width="6" height="5" rx="1"/>
-                                    <rect x="15" y="15" width="6" height="5" rx="1"/>
-                                </svg>
-                                <span>תרשים עץ</span>
-                            </button>
-
-                            ${state.showTreeChart ? `
-                                <button id="backToTreeFromSubViewBtn" type="button" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-[#FBF7EE] hover:bg-[#F5EEDB] text-[#1E3A5F] border border-[#B8862D] text-xs sm:text-sm font-extrabold transition cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 shadow-2xs">
-                                    <span>↩</span>
-                                    <span>חזרה לעץ</span>
-                                </button>
-                            ` : ''}
 
                             ${(!state.showBranchStats && !state.showIsraelMap && !state.showTreeChart && !state.isPreparingPrint && (state.expandedNodes.size > 0 || Boolean(q) || state.selectedBranch !== 'all')) ? `
                                 <button id="collapseAllTreeBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-transparent hover:bg-slate-100 text-slate-600 hover:text-slate-900 border border-slate-200/90 text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap shrink-0">
